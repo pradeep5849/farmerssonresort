@@ -1,11 +1,10 @@
-import { ArrowDownRight, ArrowRight, CalendarDays, ChevronRight, Instagram, Leaf, MapPin, Menu, Phone, Sparkles, Waves } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Leaf, Menu, Sparkles, Waves } from "lucide-react";
 
 const experiences = [
   {number:"01",title:"Stay a little longer",tag:"THE STAY",description:"Unhurried mornings, restful evenings, and space to reconnect."},
   {number:"02",title:"Feel closer to nature",tag:"THE OUTDOORS",description:"Trade busy schedules for fresh air and a slower pace."},
   {number:"03",title:"Make memories together",tag:"THE MOMENTS",description:"A setting for the moments that matter most."}
 ];
-const contact = {phone:"",whatsapp:""};
 export default function Home(){
 return <main>
   <header className="site-header">
@@ -35,7 +34,7 @@ return <main>
 
   <section id="gallery" className="gallery-section section-pad"><div className="section-heading"><div><div className="eyebrow">04 / THE GALLERY</div><h2>A glimpse of <em>the good life.</em></h2></div><p>Real resort photography will be added here from your existing website's media library.</p></div><div className="gallery-grid"><div className="gallery-placeholder tall"><Waves size={35}/><span>THE RESORT</span></div><div className="gallery-placeholder"><Leaf size={35}/><span>NATURE</span></div><div className="gallery-placeholder"><Sparkles size={35}/><span>THE MOMENTS</span></div></div></section>
 
-  <section id="contact" className="contact-section section-pad"><div className="contact-copy"><div className="eyebrow light">05 / COME STAY WITH US</div><h2>Your next chapter<br/><em>starts here.</em></h2><p>Ready to escape the ordinary? Get in touch and start planning your visit to Farmers Son Resort.</p><a className="btn btn-gold" href="mailto:hello@farmerssonresort.com?subject=Resort%20Enquiry">Send an enquiry <ArrowRight size={18}/></a><p className="contact-note">Contact details and direct booking integration will be confirmed before launch.</p></div><div className="contact-art"><div className="contact-circle"><Leaf size={105} strokeWidth={0.55}/></div></div></section>
+  <section id="contact" className="contact-section section-pad"><div className="contact-copy"><div className="eyebrow light">05 / COME STAY WITH US</div><h2>Your next chapter<br/><em>starts here.</em></h2><p>Ready to escape the ordinary? Get in touch and start planning your visit to Farmers Son Resort.</p><a className="btn btn-gold" href="https://www.farmerssonresort.com/">Visit current website <ArrowRight size={18}/></a><p className="contact-note">Contact details and direct booking integration will be confirmed before launch.</p></div><div className="contact-art"><div className="contact-circle"><Leaf size={105} strokeWidth={0.55}/></div></div></section>
 
   <footer className="footer"><div className="footer-top"><a href="#home" className="brand footer-brand"><span className="brand-mark"><Leaf size={23} strokeWidth={1.5}/></span><span>FARMERS SON <small>RESORT</small></span></a><p>A place to pause, reconnect, and feel at home in nature.</p><div className="footer-links"><a href="#about">Our Story</a><a href="#stays">Stay</a><a href="#experiences">Experiences</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Farmers Son Resort</span><span>MADE FOR THE MOMENTS THAT MATTER</span><a href="#home">Back to top ↑</a></div></footer>
 </main>
