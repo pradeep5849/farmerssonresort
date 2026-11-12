@@ -1,0 +1,489 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Leaf, MapPin, Phone, MessageCircle } from "lucide-react";
+import media from "@/lib/media.json";
+import {
+  business,
+  stays,
+  activityGroups,
+  paidActivities,
+  whatsapp,
+  navigation,
+} from "@/lib/site";
+import BookingLink from "./booking-link";
+import EnquiryForm from "./enquiry-form";
+export function Photo({
+  name,
+  className = "",
+  priority = false,
+  sizes = "(max-width: 700px) 90vw, 45vw",
+}: {
+  name: string;
+  className?: string;
+  priority?: boolean;
+  sizes?: string;
+}) {
+  const m = media.find((x) => x.src === `/images/${name}.webp`);
+  if (!m) throw new Error(`Missing photograph ${name}`);
+  return (
+    <Image
+      src={m.src}
+      alt={m.alt}
+      width={m.width}
+      height={m.height}
+      sizes={sizes}
+      priority={priority}
+      className={className}
+    />
+  );
+}
+export function PageIntro({
+  label,
+  title,
+  description,
+}: {
+  label: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <section className="page-intro">
+      <span className="eyebrow">{label}</span>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </section>
+  );
+}
+export function Heading({
+  label,
+  children,
+  description,
+}: {
+  label: string;
+  children: React.ReactNode;
+  description?: string;
+}) {
+  return (
+    <div className="section-heading">
+      <div>
+        <div className="eyebrow">{label}</div>
+        <h2>{children}</h2>
+      </div>
+      {description && <p>{description}</p>}
+    </div>
+  );
+}
+export function Story() {
+  return (
+    <section id="about" className="intro section-pad">
+      <div className="intro-side">
+        <div className="eyebrow">01 / ROOTED IN MALNAD</div>
+        <Leaf size={65} strokeWidth={0.7} />
+      </div>
+      <div className="intro-copy">
+        <h2>
+          A little closer to
+          <br />
+          <em>what matters.</em>
+        </h2>
+        <p>
+          A palm-lined path. A splash in the pool. A meal shared after a day
+          outdoors. At Farmers Son Resort, the pleasures are simple and the
+          welcome is warm.
+        </p>
+        <p>
+          Set amid coffee plantations in Kittaganamane, near Sakleshpur and
+          Hassan, our budget-friendly adventure stay brings together rustic
+          accommodation, local food and room to play. Come for a family break, a
+          friends’ reunion or a group getaway.
+        </p>
+        <Link href="/about-us/" className="underlined-link">
+          Get to know the resort <ArrowRight size={17} />
+        </Link>
+      </div>
+    </section>
+  );
+}
+export function StaySection({ full = false }: { full?: boolean }) {
+  return (
+    <section id="stays" className="stay-section section-pad">
+      <Heading
+        label="02 / FIND YOUR STAY"
+        description="Wood, bamboo or canvas. Choose a simple stay with its own character, and let the team help with the details."
+      >
+        Your own corner
+        <br />
+        of <em>the outdoors.</em>
+      </Heading>
+      <div className="stay-grid">
+        {(full ? stays : stays.slice(0, 3)).map((s, i) => (
+          <article id={s.id} className="stay-card" key={s.id}>
+            <Link
+              href={`/accommodation/#${s.id}`}
+              tabIndex={-1}
+              aria-hidden="true"
+            >
+              <Photo name={s.image} />
+            </Link>
+            <div className="stay-card-copy">
+              <span className="eyebrow">STAY / 0{i + 1}</span>
+              <h3>{s.name}</h3>
+              <p>{s.detail}</p>
+              {full && (
+                <>
+                  <ul>
+                    {s.amenities.map((a) => (
+                      <li key={a}>{a}</li>
+                    ))}
+                  </ul>
+                  <p className="fine-print">{s.extra}</p>
+                </>
+              )}
+              <BookingLink
+                className="underlined-link"
+                href={whatsapp(
+                  `Hello Farmers Son Resort, please share availability and rates for ${s.name.toLowerCase()}.`,
+                )}
+                kind="whatsapp"
+                placement={`stay_${s.id}`}
+              >
+                Enquire about this stay <ArrowRight size={16} />
+              </BookingLink>
+            </div>
+          </article>
+        ))}
+      </div>
+      {!full && (
+        <Link href="/accommodation/" className="section-link">
+          Explore all six stay options <ArrowRight size={17} />
+        </Link>
+      )}
+    </section>
+  );
+}
+export function Experiences({ full = false }: { full?: boolean }) {
+  return (
+    <section id="experiences" className="experience-section section-pad">
+      <Heading
+        label="03 / DAYS WELL SPENT"
+        description="A little adventure, plenty of play and time to slow down. Ask which activities are running on your dates."
+      >
+        Make room for
+        <br />
+        <em>a little more fun.</em>
+      </Heading>
+      <div className="experience-grid">
+        {activityGroups.map((g, i) => (
+          <article className="experience-card" key={g.name}>
+            <Photo name={g.image} />
+            <div className="experience-copy">
+              <span className="eyebrow">0{i + 1} / EXPERIENCE</span>
+              <h3>{g.name}</h3>
+              <ul>
+                {g.items.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      {full ? (
+        <>
+          <div className="tariff-intro">
+            <h3>Published packages</h3>
+            <p>
+              Prices below are published on the current resort website. Confirm
+              availability, current rates, inclusions and activity timings
+              directly before booking.
+            </p>
+          </div>
+          <div className="tariff-grid">
+            <article>
+              <span className="eyebrow">BAMBOO / DORMITORY / ARMY TENT</span>
+              <h3>
+                ₹1,785 <small>/ guest</small>
+              </h3>
+              <p>
+                GST included. Ask the team to confirm the accommodation and
+                package inclusions for your dates.
+              </p>
+            </article>
+            <article>
+              <span className="eyebrow">ALPINE TENT STAY</span>
+              <h3>
+                ₹1,575 <small>/ guest</small>
+              </h3>
+              <p>
+                GST included. Confirm tent allocation, meal inclusions and
+                activity access.
+              </p>
+            </article>
+            <article>
+              <span className="eyebrow">DAY ACTIVITIES · WITHOUT STAY</span>
+              <h3>
+                ₹1,000 <small>/ guest</small>
+              </h3>
+              <p>
+                GST extra. Contact us for timings, inclusions and group
+                arrangements.
+              </p>
+            </article>
+          </div>
+          <p className="fine-print">
+            Cottage and car-stay rates, children’s charges and custom group
+            packages are confirmed on enquiry.
+          </p>
+          <h3 className="table-heading">Optional paid activities</h3>
+          <div className="table-scroll">
+            <table>
+              <caption>
+                Published activity charges · subject to staff availability and
+                fixed timings
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Activity</th>
+                  <th scope="col">Published price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {paidActivities.map(([a, p]) => (
+                  <tr key={a}>
+                    <th scope="row">{a}</th>
+                    <td>{p}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="fine-print">
+            *The source lists ATV and dirt bike charges for “2 slabs”; ask the
+            team to explain the duration or circuit before paying. Backwater
+            water games are also advertised; the price and rider conditions
+            require confirmation.
+          </p>
+          <div className="editorial-pair">
+            <Photo name="resort-dining-hall" />
+            <div>
+              <span className="eyebrow">AFTER A DAY OUTSIDE</span>
+              <h3>
+                Good food.
+                <br />
+                Better company.
+              </h3>
+              <p>
+                Share local Malnad food in the resort’s covered dining hall. Ask
+                about menus, dietary requirements, campfire arrangements and the
+                drive-in movie schedule when planning your visit.
+              </p>
+              <BookingLink
+                href={whatsapp()}
+                kind="whatsapp"
+                placement="activities"
+                className="underlined-link"
+              >
+                Plan your visit <ArrowRight size={16} />
+              </BookingLink>
+            </div>
+          </div>
+        </>
+      ) : (
+        <Link href="/activity-tariffs/" className="section-link">
+          See activities & published tariffs <ArrowRight size={17} />
+        </Link>
+      )}
+    </section>
+  );
+}
+export function Reviews() {
+  return (
+    <section className="reviews section-pad">
+      <Heading
+        label="WORDS FROM OUR GUESTS"
+        description="Guest comments reproduced from the current resort homepage. Read more experiences on TripAdvisor."
+      >
+        Small moments.
+        <br />
+        <em>Lasting memories.</em>
+      </Heading>
+      <div className="reviews-grid">
+        <figure>
+          <blockquote>
+            “Well maintained room and playing area service boy is good with
+            customers.”
+          </blockquote>
+          <figcaption>Sridhar Reddy · quoted on the resort website</figcaption>
+        </figure>
+        <figure>
+          <blockquote>
+            “Budgeted stay and swimming pool is very neat and clean....
+            Surrounded by coffee plantation kids play zone is neat and clean”
+          </blockquote>
+          <figcaption>Indira H · quoted on the resort website</figcaption>
+        </figure>
+      </div>
+      <a
+        href={business.reviews}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underlined-link"
+      >
+        Read reviews on TripAdvisor ↗
+      </a>
+    </section>
+  );
+}
+export function Location() {
+  return (
+    <section id="location" className="location section-pad">
+      <div className="editorial-pair">
+        <Photo name="resort-garden-walkway" />
+        <div>
+          <span className="eyebrow">A LITTLE OFF THE EVERYDAY</span>
+          <h2>
+            Find your way
+            <br />
+            <em>to Sakleshpur.</em>
+          </h2>
+          <p>
+            Our Kittaganamane setting is about 3 km off NH 75. Use the resort
+            map pin for the final approach.
+          </p>
+          <address>
+            <MapPin size={19} />
+            <span>{business.address}</span>
+          </address>
+          <a
+            href={business.maps}
+            className="underlined-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get driving directions ↗
+          </a>
+          <p className="fine-print">
+            Make time to explore Manjarabad Fort, Belur, Shettihalli Rosary
+            Church or Bisle Ghat. Ask the team about current access and travel
+            conditions.
+          </p>
+          <Link href="/blogs/" className="text-link dark">
+            Explore the travel journal <ArrowRight size={16} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+export function Contact() {
+  return (
+    <section id="contact" className="contact-section section-pad">
+      <div className="contact-copy">
+        <div className="eyebrow light">YOUR NEXT GOOD MEMORY</div>
+        <h2>
+          Come for the day.
+          <br />
+          <em>Stay for the feeling.</em>
+        </h2>
+        <p>
+          Tell us your dates, group size and the kind of break you have in mind.
+          Our team will help you choose a stay and confirm the details.
+        </p>
+        <div className="contact-links">
+          <BookingLink
+            kind="phone"
+            placement="contact"
+            href={business.phoneHref}
+          >
+            <Phone size={17} />
+            {business.phone}
+          </BookingLink>
+          <BookingLink
+            kind="phone"
+            placement="contact_alternate"
+            href={business.alternateHref}
+          >
+            <Phone size={17} />
+            {business.alternatePhone}
+          </BookingLink>
+          <BookingLink
+            kind="email"
+            placement="contact_email"
+            href={`mailto:${business.email}`}
+          >
+            {business.email}
+          </BookingLink>
+          <a href="mailto:farmerssonresort2@gmail.com">
+            farmerssonresort2@gmail.com
+          </a>
+          <a href="mailto:farmerssonresort275@gmail.com">
+            farmerssonresort275@gmail.com
+          </a>
+        </div>
+        <p className="fine-print">
+          For a quick reply, please call. The current website advises that email
+          replies may take up to 48 hours.
+        </p>
+      </div>
+      <EnquiryForm />
+    </section>
+  );
+}
+export function Footer() {
+  return (
+    <>
+      <footer className="footer">
+        <div className="footer-top">
+          <Link href="/" className="brand">
+            <span className="brand-mark">
+              <Leaf size={23} />
+            </span>
+            <span>
+              FARMERS SON<small>RESORT · SAKLESHPUR</small>
+            </span>
+          </Link>
+          <p>
+            Simple stays. Outdoor days.
+            <br />
+            Good company in Malnad.
+            <br />
+            <span className="footer-address">{business.address}</span>
+          </p>
+          <nav className="footer-links" aria-label="Footer navigation">
+            {navigation.map(([n, u]) => (
+              <Link href={u} key={u}>
+                {n}
+              </Link>
+            ))}
+            <Link href="/privacy/">Privacy</Link>
+          </nav>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Farmers Son Resort</span>
+          <span>
+            Owned & managed by M/s. Sathyamma Rural Hospitality Pvt Ltd
+          </span>
+          <a href="#main-content">Back to top ↑</a>
+        </div>
+      </footer>
+      <aside className="mobile-booking" aria-label="Quick booking enquiries">
+        <BookingLink
+          kind="phone"
+          placement="mobile_sticky"
+          href={business.phoneHref}
+        >
+          <Phone size={18} />
+          Call to book
+        </BookingLink>
+        <BookingLink
+          kind="whatsapp"
+          placement="mobile_sticky"
+          href={whatsapp()}
+        >
+          <MessageCircle size={18} />
+          WhatsApp enquiry
+        </BookingLink>
+      </aside>
+    </>
+  );
+}
