@@ -140,7 +140,7 @@ function AmenityIcon({ text }: { text: string }) {
             ? Zap
             : /network/.test(text)
               ? Signal
-              : /bathroom|Hot water/.test(text)
+              : /bathroom|hot water/i.test(text)
                 ? ShowerHead
                 : /restroom/.test(text)
                   ? DoorOpen
