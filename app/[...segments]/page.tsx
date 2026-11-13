@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { breadcrumbSchema } from "@/lib/structured-data";
 import archives from "@/lib/archives.json";
 import { PageIntro } from "@/components/sections";
 import { ArticleCards, Pagination } from "@/components/journal";
@@ -81,7 +82,17 @@ export default async function Archive({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+          __html: JSON.stringify([
+            schema,
+            breadcrumbSchema([
+              { name: "Home", path: "/" },
+              { name: "Journal", path: "/blogs/" },
+              {
+                name: a.title + (a.page > 1 ? ` · ${a.page}` : ""),
+                path: a.path,
+              },
+            ]),
+          ]).replace(/</g, "\\u003c"),
         }}
       />
     </>

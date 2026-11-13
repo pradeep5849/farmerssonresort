@@ -177,3 +177,22 @@ for (const logo of recognitionLogos) {
   );
 }
 console.log("Verified local ATOAI, Travelmyth and TripAdvisor logo sources.");
+
+const mediaFamilies = JSON.parse(
+  await readFile("lib/legacy-media-families.json", "utf8"),
+);
+const familyKeys = new Set();
+for (const family of mediaFamilies) {
+  const key = `${family.stem}.${family.extension}`;
+  assert.ok(!familyKeys.has(key), `Unique media family ${key}`);
+  familyKeys.add(key);
+  assert.ok(family.stem.startsWith("/wp-content/uploads/"), key);
+  assert.ok(
+    family.destination.startsWith("/images/"),
+    `Local image target ${key}`,
+  );
+  await stat(`public${family.destination}`);
+}
+console.log(
+  `Verified ${familyKeys.size} legacy media families and local targets.`,
+);

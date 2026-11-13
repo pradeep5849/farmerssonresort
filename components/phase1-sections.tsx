@@ -85,8 +85,7 @@ export function AccommodationComparison() {
       >
         <table>
           <caption>
-            All six verified stay categories · published rates are per guest,
-            not a room price
+            All six stay categories · prices are per person per day
           </caption>
           <thead>
             <tr>
@@ -100,7 +99,7 @@ export function AccommodationComparison() {
             {stays.map((s) => (
               <tr key={s.id}>
                 <th scope="row">
-                  <Link href={`/accommodation/#${s.id}`}>{s.name}</Link>
+                  <a href={`#${s.id}`}>{s.name}</a>
                 </th>
                 <td>{s.bathroom}</td>
                 <td>{s.occupancy}</td>
@@ -134,6 +133,9 @@ export function DayOuting() {
               Bring your family or friends for a day of pool time, games and
               outdoor play at Farmers Son Resort. Tell the team your date and
               group size to plan the right visit.
+            </p>
+            <p>
+              <strong>Day outing hours: {business.dayVisitHours}</strong>
             </p>
             <div className="published-day-rate">
               <strong>
@@ -185,9 +187,9 @@ export function DayOuting() {
           <article>
             <h3>Arrival, meals & refreshments</h3>
             <p>
-              Day-visit arrival and departure times, meals and refreshments are
-              not clearly specified with the ₹1,000 tariff. Ask the team to
-              confirm the schedule and everything included before paying.
+              Day outings run from 10 am to 5 pm. Ask the team to confirm meals,
+              refreshments and everything included with your selected package
+              before paying.
             </p>
           </article>
           <article>

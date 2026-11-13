@@ -29,14 +29,14 @@ try {
   });
   await mkdir("test-results/lighthouse", { recursive: true });
   const summaries = [];
-  for (const path of ["/", "/day-outing/"]) {
+  for (const path of ["/", "/accommodation/", "/day-outing/"]) {
     const result = await lighthouse("http://127.0.0.1:3219" + path, {
       port: chrome.port,
       output: ["html", "json"],
       logLevel: "error",
       onlyCategories: ["performance", "accessibility", "best-practices", "seo"],
     });
-    const name = path === "/" ? "home" : "day-outing";
+    const name = path === "/" ? "home" : path.replaceAll("/", "");
     await writeFile(`test-results/lighthouse/${name}.html`, result.report[0]);
     await writeFile(`test-results/lighthouse/${name}.json`, result.report[1]);
     const lhr = result.lhr;

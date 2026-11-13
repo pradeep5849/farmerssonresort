@@ -14,6 +14,9 @@ const queries = JSON.parse(
 );
 const archives = JSON.parse(await readFile("lib/archives.json", "utf8"));
 const posts = JSON.parse(await readFile("lib/posts.json", "utf8"));
+const mediaFamilies = JSON.parse(
+  await readFile("lib/legacy-media-families.json", "utf8"),
+);
 const indexable = process.env.SITE_INDEXABLE === "true";
 const origin = "http://127.0.0.1:3217";
 const server = spawn(
@@ -127,6 +130,38 @@ try {
     canonicalTarget.searchParams.get("utm_source"),
     "canonical-test",
   );
+  // Old original/scaled/thumbnail names must reach the local image, not WordPress.
+  await batch(mediaFamilies, async (family) => {
+    for (const suffix of ["", "-scaled", "-150x150", "-scaled-1024x768"]) {
+      const old = `${family.stem}${suffix}.${family.extension}`;
+      const r = await request(old);
+      assert.equal(r.status, 308, `Media redirect ${old}`);
+      const target = new URL(r.headers.get("location"), origin);
+      assert.equal(
+        target.origin,
+        origin,
+        `Self-hosted media destination ${old}`,
+      );
+      assert.equal(target.pathname, family.destination, old);
+      assert.equal(
+        target.search,
+        "",
+        `Canonical image without variant query ${old}`,
+      );
+    }
+  });
+  const unknownMedia = await request(
+    "/wp-content/uploads/2025/05/unknown-image-150x150.jpg",
+  );
+  assert.equal(
+    unknownMedia.status,
+    404,
+    "Unknown media must not get a guessed replacement",
+  );
+  const removedCar = await request(
+    "/wp-content/uploads/2025/05/sakleshpur-25.webp",
+  );
+  assert.equal(removedCar.status, 404, "Removed car photo remains removed");
   // Permanent redirects keep ad attribution query parameters.
   const utm = await request(
     "/prices-and-offers/?utm_source=seo-test&gclid=example",
@@ -180,7 +215,7 @@ try {
     "All original posts in RSS",
   );
   console.log(
-    `SEO HTTP checks passed: ${inventory.length} legacy page/archive URLs, ${redirects.length} permanent redirects, ${queries.filter((q) => q.destination !== "/").length} WordPress query permalinks, ${archives.length} archive pages; ${indexable ? "production indexing" : "preview noindex"}, RSS, UTM retention and genuine 404 verified.`,
+    `SEO HTTP checks passed: ${inventory.length} legacy page/archive URLs, ${redirects.length} exact redirects + ${mediaFamilies.length} media families, ${queries.filter((q) => q.destination !== "/").length} WordPress query permalinks, ${archives.length} archive pages; ${indexable ? "production indexing" : "preview noindex"}, RSS, UTM retention and genuine 404 verified.`,
   );
 } catch (error) {
   console.error(error);

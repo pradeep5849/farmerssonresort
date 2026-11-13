@@ -5,12 +5,12 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
 }) => {
   await page.goto("/accommodation/");
   const prices = [
-    ["pinewood-cottages", "₹2,200 / person"],
-    ["bamboo-cabins", "₹1,700 / person"],
+    ["pinewood-cottages", "₹2,200 / person / day"],
+    ["bamboo-cabins", "₹1,700 / person / day"],
     ["bamboo-dormitory", "₹1,700 / person / day"],
-    ["army-tents", "₹1,700 / person"],
-    ["alpine-tents", "₹1,575 / person"],
-    ["pepper-trail-room", "₹2,000 / person"],
+    ["army-tents", "₹1,700 / person / day"],
+    ["alpine-tents", "₹1,575 / person / day"],
+    ["pepper-trail-room", "₹2,000 / person / day"],
   ];
   for (const [id, price] of prices) {
     const card = page.locator(`#${id}`);
@@ -60,10 +60,10 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
   await expect(page.locator("main")).not.toContainText("₹1,785");
   await page.goto("/");
   await expect(page.locator("#pinewood-cottages .stay-price")).toHaveText(
-    "₹2,200 / person",
+    "₹2,200 / person / day",
   );
   await expect(page.locator("#bamboo-cabins .stay-price")).toHaveText(
-    "₹1,700 / person",
+    "₹1,700 / person / day",
   );
 });
 
