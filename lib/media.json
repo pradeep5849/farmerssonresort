@@ -132,30 +132,6 @@
     "bytes": 30952
   },
   {
-    "src": "/images/mercedes-car-stay.webp",
-    "alt": "Mercedes car converted for the resort car stay",
-    "category": "Accommodation",
-    "width": 600,
-    "height": 600,
-    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-25.webp",
-    "originalWidth": 600,
-    "originalHeight": 600,
-    "sourceSha256": "88fe2a9f68891c0d7aa454d63704030070104422ba3de8e92273c359804c6599",
-    "bytes": 62506
-  },
-  {
-    "src": "/images/car-stay-interior.webp",
-    "alt": "Bed inside the converted Mercedes car",
-    "category": "Accommodation",
-    "width": 600,
-    "height": 600,
-    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-27.webp",
-    "originalWidth": 600,
-    "originalHeight": 600,
-    "sourceSha256": "c82efdd6baf0dc038ab8c04feaa1e7d480a67f27fed08c9e0a0375b782b7f936",
-    "bytes": 30430
-  },
-  {
     "src": "/images/resort-swimming-pool.webp",
     "alt": "Swimming pool beside the resort changing rooms",
     "category": "Swimming pool",

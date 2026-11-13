@@ -2142,3 +2142,23 @@ tbody tr:nth-child(even) {
   aspect-ratio: 9 / 16;
   object-fit: contain;
 }
+.stay-card-social {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #dce0d5;
+}
+.stay-card-social > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.stay-card-social a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

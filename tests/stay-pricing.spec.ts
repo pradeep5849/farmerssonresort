@@ -20,6 +20,15 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
       .getByRole("row")
       .filter({ has: page.getByRole("link", { name, exact: true }) });
     await expect(row).toContainText(price);
+    await expect(
+      card.getByRole("link", { name: "Instagram", exact: true }),
+    ).toHaveAttribute("href", "https://www.instagram.com/farmerssoncamping/");
+    await expect(
+      card.getByRole("link", { name: "YouTube", exact: true }),
+    ).toHaveAttribute(
+      "href",
+      "https://youtube.com/@farmerssonresortadventurou2065",
+    );
     const booking = card.getByRole("link", { name: "Book Now", exact: true });
     const href = await booking.getAttribute("href");
     expect(href).toContain("https://wa.me/918971998888");
@@ -36,6 +45,10 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
     "approximately 10 metres",
   );
   await expect(page.locator("#army-tents")).toContainText("outside the tents");
+  await page.goto("/gallery-pinterest/");
+  await expect(
+    page.getByRole("img", { name: /Mercedes|car stay|converted.*car/i }),
+  ).toHaveCount(0);
   await page.goto("/contact-us/");
   const preference = page.getByLabel("Stay preference");
   await preference.selectOption("Pepper Trail Room – 2 Sharing");

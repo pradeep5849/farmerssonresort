@@ -181,9 +181,6 @@ export function StaySection({ full = false }: { full?: boolean }) {
               </Link>
             )}
             <div className="stay-card-copy">
-              {s.id === "pepper-trail-room" && (
-                <span id="car-stay" aria-hidden="true" />
-              )}
               <span className="eyebrow">STAY / 0{i + 1}</span>
               <h3>{s.name}</h3>
               <p className="stay-price">{stayPrice(s)}</p>
@@ -235,6 +232,25 @@ export function StaySection({ full = false }: { full?: boolean }) {
               >
                 Book Now <ArrowRight size={16} />
               </BookingLink>
+              <div className="stay-card-social">
+                <p>See more real photos and videos before booking.</p>
+                <div>
+                  <a
+                    href="https://www.instagram.com/farmerssoncamping/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Instagram size={17} aria-hidden="true" /> Instagram
+                  </a>
+                  <a
+                    href="https://youtube.com/@farmerssonresortadventurou2065"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Youtube size={17} aria-hidden="true" /> YouTube
+                  </a>
+                </div>
+              </div>
             </div>
           </article>
         ))}
