@@ -9,9 +9,12 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        indexable: ["false", "true"]
     env:
       NEXT_TELEMETRY_DISABLED: "1"
-      SITE_INDEXABLE: "false"
+      SITE_INDEXABLE: ${{ matrix.indexable }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,4 +26,5 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm run validate
+      - run: npm run test:seo
       - run: npm audit --omit=dev --audit-level=high

@@ -1,4 +1,4 @@
-export const siteUrl = "https://www.farmerssonresort.com";
+export const siteUrl = "https://farmerssonresort.com";
 export const indexingEnabled = process.env.SITE_INDEXABLE === "true";
 export const business = {
   name: "Farmers Son Resort",

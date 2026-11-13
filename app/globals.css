@@ -1330,3 +1330,127 @@ tbody tr:nth-child(even) {
     transition: none !important;
   }
 }
+/* Existing journal routes and archive navigation */
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  color: var(--muted);
+}
+.breadcrumbs a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.article-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+.article-topics a {
+  padding: 10px 15px;
+  background: var(--sand);
+  font-size: 12px;
+  min-height: 40px;
+}
+.journal-image {
+  margin: 35px 0;
+}
+.journal-image img {
+  width: 100%;
+  height: auto;
+  max-height: 650px;
+  object-fit: contain;
+}
+.journal-card > a:first-child > img {
+  width: calc(100% + 60px);
+  max-width: none;
+  margin: -30px -30px 25px;
+  height: 200px;
+  object-fit: cover;
+}
+.pagination {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 45px 0;
+}
+.pagination a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #8b967e;
+}
+.pagination a[aria-current="page"] {
+  background: var(--forest);
+  color: white;
+}
+.archive-summary {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+.faq-list {
+  max-width: 850px;
+  margin: auto;
+}
+.faq-list details {
+  border-bottom: 1px solid #b8c0aa;
+  padding: 20px 0;
+}
+.faq-list summary {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  line-height: 1.5;
+  cursor: pointer;
+  padding: 10px 0;
+}
+.faq-list p {
+  font-size: 15px;
+  color: var(--muted);
+}
+.directory-group {
+  margin: 35px 0;
+}
+.directory-group h2 {
+  font-size: 36px;
+}
+.directory-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px 30px;
+  list-style: none;
+  padding: 0;
+}
+.directory-links a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  font-size: 14px;
+  line-height: 1.8;
+  display: block;
+  padding: 8px 0;
+}
+.related-articles {
+  background: var(--sand);
+}
+.related-articles > h2 {
+  font-size: 42px;
+  margin-bottom: 35px;
+}
+@media (max-width: 850px) {
+  .directory-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .directory-links {
+    grid-template-columns: 1fr;
+  }
+  .faq-list summary {
+    font-size: 22px;
+  }
+}

@@ -1,17 +1,32 @@
 import type { MetadataRoute } from "next";
 import posts from "@/lib/posts.json";
+import archives from "@/lib/archives.json";
 import { siteUrl, indexingEnabled } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!indexingEnabled) return [];
-  return [
-    "",
-    "about-us",
-    "accommodation",
-    "activity-tariffs",
-    "gallery-pinterest",
-    "contact-us",
-    "blogs",
-    "privacy",
-    ...posts.map((p) => p.slug),
-  ].map((p) => ({ url: `${siteUrl}/${p ? p + "/" : ""}` }));
+  const core = [
+    "/",
+    "/about-us/",
+    "/accommodation/",
+    "/activity-tariffs/",
+    "/gallery-pinterest/",
+    "/contact-us/",
+    "/blogs/",
+    "/privacy/",
+    "/faq-page/",
+    "/site-map/",
+    "/video/",
+  ];
+  const entries: MetadataRoute.Sitemap = core.map((path) => ({
+    url: siteUrl + path,
+  }));
+  for (const p of posts)
+    entries.push({
+      url: `${siteUrl}/${p.slug}/`,
+      lastModified: new Date(p.modifiedAt),
+      ...(p.image ? { images: [siteUrl + p.image.src] } : {}),
+    });
+  for (const a of archives)
+    if (!core.includes(a.path)) entries.push({ url: siteUrl + a.path });
+  return entries;
 }

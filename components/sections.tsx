@@ -455,6 +455,14 @@ export function Footer() {
                 {n}
               </Link>
             ))}
+            <Link href="/faq-page/">FAQs</Link>
+            <Link href="/site-map/">All pages & topics</Link>
+            <a
+              href="https://www.facebook.com/farmerssonresort"
+              rel="noopener noreferrer"
+            >
+              Facebook
+            </a>
             <Link href="/privacy/">Privacy</Link>
           </nav>
         </div>

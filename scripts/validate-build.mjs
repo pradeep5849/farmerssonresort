@@ -83,7 +83,12 @@ for (const [route, body] of documents) {
       );
     links++;
   }
-  assert.ok(body.includes("noindex"), `${route}: preview must not be indexed`);
+  const robots = body.match(/<meta name="robots" content="([^"]+)"/)[1];
+  assert.equal(
+    robots.includes("noindex"),
+    process.env.SITE_INDEXABLE !== "true",
+    `${route}: correct indexing policy`,
+  );
   assert.ok(
     !/PHOTOGRAPHY COMING SOON|Contact details.*confirmed before launch/.test(
       body,

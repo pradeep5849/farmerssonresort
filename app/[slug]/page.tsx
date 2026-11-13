@@ -12,6 +12,15 @@ import {
   Reviews,
 } from "@/components/sections";
 import Gallery from "@/components/gallery";
+import {
+  RichArticle,
+  ArticleCards,
+  Pagination,
+  ArticleTopics,
+  RelatedArticles,
+} from "@/components/journal";
+import archives from "@/lib/archives.json";
+import faqs from "@/lib/faqs.json";
 import posts from "@/lib/posts.json";
 import { siteUrl } from "@/lib/site";
 const pages: Record<
@@ -54,6 +63,24 @@ const pages: Record<
       "Explore the resort’s travel journal, with local guides to Sakleshpur, Hassan, heritage temples and Western Ghats viewpoints.",
     label: "THE TRAVEL JOURNAL",
   },
+  "faq-page": {
+    title: "A few things before you go.",
+    description:
+      "Answers from the resort’s existing Sakleshpur travel FAQs, with links to stays, activities and direct booking enquiries.",
+    label: "SAKLESHPUR FAQs",
+  },
+  "site-map": {
+    title: "Find your way around.",
+    description:
+      "Browse stays, activities, travel guides, categories and topics from the Farmers Son Resort website.",
+    label: "WEBSITE DIRECTORY",
+  },
+  video: {
+    title: "A glimpse of life here.",
+    description:
+      "Watch the original Farmers Son Resort video and explore real photographs of the property.",
+    label: "THE RESORT FILM",
+  },
   privacy: {
     title: "Your visit. Your choices.",
     description:
@@ -75,12 +102,28 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = pages[slug] || posts.find((p) => p.slug === slug);
   if (!p) return {};
-  const description = "description" in p ? p.description : p.excerpt;
+  const description = p.description;
   return {
-    title: p.title,
+    title: "seoTitle" in p ? { absolute: p.seoTitle } : p.title,
     description,
     alternates: { canonical: `/${slug}/` },
-    openGraph: { title: p.title, description, url: `/${slug}/` },
+    openGraph: {
+      title: p.title,
+      description,
+      url: `/${slug}/`,
+      ...("image" in p && p.image
+        ? {
+            images: [
+              {
+                url: p.image.src,
+                width: p.image.width,
+                height: p.image.height,
+                alt: p.image.alt,
+              },
+            ],
+          }
+        : {}),
+    },
   };
 }
 export default async function Page({
@@ -97,7 +140,9 @@ export default async function Page({
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       headline: p.title,
-      datePublished: p.date,
+      datePublished: p.publishedAt,
+      dateModified: p.modifiedAt,
+      ...(p.image ? { image: siteUrl + p.image.src } : {}),
       mainEntityOfPage: `${siteUrl}/${p.slug}/`,
       publisher: { "@type": "Organization", name: "Farmers Son Resort" },
     };
@@ -119,13 +164,19 @@ export default async function Page({
             })}{" "}
             · Farmers Son Resort journal
           </p>
-          {p.blocks.map((b, i) =>
-            b.type === "h2" ? (
-              <h2 key={i}>{b.text}</h2>
-            ) : (
-              <p key={i}>{b.text}</p>
-            ),
-          )}
+          <nav className="breadcrumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span>/</span>
+            <Link href="/blogs/">Journal</Link>
+            <span>/</span>
+            <span aria-current="page">{p.title}</span>
+          </nav>
+          <ArticleTopics post={p} />
+          {p.image &&
+            !p.content.some(
+              (b) => b.type === "image" && b.src === p.image?.src,
+            ) && <RichArticle blocks={[{ type: "image", ...p.image }]} />}
+          <RichArticle blocks={p.content} />
           <p className="fine-print">
             Travel access, opening times and local conditions can change.
             Confirm current arrangements before setting out.
@@ -134,6 +185,7 @@ export default async function Page({
             ← Back to the journal
           </Link>
         </article>
+        <RelatedArticles slug={p.slug} />
         <Contact />
         <script
           type="application/ld+json"
@@ -232,26 +284,124 @@ export default async function Page({
       )}
       {slug === "blogs" && (
         <section className="section-pad">
-          <div className="article-grid">
-            {posts.map((p) => (
-              <article className="journal-card" key={p.slug}>
-                <time dateTime={p.date}>
-                  {new Date(p.date).toLocaleDateString("en-IN", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                    timeZone: "Asia/Kolkata",
-                  })}
-                </time>
-                <h2>
-                  <Link href={`/${p.slug}/`}>{p.title}</Link>
-                </h2>
-                <p>{p.excerpt}</p>
-                <Link className="underlined-link" href={`/${p.slug}/`}>
-                  Read the guide →
-                </Link>
-              </article>
+          <ArticleCards
+            slugs={archives.find((a) => a.path === "/blogs/")!.postSlugs}
+          />
+          <Pagination
+            basePath="/blogs/"
+            page={1}
+            pages={Math.ceil(posts.length / 10)}
+          />
+          <Link className="section-link" href="/site-map/">
+            Browse all categories & topics →
+          </Link>
+        </section>
+      )}
+      {slug === "faq-page" && (
+        <section className="section-pad">
+          <div className="faq-list">
+            {faqs.map((f) => (
+              <details key={f.question}>
+                <summary>{f.question}</summary>
+                <p>{f.answer}</p>
+              </details>
             ))}
+          </div>
+          <Link href="/contact-us/" className="section-link">
+            Ask the resort team →
+          </Link>
+        </section>
+      )}
+      {slug === "site-map" && (
+        <section className="section-pad">
+          <div className="directory-group">
+            <h2>Plan your stay</h2>
+            <ul className="directory-links">
+              {Object.entries(pages)
+                .filter(([key]) => key !== "site-map")
+                .map(([key, p]) => (
+                  <li key={key}>
+                    <Link href={`/${key}/`}>
+                      {p!.label === "PRIVACY"
+                        ? "Privacy"
+                        : key === "blogs"
+                          ? "Travel journal"
+                          : key === "faq-page"
+                            ? "Sakleshpur FAQs"
+                            : key === "video"
+                              ? "Resort video"
+                              : key === "about-us"
+                                ? "Our story"
+                                : key === "accommodation"
+                                  ? "Accommodation"
+                                  : key === "activity-tariffs"
+                                    ? "Activities & tariffs"
+                                    : key === "contact-us"
+                                      ? "Contact & location"
+                                      : "Resort gallery"}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </div>
+          <div className="directory-group">
+            <h2>Travel guides</h2>
+            <ul className="directory-links">
+              {posts.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/${p.slug}/`}>{p.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {["category", "tag", "date", "author"].map((kind) => (
+            <div key={kind} className="directory-group">
+              <h2>
+                {kind === "category"
+                  ? "Categories"
+                  : kind === "tag"
+                    ? "Topics"
+                    : kind === "date"
+                      ? "By month"
+                      : "By author"}
+              </h2>
+              <ul className="directory-links">
+                {archives
+                  .filter((a) => a.kind === kind && a.page === 1)
+                  .map((a) => (
+                    <li key={a.path}>
+                      <Link href={a.path}>
+                        {a.title} ({a.total})
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      )}
+      {slug === "video" && (
+        <section className="section-pad">
+          <div className="media-video">
+            <video
+              controls
+              preload="none"
+              poster="/images/pinewood-cottages-exterior.webp"
+              aria-label="Original resort video"
+            >
+              <source
+                src="https://farmerssonresort.com/wp-content/uploads/2025/04/video.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support video playback.
+            </video>
+            <p>
+              Original video from the resort website. Playback starts only when
+              you choose.
+            </p>
+            <Link href="/gallery-pinterest/" className="underlined-link">
+              Explore the photo gallery →
+            </Link>
           </div>
         </section>
       )}

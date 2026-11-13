@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
   description:
     "Discover rustic cottages, bamboo cabins, camping, swimming and outdoor adventures at Farmers Son Resort near Sakleshpur. Enquire directly for your next getaway.",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "application/rss+xml": "/feed/" } },
   robots: { index: indexingEnabled, follow: indexingEnabled },
   openGraph: {
     type: "website",

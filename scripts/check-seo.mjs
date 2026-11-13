@@ -1,0 +1,184 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { spawn } from "node:child_process";
+import { request as httpRequest } from "node:http";
+import { setTimeout as delay } from "node:timers/promises";
+const inventory = JSON.parse(
+  await readFile("docs/seo-url-inventory.json", "utf8"),
+);
+const redirects = JSON.parse(
+  await readFile("lib/legacy-redirects.json", "utf8"),
+);
+const queries = JSON.parse(
+  await readFile("lib/legacy-query-redirects.json", "utf8"),
+);
+const archives = JSON.parse(await readFile("lib/archives.json", "utf8"));
+const posts = JSON.parse(await readFile("lib/posts.json", "utf8"));
+const indexable = process.env.SITE_INDEXABLE === "true";
+const origin = "http://127.0.0.1:3217";
+const server = spawn(
+  process.execPath,
+  [
+    "node_modules/next/dist/bin/next",
+    "start",
+    "--hostname",
+    "127.0.0.1",
+    "--port",
+    "3217",
+  ],
+  {
+    stdio: ["ignore", "pipe", "pipe"],
+    env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
+  },
+);
+let logs = "";
+server.stdout.on("data", (b) => {
+  logs += b;
+});
+server.stderr.on("data", (b) => {
+  logs += b;
+});
+const normalize = (s) => s.replace(/\/$/, "") || "/";
+async function request(path) {
+  return fetch(origin + path, {
+    redirect: "manual",
+    signal: AbortSignal.timeout(20000),
+  });
+}
+async function target(path) {
+  let url = new URL(path, origin);
+  for (let i = 0; i < 6; i++) {
+    assert.equal(url.origin, origin, "Redirects must stay on the app host");
+    const r = await fetch(url, {
+      redirect: "manual",
+      method: "HEAD",
+      signal: AbortSignal.timeout(20000),
+    });
+    if ([301, 302, 307, 308].includes(r.status)) {
+      url = new URL(r.headers.get("location"), url);
+      continue;
+    }
+    return { response: r, url };
+  }
+  throw new Error("Redirect loop: " + path);
+}
+async function batch(rows, check) {
+  let cursor = 0;
+  await Promise.all(
+    Array.from({ length: 8 }, async () => {
+      while (cursor < rows.length) await check(rows[cursor++]);
+    }),
+  );
+}
+try {
+  let ready = false;
+  for (let i = 0; i < 100; i++) {
+    if (server.exitCode !== null) throw new Error(logs);
+    try {
+      if ((await request("/")).status === 200) {
+        ready = true;
+        break;
+      }
+    } catch {}
+    await delay(200);
+  }
+  assert.ok(ready, "Test server ready");
+  await batch(inventory, async (row) => {
+    const first = await request(row.path);
+    assert.equal(
+      first.status,
+      row.result === "preserved" ? 200 : 308,
+      `Legacy URL ${row.path}`,
+    );
+    const { response, url } = await target(row.path);
+    assert.equal(response.status, 200, `Final target: ${row.path}`);
+    assert.equal(
+      normalize(url.pathname),
+      normalize(new URL(row.destination, origin).pathname),
+      `Correct destination: ${row.path}`,
+    );
+  });
+  await batch(redirects, async (rule) => {
+    const { response, url } = await target(rule.source);
+    assert.equal(response.status, 200, `Redirect target ${rule.source}`);
+    assert.equal(
+      normalize(url.pathname),
+      normalize(new URL(rule.destination, origin).pathname),
+    );
+  });
+  // Use node:http here: fetch rewrites the Host header from the request URL.
+  const www = await new Promise((resolve, reject) => {
+    const req = httpRequest(
+      origin + "/about-us/?utm_source=canonical-test",
+      { headers: { Host: "www.farmerssonresort.com" } },
+      (response) => {
+        response.resume();
+        resolve(response);
+      },
+    );
+    req.on("error", reject);
+    req.end();
+  });
+  assert.equal(www.statusCode, 308, "Preserve canonical host redirect");
+  const canonicalTarget = new URL(www.headers.location);
+  assert.equal(canonicalTarget.origin, "https://farmerssonresort.com");
+  assert.equal(normalize(canonicalTarget.pathname), "/about-us");
+  assert.equal(
+    canonicalTarget.searchParams.get("utm_source"),
+    "canonical-test",
+  );
+  // Permanent redirects keep ad attribution query parameters.
+  const utm = await request(
+    "/prices-and-offers/?utm_source=seo-test&gclid=example",
+  );
+  const location = new URL(utm.headers.get("location"), origin);
+  assert.equal(location.searchParams.get("utm_source"), "seo-test");
+  assert.equal(location.searchParams.get("gclid"), "example");
+  for (const q of queries.filter((q) => q.destination !== "/")) {
+    const r = await request(`/?${q.key}=${q.id}`);
+    assert.equal(r.status, 308, `Old WordPress ID ${q.id}`);
+    assert.equal(
+      normalize(new URL(r.headers.get("location"), origin).pathname),
+      normalize(new URL(q.destination, origin).pathname),
+    );
+  }
+  for (const a of archives) {
+    const r = await request(a.path);
+    const body = await r.text();
+    assert.equal(r.status, 200, a.path);
+    assert.ok(
+      body.includes(`href="https://farmerssonresort.com${a.path}"`),
+      `Self canonical ${a.path}`,
+    );
+  }
+  const missing = await request("/this-page-does-not-exist/");
+  assert.equal(missing.status, 404, "Unknown URLs must remain 404");
+  const home = await request("/");
+  assert.equal(
+    home.headers.get("x-robots-tag"),
+    indexable ? null : "noindex, nofollow",
+  );
+  const robots = await (await request("/robots.txt")).text();
+  assert.ok(robots.includes(indexable ? "Allow: /" : "Disallow: /"));
+  const sitemap = await (await request("/sitemap.xml")).text();
+  const count = (sitemap.match(/<loc>/g) || []).length;
+  assert.equal(
+    count,
+    indexable ? 104 : 0,
+    "Only canonical pages in sitemap; none in previews",
+  );
+  const rss = await (await request("/feed/")).text();
+  assert.equal(
+    (rss.match(/<item>/g) || []).length,
+    posts.length,
+    "All original posts in RSS",
+  );
+  console.log(
+    `SEO HTTP checks passed: ${inventory.length} legacy page/archive URLs, ${redirects.length} permanent redirects, ${queries.filter((q) => q.destination !== "/").length} WordPress query permalinks, ${archives.length} archive pages; ${indexable ? "production indexing" : "preview noindex"}, RSS, UTM retention and genuine 404 verified.`,
+  );
+} catch (error) {
+  console.error(error);
+  process.exitCode = 1;
+} finally {
+  server.kill("SIGTERM");
+}
