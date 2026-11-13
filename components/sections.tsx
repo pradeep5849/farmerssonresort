@@ -45,7 +45,9 @@ export function Photo({
   priority?: boolean;
   sizes?: string;
 }) {
-  const m = media.find((x) => x.src === `/images/${name}.webp`);
+  const m = media.find(
+    (x) => x.src.slice(0, x.src.lastIndexOf(".")) === `/images/${name}`,
+  );
   if (!m) throw new Error(`Missing photograph ${name}`);
   return (
     <Image

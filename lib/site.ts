@@ -140,7 +140,7 @@ export const stays = [
   {
     id: "pepper-trail-room",
     name: "Pepper Trail Room – 2 Sharing",
-    image: "",
+    image: "pepper-trail-room",
     detail:
       "A cosy and comfortable room surrounded by the serene beauty of the coffee plantation, perfect for a relaxing stay for 2 guests.",
     price: 2000,

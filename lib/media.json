@@ -253,7 +253,7 @@
   },
   {
     "src": "/images/childrens-play-area.webp",
-    "alt": "Children\u2019s play equipment among the resort trees",
+    "alt": "Children’s play equipment among the resort trees",
     "category": "Activities",
     "width": 1440,
     "height": 1440,
@@ -334,5 +334,17 @@
     "originalHeight": 3648,
     "sourceSha256": "d80a6c1dac0148e3c3bf47560acc517824ac90c317acbdeeb692318108669574",
     "bytes": 501720
+  },
+  {
+    "src": "/images/pepper-trail-room.jpg",
+    "alt": "Pepper Trail Room 108 collage showing the private sit-out, double-bed bedroom and attached bathroom",
+    "category": "Accommodation",
+    "width": 900,
+    "height": 1600,
+    "source": "Owner-uploaded myzip_1794577587.zip / IMG-20261113-WA0019(2).jpg",
+    "originalWidth": 900,
+    "originalHeight": 1600,
+    "sourceSha256": "23574fcdb8396727983739d9352a03ca89224714c99d589acd2f4b60b33945c2",
+    "bytes": 248552
   }
 ]

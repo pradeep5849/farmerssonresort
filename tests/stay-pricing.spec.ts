@@ -58,6 +58,19 @@ test("stay social links use the resort accounts and original inside photos remai
   page,
 }) => {
   await page.goto("/accommodation/");
+  const collage = page.locator("#pepper-trail-room > a img");
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await collage.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        collage.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+      )
+      .toBeGreaterThan(0);
+    const box = await collage.boundingBox();
+    expect(box!.height / box!.width).toBeCloseTo(16 / 9, 1);
+    await expect(collage).toHaveAttribute("alt", /Pepper Trail Room 108/);
+  }
   const social = page.locator(".stay-social");
   await expect(
     social.getByRole("link", { name: "View Instagram" }),

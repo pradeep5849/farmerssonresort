@@ -2132,3 +2132,13 @@ tbody tr:nth-child(even) {
 .stay-grid-full .stay-card-no-photo {
   grid-template-columns: 1fr;
 }
+/* Show the complete owner-supplied portrait collage without cropping. */
+#pepper-trail-room > a {
+  align-self: start;
+}
+#pepper-trail-room > a img {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
