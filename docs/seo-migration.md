@@ -13,6 +13,10 @@ The WordPress pages REST response contains Elementor HTML before its JSON array.
 
 The 204-path inventory is a coverage claim for the public sources above, not proof that every historical URL ever indexed or externally linked has been found. A Search Console page export or historical access logs can reveal additional orphan URLs before domain cutover.
 
+## Canonical host
+
+All 193 audited WordPress pages declare `https://farmerssonresort.com` as the canonical host. `https://www.farmerssonresort.com/` returns HTTP 301 to the apex host. The app now preserves that established apex origin in metadata, structured data, RSS and XML sitemap instead of introducing a `www` canonical migration. The existing `www` → apex redirect must also be retained in the approved domain/hosting cutover; this PR does not change DNS or Hostinger configuration.
+
 ## Preserved and restored
 
 - All **22 original travel articles**, including the long Bisle Ghat guide at `/cozy-beach-campfire/`. This article has distinct substantive text, so its earlier generic-slug redirect was removed and the original content restored.

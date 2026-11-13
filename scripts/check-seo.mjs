@@ -125,7 +125,7 @@ try {
     const body = await r.text();
     assert.equal(r.status, 200, a.path);
     assert.ok(
-      body.includes(`href="https://www.farmerssonresort.com${a.path}"`),
+      body.includes(`href="https://farmerssonresort.com${a.path}"`),
       `Self canonical ${a.path}`,
     );
   }
