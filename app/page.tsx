@@ -1,3 +1,4 @@
+import HeroCarousel from "@/components/hero-carousel";
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import {
@@ -16,13 +17,7 @@ import { whatsapp } from "@/lib/site";
 export default function Home() {
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
-        <Photo
-          name="resort-garden-walkway"
-          className="hero-photo"
-          priority
-          sizes="100vw"
-        />
+      <HeroCarousel>
         <div className="hero-shade" />
         <div className="hero-content">
           <div className="eyebrow light">
@@ -50,11 +45,7 @@ export default function Home() {
             </BookingLink>
           </div>
         </div>
-        <div className="hero-footer">
-          <span>FARMERS SON RESORT & ADVENTUROUS SPORTS</span>
-          <a href="#about">A BREATH OF FRESH AIR ↓</a>
-        </div>
-      </section>
+      </HeroCarousel>
       <div className="welcome-strip">
         <span>Rustic accommodation</span>
         <span>Swimming & outdoor play</span>

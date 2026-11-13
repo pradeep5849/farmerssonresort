@@ -10,6 +10,7 @@ import {
   whatsapp,
   navigation,
 } from "@/lib/site";
+import Brand from "./brand";
 import BookingLink from "./booking-link";
 import EnquiryForm from "./enquiry-form";
 import { ActivityCatalogue } from "./activity-catalogue";
@@ -468,14 +469,7 @@ export function Footer() {
     <>
       <footer className="footer">
         <div className="footer-top">
-          <Link href="/" className="brand">
-            <span className="brand-mark">
-              <Leaf size={23} />
-            </span>
-            <span>
-              FARMERS SON<small>RESORT · SAKLESHPUR</small>
-            </span>
-          </Link>
+          <Brand />
           <p>
             Simple stays. Outdoor days.
             <br />

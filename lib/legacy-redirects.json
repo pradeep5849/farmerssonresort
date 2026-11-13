@@ -934,5 +934,29 @@
     "destination": "/videos/resort-welcome.mp4",
     "permanent": true,
     "reason": "Original welcome video now served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/04/logo2.jpeg",
+    "destination": "/images/brand/farmers-son-logo.jpeg",
+    "permanent": true,
+    "reason": "Original WordPress branding/homepage image now served locally"
+  },
+  {
+    "source": "/wp-content/uploads/2025/07/swimming-pool-resort-farmers-son-resort-scaled.jpg",
+    "destination": "/images/hero/pool.webp",
+    "permanent": true,
+    "reason": "Original WordPress branding/homepage image now served locally"
+  },
+  {
+    "source": "/wp-content/uploads/2025/04/farmers-son-resort-Sakleshpur-3.jpg",
+    "destination": "/images/hero/cottages.webp",
+    "permanent": true,
+    "reason": "Original WordPress branding/homepage image now served locally"
+  },
+  {
+    "source": "/wp-content/uploads/2025/04/farmers-son-resort-Sakleshpur-1.jpg",
+    "destination": "/images/hero/bamboo.webp",
+    "permanent": true,
+    "reason": "Original WordPress branding/homepage image now served locally"
   }
 ]
