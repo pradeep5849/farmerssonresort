@@ -1918,8 +1918,8 @@ tbody tr:nth-child(even) {
 }
 .hero-carousel .hero-shade {
   background:
-    linear-gradient(90deg, #0c251fe8, #18392b88 80%),
-    linear-gradient(0deg, #0c251fd9, transparent 32%);
+    linear-gradient(90deg, #0c251fbd, transparent 70%),
+    linear-gradient(0deg, #0c251ff2, transparent 22%);
 }
 @media (max-width: 600px) {
   .site-header .original-brand {
@@ -1963,4 +1963,64 @@ tbody tr:nth-child(even) {
 }
 .site-header .mobile-nav nav {
   color: var(--ivory);
+}
+
+/* Keep the mobile photograph separate from copy so no dark overlay hides it. */
+.hero-carousel h1 {
+  font-size: clamp(58px, 6.8vw, 104px);
+  text-shadow: 0 2px 18px #0c251f80;
+}
+.hero-carousel .hero-content > p {
+  text-shadow: 0 1px 5px #0c251f;
+}
+@media (max-width: 600px) {
+  .hero-carousel {
+    display: block;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+  }
+  .hero-carousel .hero-slides {
+    position: relative;
+    height: min(100vw, 600px);
+  }
+  .hero-carousel .hero-photo {
+    object-position: center;
+  }
+  .hero-carousel .hero-shade {
+    display: none;
+  }
+  .hero-carousel .hero-content {
+    padding: 34px 6% 42px;
+  }
+  .hero-carousel h1 {
+    font-size: clamp(44px, 11.5vw, 64px);
+    margin: 16px 0;
+  }
+  .hero-carousel .hero-content > p {
+    max-width: 340px;
+    line-height: 1.65;
+  }
+  .hero-carousel .hero-actions {
+    margin-top: 20px;
+  }
+  .hero-carousel .hero-slider-bar {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    padding: 0 6% 30px;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .desktop-nav {
+    gap: 14px;
+    font-size: 11px;
+  }
+  .header-cta {
+    display: none;
+  }
+}
+.desktop-nav a {
+  white-space: nowrap;
 }
