@@ -6,7 +6,7 @@ export const stayOptions = [
   "Bamboo dormitory",
   "Weatherproof army tents",
   "Alpine tents",
-  "Mercedes car stay",
+  "Pepper Trail Room – 2 Sharing",
 ] as const;
 export const groupOptions = [
   "Not a group enquiry",

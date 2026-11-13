@@ -164,15 +164,24 @@ export function StaySection({ full = false }: { full?: boolean }) {
       </Heading>
       <div className={"stay-grid" + (full ? " stay-grid-full" : "")}>
         {(full ? stays : stays.slice(0, 3)).map((s, i) => (
-          <article id={s.id} className="stay-card" key={s.id}>
-            <Link
-              href={`/accommodation/#${s.id}`}
-              tabIndex={-1}
-              aria-hidden="true"
-            >
-              <Photo name={s.image} />
-            </Link>
+          <article
+            id={s.id}
+            className={"stay-card" + (!s.image ? " stay-card-no-photo" : "")}
+            key={s.id}
+          >
+            {s.image && (
+              <Link
+                href={`/accommodation/#${s.id}`}
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <Photo name={s.image} />
+              </Link>
+            )}
             <div className="stay-card-copy">
+              {s.id === "pepper-trail-room" && (
+                <span id="car-stay" aria-hidden="true" />
+              )}
               <span className="eyebrow">STAY / 0{i + 1}</span>
               <h3>{s.name}</h3>
               <p className="stay-price">{stayPrice(s)}</p>
@@ -193,7 +202,6 @@ export function StaySection({ full = false }: { full?: boolean }) {
                       "pinewood-cottages": "pinewood-cottage-bedroom",
                       "bamboo-cabins": "bamboo-cabin-bedroom",
                       "army-tents": "army-tent-beds",
-                      "car-stay": "car-stay-interior",
                     } as Record<string, string>
                   )[s.id] && (
                     <details className="stay-interior">
@@ -205,7 +213,6 @@ export function StaySection({ full = false }: { full?: boolean }) {
                               "pinewood-cottages": "pinewood-cottage-bedroom",
                               "bamboo-cabins": "bamboo-cabin-bedroom",
                               "army-tents": "army-tent-beds",
-                              "car-stay": "car-stay-interior",
                             } as Record<string, string>
                           )[s.id]
                         }
@@ -328,8 +335,8 @@ export function Experiences({ full = false }: { full?: boolean }) {
             </article>
           </div>
           <p className="fine-print">
-            Car-stay rates, children’s charges and custom group packages are
-            confirmed on enquiry.
+            Children’s charges and custom group packages are confirmed on
+            enquiry.
           </p>
           <h3 className="table-heading">Optional paid activities</h3>
           <div className="table-scroll">

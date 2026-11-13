@@ -16,3 +16,9 @@ Two existing categories have no new reference: Alpine Tent Camping (existing ₹
 Full cards use original local resort photos, a prominent price and amenity icons with readable HTML labels. Desktop uses side-by-side photos/details; mobile stacks them. Existing interior photos remain behind “See inside.” Book Now opens a category-specific WhatsApp message; it does not claim a reservation is confirmed. Below the full cards, external links point to the owner's Instagram and YouTube accounts without third-party embeds or unrelated example photos.
 
 This change is a new PR. It does not alter WordPress or DNS, merge itself or deploy without approval.
+
+## Pepper Trail replacement
+
+The owner subsequently replaced Mercedes Car Stay with Pepper Trail Room – 2 Sharing, ₹2,000/person. Its double bed, plantation window views, wooden seating/table, mirror/shelf, attached modern bathroom with geyser/hot water, naturally refreshing surroundings, private sit-out and wooden ceiling are taken directly from the owner's supplied description. No air conditioning is inferred from the snowflake emoji. The booking selector, accommodation metadata, cards, comparison and tariffs all reflect this replacement. The old car fragment remains an anchor alias only; car photos are no longer used on the stay card. Alpine is the only category still awaiting an updated reference.
+
+The supplied Pepper Trail collage is visible in chat but has no downloadable attachment identifier or local file path. The card currently shows the correct text without a photograph; the owner needs to supply the image as a file before its photo can be added. No car/cottage photo is substituted for this room.

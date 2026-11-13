@@ -138,21 +138,27 @@ export const stays = [
     extra: "",
   },
   {
-    id: "car-stay",
-    name: "Mercedes car stay",
-    image: "mercedes-car-stay",
+    id: "pepper-trail-room",
+    name: "Pepper Trail Room – 2 Sharing",
+    image: "",
     detail:
-      "A car converted into a bed for an unusual overnight experience within the private camping compound.",
-    price: null,
+      "A cosy and comfortable room surrounded by the serene beauty of the coffee plantation, perfect for a relaxing stay for 2 guests.",
+    price: 2000,
     unit: "person",
-    occupancy: "Sleeping capacity on enquiry",
-    bathroom: "Separate western-style restroom in the camping compound",
+    occupancy: "Double occupancy · 2 guests",
+    bathroom: "Attached modern bathroom with geyser and hot water",
     amenities: [
-      "Car-converted bed",
-      "Private secured compound",
-      "Separate western-style restroom",
+      "Comfortable double bed",
+      "Plantation views through windows",
+      "Wooden seating & table",
+      "Dressing mirror with shelf",
+      "Attached modern bathroom with geyser & hot water",
+      "Peaceful, naturally refreshing surroundings",
+      "Private sit-out with chairs",
+      "Warm, homely interiors with wooden ceiling",
     ],
-    extra: "",
+    extra:
+      "Ideal for couples, friends or anyone looking for a peaceful plantation getaway.",
   },
 ];
 export function stayPrice(stay: (typeof stays)[number]) {

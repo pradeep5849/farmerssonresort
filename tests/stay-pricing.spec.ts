@@ -10,7 +10,7 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
     ["bamboo-dormitory", "₹1,700 / person / day"],
     ["army-tents", "₹1,700 / person"],
     ["alpine-tents", "₹1,575 / person"],
-    ["car-stay", "Price on enquiry"],
+    ["pepper-trail-room", "₹2,000 / person"],
   ];
   for (const [id, price] of prices) {
     const card = page.locator(`#${id}`);
@@ -24,14 +24,23 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
     const href = await booking.getAttribute("href");
     expect(href).toContain("https://wa.me/918971998888");
     expect(new URL(href!).searchParams.get("text")).toContain(name);
-    if (id !== "alpine-tents" && id !== "car-stay") {
+    if (id !== "alpine-tents") {
       await expect(card).not.toContainText(/GST|meals|activities included/i);
     }
   }
+  await expect(page.locator("#pepper-trail-room")).toContainText(
+    "Attached modern bathroom with geyser & hot water",
+  );
+  await expect(page.locator("main")).not.toContainText(/Mercedes|car stay/i);
   await expect(page.locator("#bamboo-cabins")).toContainText(
     "approximately 10 metres",
   );
   await expect(page.locator("#army-tents")).toContainText("outside the tents");
+  await page.goto("/contact-us/");
+  const preference = page.getByLabel("Stay preference");
+  await preference.selectOption("Pepper Trail Room – 2 Sharing");
+  await expect(preference).toHaveValue("Pepper Trail Room – 2 Sharing");
+  await expect(preference).not.toContainText("Mercedes");
   await page.goto("/activity-tariffs/");
   for (const [, price] of prices)
     await expect(page.locator(".tariff-grid")).toContainText(price);

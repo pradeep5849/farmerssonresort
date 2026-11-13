@@ -2129,3 +2129,6 @@ tbody tr:nth-child(even) {
     width: 100%;
   }
 }
+.stay-grid-full .stay-card-no-photo {
+  grid-template-columns: 1fr;
+}

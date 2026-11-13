@@ -54,7 +54,7 @@ const pages: Record<
   accommodation: {
     title: "Stay a little closer to nature.",
     description:
-      "Explore pinewood cottages, bamboo cabins, dormitory stays, army tents, alpine camping and a distinctive car stay in Sakleshpur.",
+      "Explore pinewood cottages, bamboo cabins, dormitory stays, army tents, alpine camping and the double-occupancy Pepper Trail Room in Sakleshpur.",
     label: "SIX WAYS TO STAY",
   },
   "activity-tariffs": {
