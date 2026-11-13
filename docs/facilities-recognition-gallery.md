@@ -36,3 +36,5 @@ Three source images already present under different filenames and one near-dupli
 Validation covers original logo/video retention, 204 inventoried legacy paths, 160 redirects, 57 query permalinks, archives/RSS/indexing, source image hashes, local logo hashes and meaningful asset metadata. Browser coverage includes the new navigation at 390/1280/1600px, factual facility content and WhatsApp schedule message, historical year labels and actual logo loading, plus new gallery lightbox selection. Existing viewport and accessibility checks now include Facilities and About Us.
 
 No Google tags, DNS, WordPress content, Hostinger settings or other deferred features are changed. This is a new PR for owner review; no merge/deployment occurs without approval. PR #7's separate removal of the two bottom accommodation cross-links is not folded into this change.
+
+The first gallery row loads eagerly, with the first image at high priority, so thumbnails visible beneath the filters do not wait for native lazy-load scheduling. Remaining gallery images stay lazy-loaded. Additional garden photographs use the existing Nature filter rather than introducing a redundant category.
