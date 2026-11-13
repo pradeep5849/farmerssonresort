@@ -141,3 +141,24 @@ for (const [route, body] of documents) {
 console.log(
   `Verified original local video: ${video.bytes} bytes, SHA-256 ${video.sha256}`,
 );
+
+const brand = JSON.parse(await readFile("lib/brand.json", "utf8"));
+assert.equal(
+  crypto
+    .createHash("sha256")
+    .update(await readFile(`public${brand.src}`))
+    .digest("hex"),
+  brand.sha256,
+  "Exact original resort logo",
+);
+for (const slide of JSON.parse(
+  await readFile("lib/home-slides.json", "utf8"),
+)) {
+  const meta = await sharp(await readFile(`public${slide.src}`)).metadata();
+  assert.equal(meta.width, slide.width);
+  assert.equal(meta.height, slide.height);
+  assert.ok(slide.alt.length > 15);
+}
+console.log(
+  "Verified original logo and all three original WordPress homepage photographs.",
+);

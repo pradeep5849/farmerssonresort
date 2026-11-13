@@ -75,7 +75,12 @@ for (const width of [360, 390, 768, 1024, 1440])
       await expect(page.locator("main")).toBeVisible();
       for (const image of await page.locator("img").all()) {
         const box = await image.boundingBox();
-        if (box && box.y < 900 && box.y + box.height > 0) {
+        if (
+          box &&
+          box.y < 900 &&
+          box.y + box.height > 0 &&
+          (await image.isVisible())
+        ) {
           await expect(image).toHaveJSProperty("complete", true);
           await expect
             .poll(() =>

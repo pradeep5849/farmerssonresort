@@ -3,6 +3,7 @@ import Header from "@/components/header";
 import { Footer } from "@/components/sections";
 import Analytics from "@/components/analytics";
 import { siteUrl, indexingEnabled, business } from "@/lib/site";
+import brand from "@/lib/brand.json";
 import media from "@/lib/media.json";
 import "./globals.css";
 const socialImage = media.find(
@@ -42,6 +43,7 @@ const schema = {
   name: business.name,
   url: siteUrl,
   telephone: business.phone,
+  logo: siteUrl + brand.src,
   email: business.email,
   address: {
     "@type": "PostalAddress",

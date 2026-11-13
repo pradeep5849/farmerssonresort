@@ -1797,3 +1797,170 @@ tbody tr:nth-child(even) {
     grid-column: span 2;
   }
 }
+/* Original resort branding and the three WordPress homepage photographs. */
+.site-header {
+  background: #fff;
+  color: var(--forest);
+  border-bottom: 1px solid #e0e5d9;
+}
+.original-brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 208px;
+}
+.original-brand img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.site-header .desktop-nav a:hover {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.site-header .header-cta:hover {
+  color: var(--forest);
+}
+.footer .original-brand {
+  background: white;
+  padding: 12px;
+  width: 230px;
+  max-width: 100%;
+  border-radius: 2px;
+}
+.hero-slides,
+.hero-slide {
+  position: absolute;
+  inset: 0;
+}
+.hero-slide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.75s ease,
+    visibility 0.75s;
+}
+.hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+.hero-slider-bar {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 26px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: white;
+}
+.hero-slide-status {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  line-height: 1.6;
+}
+.hero-slide-status span {
+  display: inline-block;
+  margin-left: 18px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+.hero-slider-controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.hero-slider-controls button {
+  border: 1px solid #f8f5ed70;
+  background: #122c22e8;
+  color: #fff;
+  min-width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+.hero-slider-controls button:hover {
+  background: var(--forest);
+}
+.hero-slider-controls button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.hero-slide-dots {
+  display: flex;
+}
+.hero-slide-dots button {
+  border: 0;
+  background: transparent;
+  min-width: 34px;
+}
+.hero-slide-dots button > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #fff;
+}
+.hero-slide-dots button[aria-pressed="true"] > span {
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.hero-carousel .hero-content {
+  padding-bottom: 115px;
+}
+.hero-carousel .hero-shade {
+  background:
+    linear-gradient(90deg, #0c251fe8, #18392b88 80%),
+    linear-gradient(0deg, #0c251fd9, transparent 32%);
+}
+@media (max-width: 600px) {
+  .site-header .original-brand {
+    width: 195px;
+  }
+  .hero-slider-bar {
+    left: 6%;
+    right: 6%;
+    bottom: 18px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-slide-status {
+    font-size: 9px;
+  }
+  .hero-slide-status span {
+    font-size: 10px;
+    margin-left: 12px;
+  }
+  .hero-slider-controls {
+    gap: 5px;
+  }
+  .hero-slide-dots button {
+    min-width: 36px;
+  }
+  .hero-carousel .hero-content {
+    padding-bottom: 160px;
+  }
+  .hero-carousel {
+    min-height: 720px;
+  }
+  .footer .original-brand {
+    width: 218px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    transition: none;
+  }
+}
+.site-header .mobile-nav nav {
+  color: var(--ivory);
+}

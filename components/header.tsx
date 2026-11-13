@@ -1,21 +1,15 @@
 "use client";
 import Link from "next/link";
 import { useRef } from "react";
-import { Leaf, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { navigation, business } from "@/lib/site";
+import Brand from "./brand";
 import BookingLink from "./booking-link";
 export default function Header() {
   const menu = useRef<HTMLDetailsElement>(null);
   return (
     <header className="site-header">
-      <Link href="/" className="brand">
-        <span className="brand-mark">
-          <Leaf size={24} strokeWidth={1.5} />
-        </span>
-        <span>
-          FARMERS SON<small>RESORT · SAKLESHPUR</small>
-        </span>
-      </Link>
+      <Brand priority />
       <nav className="desktop-nav" aria-label="Main navigation">
         {navigation.map(([n, u]) => (
           <Link href={u} key={u}>

@@ -1,0 +1,29 @@
+[
+  {
+    "src": "/images/hero/pool.webp",
+    "label": "Swimming pool",
+    "alt": "Swimming pool and changing rooms at Farmers Son Resort",
+    "width": 1440,
+    "height": 1440,
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/07/swimming-pool-resort-farmers-son-resort-scaled.jpg",
+    "sourceSha256": "10e0357e345100da2ea50b575dc01b00d9dccb694c1e02a8d15443ef3955fba5"
+  },
+  {
+    "src": "/images/hero/cottages.webp",
+    "label": "Pinewood cottages",
+    "alt": "Pinewood cottages and covered verandas among the resort palms",
+    "width": 1280,
+    "height": 593,
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/04/farmers-son-resort-Sakleshpur-3.jpg",
+    "sourceSha256": "db4e13017654164065f128a1e2bb6c49a5cbcc467dbdcf3296eac85625e174d7"
+  },
+  {
+    "src": "/images/hero/bamboo.webp",
+    "label": "Bamboo cabins",
+    "alt": "Raised green bamboo cabins with colourful doors at Farmers Son Resort",
+    "width": 1280,
+    "height": 593,
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/04/farmers-son-resort-Sakleshpur-1.jpg",
+    "sourceSha256": "7662913e92304eed6956b7f80d4514ed3e9c6c6b6f7099bec72b2b3426171f5c"
+  }
+]
