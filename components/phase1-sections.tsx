@@ -114,14 +114,6 @@ export function AccommodationComparison() {
         <Photo name="separate-guest-restroom" />
         <Photo name="separate-restroom-interior" />
       </div>
-      <div className="action-row">
-        <Link href="/activity-tariffs/" className="underlined-link">
-          Activities & paid extras →
-        </Link>
-        <Link href="/group-packages/" className="underlined-link">
-          Enquire for a group →
-        </Link>
-      </div>
     </section>
   );
 }
