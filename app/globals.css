@@ -1053,7 +1053,7 @@ tbody tr:nth-child(even) {
   .footer-top {
     grid-template-columns: 1fr 1fr;
   }
-  .footer-links {
+  .footer-navigation {
     grid-column: span 2;
   }
   .footer-bottom {
@@ -1221,7 +1221,7 @@ tbody tr:nth-child(even) {
     grid-template-columns: 1fr;
     gap: 30px;
   }
-  .footer-links {
+  .footer-navigation {
     grid-column: auto;
   }
   .footer-bottom {
@@ -2364,4 +2364,28 @@ tbody tr:nth-child(even) {
     padding: 14px;
     font-size: 14px;
   }
+}
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #889782;
+  border-radius: 50%;
+  color: var(--ivory);
+}
+.footer-socials a:hover {
+  background: #264535;
+  border-color: var(--gold);
+}
+.footer-socials a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
 }

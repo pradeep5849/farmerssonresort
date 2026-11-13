@@ -17,6 +17,7 @@ import {
   Trees,
   Fan,
   DoorOpen,
+  Facebook,
   Instagram,
   Youtube,
 } from "lucide-react";
@@ -572,22 +573,66 @@ export function Footer() {
             <br />
             <span className="footer-address">{business.address}</span>
           </p>
-          <nav className="footer-links" aria-label="Footer navigation">
-            {navigation.map(([n, u]) => (
-              <Link href={u} key={u}>
-                {n}
-              </Link>
-            ))}
-            <Link href="/faq-page/">FAQs</Link>
-            <Link href="/site-map/">All pages & topics</Link>
-            <a
-              href="https://www.facebook.com/farmerssonresort"
-              rel="noopener noreferrer"
+          <div className="footer-navigation">
+            <nav className="footer-links" aria-label="Footer navigation">
+              {navigation.map(([n, u]) => (
+                <Link href={u} key={u}>
+                  {n}
+                </Link>
+              ))}
+              <Link href="/faq-page/">FAQs</Link>
+              <Link href="/site-map/">All pages & topics</Link>
+              <Link href="/privacy/">Privacy</Link>
+            </nav>
+            <nav
+              className="footer-socials"
+              aria-label="Social media and Google Maps"
             >
-              Facebook
-            </a>
-            <Link href="/privacy/">Privacy</Link>
-          </nav>
+              <a
+                href="https://www.facebook.com/farmerssonresort"
+                aria-label="Facebook"
+                title="Facebook"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Facebook size={21} aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.instagram.com/farmerssoncamping/"
+                aria-label="Instagram"
+                title="Instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Instagram size={21} aria-hidden="true" />
+              </a>
+              <a
+                href={business.maps}
+                aria-label="Google Maps"
+                title="Find us on Google Maps"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  src="/images/social/google.png"
+                  alt=""
+                  width={22}
+                  height={22}
+                  unoptimized
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href="https://youtube.com/@farmerssonresortadventurou2065"
+                aria-label="YouTube"
+                title="YouTube"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Youtube size={22} aria-hidden="true" />
+              </a>
+            </nav>
+          </div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Farmers Son Resort</span>
