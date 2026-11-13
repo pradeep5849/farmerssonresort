@@ -58,6 +58,8 @@ export default function Gallery() {
           >
             <Image
               src={m.src}
+              loading={i < 3 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
               alt=""
               aria-hidden="true"
               width={m.width}

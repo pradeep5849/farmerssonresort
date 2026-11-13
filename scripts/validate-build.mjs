@@ -164,3 +164,16 @@ for (const slide of JSON.parse(
 console.log(
   "Verified original logo and all three original WordPress homepage photographs.",
 );
+
+const recognitionLogos = JSON.parse(
+  await readFile("lib/recognition-logos.json", "utf8"),
+);
+for (const logo of recognitionLogos) {
+  const bytes = await readFile(`public${logo.src}`);
+  assert.equal(
+    crypto.createHash("sha256").update(bytes).digest("hex"),
+    logo.sha256,
+    `Original recognition logo: ${logo.src}`,
+  );
+}
+console.log("Verified local ATOAI, Travelmyth and TripAdvisor logo sources.");

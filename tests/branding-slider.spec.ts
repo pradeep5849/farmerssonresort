@@ -3,6 +3,7 @@ import slides from "../lib/home-slides.json";
 test("original logo is local and appears in header and footer", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
   await page.goto("/");
   const navigation = page.locator(".desktop-nav");
   await expect(

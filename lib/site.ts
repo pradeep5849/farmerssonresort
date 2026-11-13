@@ -18,6 +18,7 @@ export const navigation = [
   ["Book a Stay", "/accommodation/"],
   ["Book a Day Outing", "/day-outing/"],
   ["Groups", "/group-packages/"],
+  ["Facilities & Experiences", "/facilities-experiences/"],
   ["Activities & tariffs", "/activity-tariffs/"],
   ["Gallery", "/gallery-pinterest/"],
   ["Journal", "/blogs/"],
