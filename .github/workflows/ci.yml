@@ -1,0 +1,26 @@
+name: Website validation
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feature/premium-redesign, main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      SITE_INDEXABLE: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run validate
+      - run: npm audit --omit=dev --audit-level=high
