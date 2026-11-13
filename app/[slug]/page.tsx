@@ -11,6 +11,7 @@ import {
   Photo,
   Reviews,
 } from "@/components/sections";
+import { Facilities, Recognition } from "@/components/facilities";
 import Gallery from "@/components/gallery";
 import ResortVideo from "@/components/resort-video";
 import {
@@ -33,6 +34,12 @@ const pages: Record<
   string,
   { title: string; description: string; label: string } | undefined
 > = {
+  "facilities-experiences": {
+    title: "Make more of your time here.",
+    description:
+      "Explore the swimming pool, dining spaces, private drive-in cinema, bike rentals and backwater picnics at Farmers Son Resort, Sakleshpur.",
+    label: "FACILITIES & EXPERIENCES",
+  },
   "day-outing": {
     title: "Make a day of the outdoors.",
     description:
@@ -217,6 +224,7 @@ export default async function Page({
   return (
     <>
       <PageIntro {...page} />
+      {slug === "facilities-experiences" && <Facilities />}
       {slug === "day-outing" && <DayOuting />}
       {slug === "group-packages" && <GroupPackages />}
       {slug === "about-us" && (
@@ -261,6 +269,7 @@ export default async function Page({
               </p>
             </div>
           </section>
+          <Recognition />
           <Reviews />
           <Contact />
         </>
@@ -348,11 +357,13 @@ export default async function Page({
                                     ? "Our story"
                                     : key === "accommodation"
                                       ? "Accommodation"
-                                      : key === "activity-tariffs"
-                                        ? "Activities & tariffs"
-                                        : key === "contact-us"
-                                          ? "Contact & location"
-                                          : "Resort gallery"}
+                                      : key === "facilities-experiences"
+                                        ? "Facilities & experiences"
+                                        : key === "activity-tariffs"
+                                          ? "Activities & tariffs"
+                                          : key === "contact-us"
+                                            ? "Contact & location"
+                                            : "Resort gallery"}
                     </Link>
                   </li>
                 ))}

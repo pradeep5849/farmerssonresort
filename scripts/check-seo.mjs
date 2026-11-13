@@ -164,7 +164,7 @@ try {
   const count = (sitemap.match(/<loc>/g) || []).length;
   assert.equal(
     count,
-    indexable ? 106 : 0,
+    indexable ? 107 : 0,
     "Only canonical pages in sitemap; none in previews",
   );
   const video = await fetch(origin + "/videos/resort-welcome.mp4", {

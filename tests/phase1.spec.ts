@@ -15,6 +15,8 @@ const routes = [
   "/",
   "/accommodation/",
   "/activity-tariffs/",
+  "/facilities-experiences/",
+  "/about-us/",
   "/day-outing/",
   "/group-packages/",
   "/gallery-pinterest/",
@@ -52,6 +54,8 @@ for (const width of [360, 390, 768, 1024, 1440])
   test(`navigation, layout and images at ${width}px`, async ({
     page,
   }, info) => {
+    // This scenario visits nine routes and may generate image variants on a cold server.
+    test.setTimeout(90_000);
     await page.setViewportSize({ width, height: 900 });
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -268,6 +272,8 @@ test("key pages pass automated accessibility checks", async ({
     "/",
     "/accommodation/",
     "/activity-tariffs/",
+    "/facilities-experiences/",
+    "/about-us/",
     "/day-outing/",
     "/group-packages/",
     "/contact-us/",

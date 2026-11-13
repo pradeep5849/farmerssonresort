@@ -1,0 +1,17 @@
+[
+  {
+    "src": "/images/recognition/atoai.png",
+    "source": "https://atoai.org/public/upload/atoai/images/logo.png",
+    "sha256": "9196c759af1921303e4a0ec25045e4d91e9811fc84b334586f25e097fe2aef9f"
+  },
+  {
+    "src": "/images/recognition/travelmyth.jpg",
+    "source": "https://www.travelmyth.com/images/press/travelmyth_logo.jpg",
+    "sha256": "73c79bdbebfe637195ba67e4f6fcc0fe81d5acc8b403e602e03912fde2e28580"
+  },
+  {
+    "src": "/images/recognition/tripadvisor.svg",
+    "source": "https://farmerssonresort.com/about-us/",
+    "sha256": "d39c53f919cf4a9194b30279ed7456f5c481094bca0ef2bba2e1c076bda2d6a5"
+  }
+]
