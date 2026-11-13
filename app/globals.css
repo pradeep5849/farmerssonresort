@@ -2024,3 +2024,141 @@ tbody tr:nth-child(even) {
 .desktop-nav a {
   white-space: nowrap;
 }
+
+/* Stay prices and reference amenities share one source across the site. */
+.stay-card .stay-price {
+  display: inline-block;
+  margin: 14px 0 20px;
+  padding: 10px 15px;
+  background: var(--forest);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  border-radius: 4px;
+}
+.stay-grid-full {
+  grid-template-columns: 1fr;
+  gap: 36px;
+}
+.stay-grid-full .stay-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  border: 1px solid #d3dacb;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.stay-grid-full .stay-card > a img {
+  height: 100%;
+  min-height: 460px;
+  object-fit: cover;
+}
+.stay-grid-full .stay-card-copy {
+  padding: clamp(24px, 3vw, 45px);
+}
+.stay-card .stay-amenities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 22px;
+  padding: 0;
+  margin: 0 0 22px;
+  list-style: none;
+}
+.stay-amenities li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #dce0d5;
+  line-height: 1.6;
+}
+.stay-amenities svg {
+  flex-shrink: 0;
+  color: var(--forest);
+  margin-top: 2px;
+}
+.stay-interior {
+  margin: 15px 0 24px;
+}
+.stay-interior summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+.stay-book {
+  margin-top: 8px;
+}
+.stay-social {
+  margin-top: 44px;
+  background: var(--forest);
+  color: #fff;
+  padding: clamp(25px, 4vw, 50px);
+  border-radius: 14px;
+}
+.stay-social h3 {
+  max-width: 750px;
+  font-size: clamp(28px, 3vw, 42px);
+  margin: 14px 0;
+}
+.stay-social .eyebrow {
+  color: var(--gold);
+}
+.stay-social p {
+  max-width: 720px;
+  color: #f8f5ed;
+}
+.stay-social .action-row {
+  flex-wrap: wrap;
+}
+@media (max-width: 850px) {
+  .stay-grid-full .stay-card {
+    grid-template-columns: 1fr;
+  }
+  .stay-grid-full .stay-card > a img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+}
+@media (max-width: 450px) {
+  .stay-card .stay-amenities {
+    grid-template-columns: 1fr;
+  }
+  .stay-social .btn {
+    width: 100%;
+  }
+}
+.stay-grid-full .stay-card-no-photo {
+  grid-template-columns: 1fr;
+}
+/* Show the complete owner-supplied portrait collage without cropping. */
+#pepper-trail-room > a {
+  align-self: start;
+}
+#pepper-trail-room > a img {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+.stay-card-social {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #dce0d5;
+}
+.stay-card-social > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.stay-card-social a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

@@ -16,8 +16,10 @@ for (const asset of media) {
   assert.ok(!hashes.has(hash), `Duplicate selected image: ${asset.src}`);
   hashes.add(hash);
   assert.ok(
-    asset.width <= 1920 && asset.height <= 1440,
-    "Bounded image dimensions",
+    asset.width <= 1920 &&
+      asset.height <= 1920 &&
+      asset.width * asset.height <= 1920 * 1440,
+    "Bounded image dimensions and pixel count",
   );
 }
 async function files(dir) {

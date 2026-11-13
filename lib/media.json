@@ -132,30 +132,6 @@
     "bytes": 30952
   },
   {
-    "src": "/images/mercedes-car-stay.webp",
-    "alt": "Mercedes car converted for the resort car stay",
-    "category": "Accommodation",
-    "width": 600,
-    "height": 600,
-    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-25.webp",
-    "originalWidth": 600,
-    "originalHeight": 600,
-    "sourceSha256": "88fe2a9f68891c0d7aa454d63704030070104422ba3de8e92273c359804c6599",
-    "bytes": 62506
-  },
-  {
-    "src": "/images/car-stay-interior.webp",
-    "alt": "Bed inside the converted Mercedes car",
-    "category": "Accommodation",
-    "width": 600,
-    "height": 600,
-    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-27.webp",
-    "originalWidth": 600,
-    "originalHeight": 600,
-    "sourceSha256": "c82efdd6baf0dc038ab8c04feaa1e7d480a67f27fed08c9e0a0375b782b7f936",
-    "bytes": 30430
-  },
-  {
     "src": "/images/resort-swimming-pool.webp",
     "alt": "Swimming pool beside the resort changing rooms",
     "category": "Swimming pool",
@@ -253,7 +229,7 @@
   },
   {
     "src": "/images/childrens-play-area.webp",
-    "alt": "Children\u2019s play equipment among the resort trees",
+    "alt": "Children’s play equipment among the resort trees",
     "category": "Activities",
     "width": 1440,
     "height": 1440,
@@ -334,5 +310,17 @@
     "originalHeight": 3648,
     "sourceSha256": "d80a6c1dac0148e3c3bf47560acc517824ac90c317acbdeeb692318108669574",
     "bytes": 501720
+  },
+  {
+    "src": "/images/pepper-trail-room.jpg",
+    "alt": "Pepper Trail Room 108 collage showing the private sit-out, double-bed bedroom and attached bathroom",
+    "category": "Accommodation",
+    "width": 900,
+    "height": 1600,
+    "source": "Owner-uploaded myzip_1794577587.zip / IMG-20261113-WA0019(2).jpg",
+    "originalWidth": 900,
+    "originalHeight": 1600,
+    "sourceSha256": "23574fcdb8396727983739d9352a03ca89224714c99d589acd2f4b60b33945c2",
+    "bytes": 248552
   }
 ]

@@ -1,10 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Leaf, MapPin, Phone, MessageCircle } from "lucide-react";
+import {
+  ArrowRight,
+  Leaf,
+  MapPin,
+  Phone,
+  MessageCircle,
+  BedDouble,
+  Maximize,
+  ShowerHead,
+  Tv,
+  Zap,
+  Signal,
+  WifiOff,
+  Users,
+  Trees,
+  Fan,
+  DoorOpen,
+  Instagram,
+  Youtube,
+} from "lucide-react";
 import media from "@/lib/media.json";
 import {
   business,
   stays,
+  stayPrice,
   activityGroups,
   paidActivities,
   whatsapp,
@@ -25,7 +45,9 @@ export function Photo({
   priority?: boolean;
   sizes?: string;
 }) {
-  const m = media.find((x) => x.src === `/images/${name}.webp`);
+  const m = media.find(
+    (x) => x.src.slice(0, x.src.lastIndexOf(".")) === `/images/${name}`,
+  );
   if (!m) throw new Error(`Missing photograph ${name}`);
   return (
     <Image
@@ -107,6 +129,30 @@ export function Story() {
     </section>
   );
 }
+function AmenityIcon({ text }: { text: string }) {
+  const Icon = /Wi-Fi/.test(text)
+    ? WifiOff
+    : /sq. ft./.test(text)
+      ? Maximize
+      : /bed|cot/i.test(text)
+        ? BedDouble
+        : /TV/.test(text)
+          ? Tv
+          : /Generator/.test(text)
+            ? Zap
+            : /network/.test(text)
+              ? Signal
+              : /bathroom|hot water/i.test(text)
+                ? ShowerHead
+                : /restroom/.test(text)
+                  ? DoorOpen
+                  : /sharing|adults/.test(text)
+                    ? Users
+                    : /Fan/.test(text)
+                      ? Fan
+                      : Trees;
+  return <Icon size={21} aria-hidden="true" strokeWidth={1.7} />;
+}
 export function StaySection({ full = false }: { full?: boolean }) {
   return (
     <section id="stays" className="stay-section section-pad">
@@ -118,67 +164,128 @@ export function StaySection({ full = false }: { full?: boolean }) {
         <br />
         of <em>the outdoors.</em>
       </Heading>
-      <div className="stay-grid">
+      <div className={"stay-grid" + (full ? " stay-grid-full" : "")}>
         {(full ? stays : stays.slice(0, 3)).map((s, i) => (
-          <article id={s.id} className="stay-card" key={s.id}>
-            <Link
-              href={`/accommodation/#${s.id}`}
-              tabIndex={-1}
-              aria-hidden="true"
-            >
-              <Photo name={s.image} />
-            </Link>
+          <article
+            id={s.id}
+            className={"stay-card" + (!s.image ? " stay-card-no-photo" : "")}
+            key={s.id}
+          >
+            {s.image && (
+              <Link
+                href={`/accommodation/#${s.id}`}
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <Photo name={s.image} />
+              </Link>
+            )}
             <div className="stay-card-copy">
               <span className="eyebrow">STAY / 0{i + 1}</span>
               <h3>{s.name}</h3>
-              <p>{s.detail}</p>
+              <p className="stay-price">{stayPrice(s)}</p>
+              {s.detail && <p>{s.detail}</p>}
               {full && (
                 <>
-                  <ul>
+                  <ul className="stay-amenities">
                     {s.amenities.map((a) => (
-                      <li key={a}>{a}</li>
+                      <li key={a}>
+                        <AmenityIcon text={a} />
+                        <span>{a}</span>
+                      </li>
                     ))}
                   </ul>
-                  <p className="fine-print">{s.extra}</p>
+                  {s.extra && <p className="fine-print">{s.extra}</p>}
                   {(
                     {
                       "pinewood-cottages": "pinewood-cottage-bedroom",
                       "bamboo-cabins": "bamboo-cabin-bedroom",
                       "army-tents": "army-tent-beds",
-                      "car-stay": "car-stay-interior",
                     } as Record<string, string>
                   )[s.id] && (
-                    <Photo
-                      name={
-                        (
-                          {
-                            "pinewood-cottages": "pinewood-cottage-bedroom",
-                            "bamboo-cabins": "bamboo-cabin-bedroom",
-                            "army-tents": "army-tent-beds",
-                            "car-stay": "car-stay-interior",
-                          } as Record<string, string>
-                        )[s.id]
-                      }
-                      className="stay-detail-photo"
-                    />
+                    <details className="stay-interior">
+                      <summary>See inside</summary>
+                      <Photo
+                        name={
+                          (
+                            {
+                              "pinewood-cottages": "pinewood-cottage-bedroom",
+                              "bamboo-cabins": "bamboo-cabin-bedroom",
+                              "army-tents": "army-tent-beds",
+                            } as Record<string, string>
+                          )[s.id]
+                        }
+                        className="stay-detail-photo"
+                      />
+                    </details>
                   )}
                 </>
               )}
               <BookingLink
-                className="underlined-link"
+                className="btn btn-gold stay-book"
                 href={whatsapp(
-                  `Hello Farmers Son Resort, please share availability and rates for ${s.name.toLowerCase()}.`,
+                  `Hello Farmers Son Resort, I would like to book ${s.name}. Please confirm availability.`,
                 )}
                 kind="whatsapp"
                 intent="stay"
                 placement={`stay_${s.id}`}
               >
-                Enquire about this stay <ArrowRight size={16} />
+                Book Now <ArrowRight size={16} />
               </BookingLink>
+              <div className="stay-card-social">
+                <p>See more real photos and videos before booking.</p>
+                <div>
+                  <a
+                    href="https://www.instagram.com/farmerssoncamping/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Instagram size={17} aria-hidden="true" /> Instagram
+                  </a>
+                  <a
+                    href="https://youtube.com/@farmerssonresortadventurou2065"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Youtube size={17} aria-hidden="true" /> YouTube
+                  </a>
+                </div>
+              </div>
             </div>
           </article>
         ))}
       </div>
+      {full && (
+        <aside className="stay-social">
+          <div>
+            <span className="eyebrow">SEE THE RESORT</span>
+            <h3>Want to see more real photos and videos before deciding?</h3>
+            <p>
+              Browse our Instagram and YouTube pages for actual guest and
+              property visuals. Get a realistic idea of the rooms, surroundings
+              and activities before booking.
+            </p>
+          </div>
+          <div className="action-row">
+            <a
+              href="https://www.instagram.com/farmerssoncamping/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-gold"
+            >
+              <Instagram size={20} aria-hidden="true" /> View Instagram
+            </a>
+            <a
+              href="https://youtube.com/@farmerssonresortadventurou2065"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-gold"
+            >
+              <Youtube size={20} aria-hidden="true" /> Watch on YouTube
+            </a>
+          </div>
+        </aside>
+      )}
       {!full && (
         <Link href="/accommodation/" className="section-link">
           Explore all six stay options <ArrowRight size={17} />
@@ -218,34 +325,22 @@ export function Experiences({ full = false }: { full?: boolean }) {
         <>
           <ActivityCatalogue />
           <div className="tariff-intro">
-            <h3>Published packages</h3>
-            <p>
-              Prices below are published on the current resort website. Confirm
-              availability, current rates, inclusions and activity timings
-              directly before booking.
-            </p>
+            <h3>Stay & day outing prices</h3>
+            <p>Choose your accommodation below, or explore a day outing.</p>
           </div>
           <div className="tariff-grid">
-            <article>
-              <span className="eyebrow">BAMBOO / DORMITORY / ARMY TENT</span>
-              <h3>
-                ₹1,785 <small>/ guest</small>
-              </h3>
-              <p>
-                GST included. Ask the team to confirm the accommodation and
-                package inclusions for your dates.
-              </p>
-            </article>
-            <article>
-              <span className="eyebrow">ALPINE TENT STAY</span>
-              <h3>
-                ₹1,575 <small>/ guest</small>
-              </h3>
-              <p>
-                GST included. Confirm tent allocation, meal inclusions and
-                activity access.
-              </p>
-            </article>
+            {stays.map((stay) => (
+              <article key={stay.id}>
+                <span className="eyebrow">{stay.name}</span>
+                <h3>{stayPrice(stay)}</h3>
+                <Link
+                  href={`/accommodation/#${stay.id}`}
+                  className="underlined-link"
+                >
+                  View stay →
+                </Link>
+              </article>
+            ))}
             <article>
               <span className="eyebrow">DAY ACTIVITIES · WITHOUT STAY</span>
               <h3>
@@ -258,8 +353,8 @@ export function Experiences({ full = false }: { full?: boolean }) {
             </article>
           </div>
           <p className="fine-print">
-            Cottage and car-stay rates, children’s charges and custom group
-            packages are confirmed on enquiry.
+            Children’s charges and custom group packages are confirmed on
+            enquiry.
           </p>
           <h3 className="table-heading">Optional paid activities</h3>
           <div className="table-scroll">
