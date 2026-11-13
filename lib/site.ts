@@ -31,56 +31,94 @@ export function whatsapp(
 export const stays = [
   {
     id: "pinewood-cottages",
-    name: "Pinewood cottages",
+    name: "Premium Pinewood Cottage",
     image: "pinewood-cottages-exterior",
-    detail:
-      "Wood-panelled rooms and a private veranda. A simple, comfortable base for slow mornings and outdoor days.",
+    detail: "",
+    price: 2200,
+    unit: "person",
+    occupancy: "2 queen-size beds",
+    bathroom: "Attached bathroom",
     amenities: [
-      "Attached western-style bathroom",
-      "Shower with hot water geyser",
-      "Television",
-      "Private veranda",
+      "300 sq. ft.",
+      "2 queen-size beds",
+      "Attached bathroom",
+      "Hot water (geyser)",
+      "TV + DTH",
+      "Generator backup",
+      "Good mobile network",
+      "No Wi-Fi",
     ],
-    extra: "Cottage rates are available on enquiry.",
+    extra: "",
   },
   {
     id: "bamboo-cabins",
-    name: "Bamboo cabins",
+    name: "Bamboo Cabin Room",
     image: "bamboo-cabins-exterior",
-    detail:
-      "Raised bamboo rooms with a balcony, surrounded by the resort’s greenery.",
+    detail: "",
+    price: 1700,
+    unit: "person",
+    occupancy: "2 adults + 1 child",
+    bathroom:
+      "Private restroom approximately 10 metres from the cabin; no attached bathroom",
     amenities: [
-      "Television",
-      "Private balcony",
-      "Western-style restrooms below the rooms",
-      "Restroom reserved for your group",
+      "200 sq. ft.",
+      "1 queen-size bed",
+      "Suitable for 2 adults + 1 child",
+      "TV + DTH",
+      "Private restroom approximately 10 metres from the cabin",
+      "No attached bathroom",
+      "Hot water (geyser)",
+      "Generator backup",
+      "Good mobile network",
+      "No Wi-Fi",
     ],
-    extra: "Restrooms are separate from the bedrooms.",
+    extra: "",
   },
   {
     id: "bamboo-dormitory",
-    name: "Bamboo dormitory",
+    name: "Bamboo Dormitory – 5 Sharing",
     image: "bamboo-dormitory-beds",
-    detail:
-      "A shared stay for friends and groups, with single cots and bunk beds in a bamboo setting.",
+    detail: "",
+    price: 1700,
+    unit: "person / day",
+    occupancy: "5 individual beds",
+    bathroom:
+      "Dedicated private restroom next to the room; no attached bathroom",
     amenities: [
-      "Single cots and bunk beds",
-      "Fan and air cooler",
-      "Separate western-style restroom",
-      "Group-exclusive restroom access",
+      "5 individual beds",
+      "Bamboo-style interiors",
+      "Coffee plantation surroundings",
+      "Dedicated private restroom next to the room",
+      "No attached bathroom",
+      "Hot water (geyser)",
+      "Generator backup",
+      "Good mobile network",
+      "No Wi-Fi",
     ],
-    extra:
-      "Tell us your group size so we can confirm the sleeping arrangement.",
+    extra: "",
   },
   {
     id: "army-tents",
-    name: "Weatherproof army tents",
+    name: "Army Tent Stay",
     image: "army-tent-exterior",
-    detail:
-      "The feel of camping with single beds, a fan and an air cooler for a straightforward group getaway.",
-    amenities: ["Weatherproof tent", "Single beds", "Fan", "Air cooler"],
-    extra:
-      "Ask the team about bathroom access and the right tent for your group.",
+    detail: "Ideal for groups who prefer staying together.",
+    price: 1700,
+    unit: "person",
+    occupancy: "7-sharing tent; two 3-sharing tents",
+    bathroom: "Private restrooms outside the tents",
+    amenities: [
+      "7-sharing tent",
+      "3-sharing tents – 2 available",
+      "Individual cot beds",
+      "Fans & air coolers",
+      "Private restrooms nearby",
+      "No attached bathroom",
+      "Hot water (geyser)",
+      "Generator backup",
+      "Good mobile network",
+      "No Wi-Fi",
+    ],
+    extra: "Restrooms are located outside the tents.",
   },
   {
     id: "alpine-tents",
@@ -88,13 +126,16 @@ export const stays = [
     image: "alpine-camping-tent",
     detail:
       "Two-sharing tents for a simple camping experience within the resort’s secured compound.",
+    price: 1575,
+    unit: "person",
+    occupancy: "Two-sharing tents",
+    bathroom: "Separate western-style restroom in the camping compound",
     amenities: [
       "Two-sharing tents",
       "Secured compound",
       "Separate western-style restroom",
     ],
-    extra:
-      "Published alpine tent tariff: ₹1,575 per guest, including GST. Confirm dates and inclusions.",
+    extra: "",
   },
   {
     id: "car-stay",
@@ -102,14 +143,23 @@ export const stays = [
     image: "mercedes-car-stay",
     detail:
       "A car converted into a bed for an unusual overnight experience within the private camping compound.",
+    price: null,
+    unit: "person",
+    occupancy: "Sleeping capacity on enquiry",
+    bathroom: "Separate western-style restroom in the camping compound",
     amenities: [
       "Car-converted bed",
       "Private secured compound",
       "Separate western-style restroom",
     ],
-    extra: "Ask about availability, sleeping capacity and the current rate.",
+    extra: "",
   },
 ];
+export function stayPrice(stay: (typeof stays)[number]) {
+  return stay.price === null
+    ? "Price on enquiry"
+    : `₹${stay.price.toLocaleString("en-IN")} / ${stay.unit}`;
+}
 export const paidActivities = [
   ["Paintball", "₹300 per person"],
   ["ATV bike", "₹250 for 2 slabs*"],

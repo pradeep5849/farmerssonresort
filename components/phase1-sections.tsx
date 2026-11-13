@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Photo, Heading } from "@/components/sections";
-import { business, whatsapp, stays } from "@/lib/site";
+import { business, whatsapp, stays, stayPrice } from "@/lib/site";
 import BookingLink from "./booking-link";
 import EnquiryForm from "./enquiry-form";
 export function QuickActions() {
@@ -67,39 +67,6 @@ export function QuickActions() {
   );
 }
 export function AccommodationComparison() {
-  const rows = [
-    {
-      bathroom: "Attached western-style bathroom; shower and hot water geyser",
-      occupancy: "Capacity on enquiry",
-      rate: "Rate on enquiry",
-    },
-    {
-      bathroom:
-        "Separate western-style restrooms below the rooms; reserved for your group",
-      occupancy: "Capacity on enquiry",
-      rate: "Published ₹1,785/guest incl. GST; confirm allocation and inclusions",
-    },
-    {
-      bathroom: "Separate western-style restroom, exclusive for the group",
-      occupancy: "Group size and bed allocation on enquiry",
-      rate: "Published ₹1,785/guest incl. GST; confirm allocation and inclusions",
-    },
-    {
-      bathroom: "Bathroom location and access to be confirmed",
-      occupancy: "Capacity on enquiry",
-      rate: "Published ₹1,785/guest incl. GST; confirm allocation and inclusions",
-    },
-    {
-      bathroom: "Separate western-style restroom in the camping compound",
-      occupancy: "Two-sharing tents, as published",
-      rate: "Published ₹1,575/guest incl. GST; confirm inclusions",
-    },
-    {
-      bathroom: "Separate western-style restroom in the camping compound",
-      occupancy: "Sleeping capacity on enquiry",
-      rate: "Rate on enquiry",
-    },
-  ];
   return (
     <section className="section-pad stay-comparison">
       <Heading
@@ -130,14 +97,14 @@ export function AccommodationComparison() {
             </tr>
           </thead>
           <tbody>
-            {stays.map((s, i) => (
+            {stays.map((s) => (
               <tr key={s.id}>
                 <th scope="row">
                   <Link href={`/accommodation/#${s.id}`}>{s.name}</Link>
                 </th>
-                <td>{rows[i].bathroom}</td>
-                <td>{rows[i].occupancy}</td>
-                <td>{rows[i].rate}</td>
+                <td>{s.bathroom}</td>
+                <td>{s.occupancy}</td>
+                <td>{stayPrice(s)}</td>
               </tr>
             ))}
           </tbody>
@@ -147,13 +114,6 @@ export function AccommodationComparison() {
         <Photo name="separate-guest-restroom" />
         <Photo name="separate-restroom-interior" />
       </div>
-      <h3>Confirm your package before you book.</h3>
-      <p>
-        Meals, refreshments, activity access, check-in and check-out times, and
-        any exclusions need confirmation for your dates and chosen category.
-        Optional adventures are priced separately on the activities page.
-        Children’s age/height rules also need clarification.
-      </p>
       <div className="action-row">
         <Link href="/activity-tariffs/" className="underlined-link">
           Activities & paid extras →

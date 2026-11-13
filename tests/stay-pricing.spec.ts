@@ -1,0 +1,72 @@
+import { test, expect } from "@playwright/test";
+
+test("owner-supplied stay prices agree across cards, comparison and tariffs", async ({
+  page,
+}) => {
+  await page.goto("/accommodation/");
+  const prices = [
+    ["pinewood-cottages", "₹2,200 / person"],
+    ["bamboo-cabins", "₹1,700 / person"],
+    ["bamboo-dormitory", "₹1,700 / person / day"],
+    ["army-tents", "₹1,700 / person"],
+    ["alpine-tents", "₹1,575 / person"],
+    ["car-stay", "Price on enquiry"],
+  ];
+  for (const [id, price] of prices) {
+    const card = page.locator(`#${id}`);
+    await expect(card.locator(".stay-price")).toHaveText(price);
+    const name = await card.locator("h3").innerText();
+    const row = page
+      .getByRole("row")
+      .filter({ has: page.getByRole("link", { name, exact: true }) });
+    await expect(row).toContainText(price);
+    const booking = card.getByRole("link", { name: "Book Now", exact: true });
+    const href = await booking.getAttribute("href");
+    expect(href).toContain("https://wa.me/918971998888");
+    expect(new URL(href!).searchParams.get("text")).toContain(name);
+    if (id !== "alpine-tents" && id !== "car-stay") {
+      await expect(card).not.toContainText(/GST|meals|activities included/i);
+    }
+  }
+  await expect(page.locator("#bamboo-cabins")).toContainText(
+    "approximately 10 metres",
+  );
+  await expect(page.locator("#army-tents")).toContainText("outside the tents");
+  await page.goto("/activity-tariffs/");
+  for (const [, price] of prices)
+    await expect(page.locator(".tariff-grid")).toContainText(price);
+  await expect(page.locator("main")).not.toContainText("₹1,785");
+  await page.goto("/");
+  await expect(page.locator("#pinewood-cottages .stay-price")).toHaveText(
+    "₹2,200 / person",
+  );
+  await expect(page.locator("#bamboo-cabins .stay-price")).toHaveText(
+    "₹1,700 / person",
+  );
+});
+
+test("stay social links use the resort accounts and original inside photos remain available", async ({
+  page,
+}) => {
+  await page.goto("/accommodation/");
+  const social = page.locator(".stay-social");
+  await expect(
+    social.getByRole("link", { name: "View Instagram" }),
+  ).toHaveAttribute("href", "https://www.instagram.com/farmerssoncamping/");
+  await expect(
+    social.getByRole("link", { name: "Watch on YouTube" }),
+  ).toHaveAttribute(
+    "href",
+    "https://youtube.com/@farmerssonresortadventurou2065",
+  );
+  const inside = page.locator("#pinewood-cottages .stay-interior");
+  await inside.getByText("See inside", { exact: true }).click();
+  await expect(inside.getByRole("img")).toBeVisible();
+  await expect
+    .poll(() =>
+      inside
+        .getByRole("img")
+        .evaluate((img) => (img as HTMLImageElement).naturalWidth),
+    )
+    .toBeGreaterThan(0);
+});
