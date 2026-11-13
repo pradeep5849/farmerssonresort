@@ -97,7 +97,7 @@ for (const width of [360, 390, 768, 1024, 1440])
       await page.locator(".mobile-nav summary").click();
       await page
         .locator(".mobile-nav nav")
-        .getByRole("link", { name: "Day outings", exact: true })
+        .getByRole("link", { name: "Book a Day Outing", exact: true })
         .click();
       await expect(page).toHaveURL(/\/day-outing\//);
       await expect(page.locator(".mobile-nav")).not.toHaveAttribute("open", "");

@@ -4,6 +4,13 @@ test("original logo is local and appears in header and footer", async ({
   page,
 }) => {
   await page.goto("/");
+  const navigation = page.locator(".desktop-nav");
+  await expect(
+    navigation.getByRole("link", { name: "Book a Stay", exact: true }),
+  ).toHaveAttribute("href", "/accommodation/");
+  await expect(
+    navigation.getByRole("link", { name: "Book a Day Outing", exact: true }),
+  ).toHaveAttribute("href", "/day-outing/");
   const logos = page.getByRole("img", {
     name: "Farmers Son Resort",
     exact: true,
