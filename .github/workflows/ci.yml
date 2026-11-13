@@ -28,3 +28,21 @@ jobs:
       - run: npm run validate
       - run: npm run test:seo
       - run: npm audit --omit=dev --audit-level=high
+      - name: Install browser for Phase 1 checks
+        if: matrix.indexable == 'true'
+        run: npx playwright install --with-deps chrome
+      - name: Select test Chromium
+        if: matrix.indexable == 'true'
+        run: node -e "console.log('PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH='+'/usr/bin/google-chrome')" >> "$GITHUB_ENV"
+      - run: npm run test:browser
+        if: matrix.indexable == 'true'
+      - run: npm run test:lighthouse
+        if: matrix.indexable == 'true'
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.indexable == 'true'
+        with:
+          name: phase1-browser-and-lighthouse
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

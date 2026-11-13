@@ -1,5 +1,7 @@
 # Media verification update — 13 November 2026
 
+**Phase 1 update (PR #3):** local welcome video/audio, five more resort photographs and current browser/Lighthouse checks are documented in [content parity](phase1-content-parity.md), [validation](phase1-validation.md) and [deployment requirements](phase1-hostinger-deployment.md). Earlier stage-specific observations below are retained as historical baselines.
+
 The earlier metadata-only plan is retained below for context. This implementation inspected the local image archive generated earlier in this conversation (`/workspace/work/farmerssonresort-images.zip`, 162,378,672 bytes) and its extracted image files and URL inventory. This is the earlier website image download, not proof that the separately named user-uploaded archives were transferred.
 
 - Accessible earlier download: 509 image files; 504 raster files were dimensioned and hashed in `media-inventory.json`; remaining files are SVG assets, not selected resort photography.

@@ -1,5 +1,7 @@
 # WordPress URL and link preservation — PR #2
 
+**Phase 1 update (PR #3):** local welcome video/audio, five more resort photographs and current browser/Lighthouse checks are documented in [content parity](phase1-content-parity.md), [validation](phase1-validation.md) and [deployment requirements](phase1-hostinger-deployment.md). Earlier stage-specific observations below are retained as historical baselines.
+
 ## Scope and sources
 
 Read-only audit of `https://farmerssonresort.com` on 13 November 2026 (India time). Source inventory: Yoast sitemap index and its 13 child sitemaps; 39 public WordPress page records; 22 public post records; 31 category and 61 tag records; and internal links found on the 193 sitemap pages. All 193 source sitemap URLs returned HTTP 200 during this audit.

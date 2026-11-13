@@ -928,5 +928,11 @@
     "destination": "/sitemap.xml",
     "permanent": true,
     "reason": "Legacy Yoast sitemap alias"
+  },
+  {
+    "source": "/wp-content/uploads/2025/04/video.mp4",
+    "destination": "/videos/resort-welcome.mp4",
+    "permanent": true,
+    "reason": "Original welcome video now served by the web app"
   }
 ]

@@ -1,0 +1,583 @@
+[
+  {
+    "kind": "resort photograph",
+    "src": "/images/resort-garden-walkway.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4536.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 589062,
+    "sha256": "7ed3693ef7ae7de5bf81c617c367feead5c14c0778e6ca56ac61f743321360ef"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/bamboo-cabins-exterior.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4502.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 566788,
+    "sha256": "79eabdc65c3d53384a01308c8beb79eefbcfd7266df90f6df63e99ee27247ed6"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/pinewood-cottages-exterior.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4487.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 433340,
+    "sha256": "c7cac980a1a0a5ab31f2a645fc64cea0bd9a3c83580e6dc88970b9f616c2f179"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/pinewood-cottage-bedroom.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4483.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 176362,
+    "sha256": "6621015565091916145316d1c1aeb9231fdc476911ab5fe6d13ef8b69241827c"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/pinewood-cottage-bathroom.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4485.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 291760,
+    "sha256": "8907dc4daefebf1c84ea1e921a695a68e00f30273dff44f72548f4e1f83c0388"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/bamboo-cabin-veranda.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-20.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 101860,
+    "sha256": "e97952d5ae533adedc9d6e7bb14c08c122b559858d6747014f105edad6c189c4"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/bamboo-cabin-bedroom.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-18.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 39786,
+    "sha256": "41fb6b5412098f1797b24b5df823ceb55d6bd1b24236b2331500e31c2af77262"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/bamboo-dormitory-beds.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-16.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 85342,
+    "sha256": "4efb336e396329a96824e65d1772ef92ce63cdcd7b16fc96a952d6ac62079bb0"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/army-tent-exterior.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-10.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 92740,
+    "sha256": "191c3744f5b3cf84efa755b00716b4faaea2739bb9932e9c46a239045265e818"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/army-tent-beds.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-12.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 32022,
+    "sha256": "72d18c0dafea3b70be0c9fc1017da54ce314c1442926ab6ba0f9d27117981272"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/alpine-camping-tent.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-26.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 30952,
+    "sha256": "0327ad4f1e1c781208adc2bf3e4f9a65838a09b267a8d3633714b919a92fd109"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/mercedes-car-stay.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-25.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 62506,
+    "sha256": "3096ba8d47ab2b23ae402ba6432620376ae1f2561efd1068b71eead72a6d73bb"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/car-stay-interior.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-27.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 30430,
+    "sha256": "4a96aad628d9eb02379e6f7e240b83aeb4c7f54996caa9bfc7846dd619f478c9"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/resort-swimming-pool.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-21.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 57866,
+    "sha256": "4cd3992163040b0c5db8f28a98594974758b74776de6cb559799528ff38e9279"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/pool-water-slide.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-22.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 100442,
+    "sha256": "433919fdf9b80d744b0873ff0eee7441502ceaeb2463923cee8819a9fa9430f2"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/resort-dining-hall.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-28.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 49422,
+    "sha256": "4c7bb9a49dc4aff300d55c91d6c3b62a55bce0c87e4969e1a15aeaf0ac03accc"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/garden-heart-installation.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4493.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 520180,
+    "sha256": "bbe85e880301964bc59b0d482855cd87e5d5c73fbb10f336a3145f7d9cd640f3"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/giant-chess-board.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4504.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 114364,
+    "sha256": "a2850c82fff4fc55f6e131ce137f712221ae50381ba0c43ac130cc23782b4cd9"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/outdoor-ludo-game.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4505.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 190754,
+    "sha256": "e36325df75bad521b861f64238c45837e32b178b29fbffc6e7bbfbfcbb7925e0"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/resort-table-tennis.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4506.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 241354,
+    "sha256": "41d06f9dcdf1ccb7eb84f1e88525d221a8fccccb65bdaf04678cace49d8a8eeb"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/garden-trampoline.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4522.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 557408,
+    "sha256": "d7da4429d7ce73c3ce970cae4ca42d2e0d8e12cd218b1a30693e77ab3a1cddff"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/childrens-play-area.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4523.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 527388,
+    "sha256": "eba8609fff07fe03d8a7dd990d9d6745bbdfefa4b4a0e0ec05a843928649e102"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/resort-activity-area.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/sakleshpur-24.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 108626,
+    "sha256": "4140b3234cf89733fb89970fd6430a4541ed87dbc5860100410382bb8a3f65a4"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/separate-guest-restroom.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4498.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 274292,
+    "sha256": "a2f3233640d3c924249539860c65045ea6a974d66b77fafba19e230156656cef"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/separate-restroom-interior.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4499.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 125614,
+    "sha256": "5d6edc5ea99982f537dd659f87fceb5caf7332e154e9744abb07e210b0e8bdeb"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/shaded-giant-chess.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4524.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 444314,
+    "sha256": "78c45ab583b97ae6286bc9053cb57bcc3051b7805c5a44d1ac06a5cb9988eff0"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/pool-slide-and-gardens.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4525.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 412336,
+    "sha256": "0185d37d84f4219c9851cd4a467ce7b9bed2a5319f2325a03939886abfae66ee"
+  },
+  {
+    "kind": "resort photograph",
+    "src": "/images/garden-water-slide-tower.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4538.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 501720,
+    "sha256": "3b3775c34bf60966e521ad331193f3fd1210796ad122cc6a1ba49719bfb31393"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/d1b342a5-3b60-4428-b17f-c1bd7390c0eb-effdbeb8.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2026/11/d1b342a5-3b60-4428-b17f-c1bd7390c0eb.png",
+    "width": 1600,
+    "height": 836,
+    "bytes": 169116,
+    "sha256": "0386de522252498e8524028a7d3f67753a5d8528dbda62c1687d31c7d4b27c60"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/86496283-917f-4119-a3c8-b7d3404ee744-01c5cede.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2026/11/86496283-917f-4119-a3c8-b7d3404ee744.png",
+    "width": 1600,
+    "height": 835,
+    "bytes": 234784,
+    "sha256": "697a1cea32863e57a6533c58c29b1073a823dcd18a6872ecff222df9eacbea44"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/532d4f9b-35f4-43d0-a74d-35dda201905f-75612737.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2026/09/532d4f9b-35f4-43d0-a74d-35dda201905f.png",
+    "width": 1600,
+    "height": 835,
+    "bytes": 209140,
+    "sha256": "24a315d972996f409d2c4c8d30f16ea9e21ac33122dcca19bf77544899245a9e"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/fbc85898-3b8a-4a39-808e-940bee9e5e2d-682a1433.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2026/09/fbc85898-3b8a-4a39-808e-940bee9e5e2d.png",
+    "width": 1600,
+    "height": 835,
+    "bytes": 218886,
+    "sha256": "35320ed45040d8d2d63833f9a58c3266c17b8528298ebcc56caf5064bea91fd3"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/resort-in-sakleshpur-surrounded-by-lush-greenery-9e90f10e.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2026/09/Resort-in-Sakleshpur-surrounded-by-lush-greenery.png",
+    "width": 1600,
+    "height": 835,
+    "bytes": 204154,
+    "sha256": "a8c474e684d2f108490081c5c980119349907b8140857db26c0688c0538dda34"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/dhakoli-blog-banner-3-scaled-417f0c65.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2026/04/Dhakoli-Blog-Banner-3-scaled.jpg",
+    "width": 1600,
+    "height": 800,
+    "bytes": 241954,
+    "sha256": "5a433a1d9e37a079cfc75c60db925eb89d6d9ce3623d0cdbad8790f4152726ac"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/image-f9509638.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2026/07/image.png",
+    "width": 800,
+    "height": 1200,
+    "bytes": 268080,
+    "sha256": "84e47a4b4bcb77ab962ad3f7677586544633046678377d20aadb7be458d78853"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/155-efd0cba0.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2026/07/155.jpg",
+    "width": 1000,
+    "height": 664,
+    "bytes": 66050,
+    "sha256": "0f9de6071e4668e991e208953ad89a8e070dac99fb06fc4195adc6407e4b6ebf"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/hosahalli-gudda-e03c7898.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/hosahalli-gudda.webp",
+    "width": 960,
+    "height": 820,
+    "bytes": 76330,
+    "sha256": "6965e430ad1e97239154af54ed50ef0cc288c46b9463f60b3bfcc16e8fe48608"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/windmilltemple-ef5b7a4e.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/windmilltemple.webp",
+    "width": 960,
+    "height": 820,
+    "bytes": 102826,
+    "sha256": "36d59f14296f655ff4c75d519a461ab7ac89989ff66130705962f5ff549a030b"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/betta-byraveshwara-temple-sakleshpur-5ab220b4.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/betta-byraveshwara-temple-sakleshpur.jpg",
+    "width": 960,
+    "height": 820,
+    "bytes": 59350,
+    "sha256": "9264e82a1a337928315796fd86ecb3bb6e3096b624ce215b3e32274beb96e70c"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/hasanamba-temple-ac879784.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/Hasanamba-temple.png",
+    "width": 960,
+    "height": 820,
+    "bytes": 43184,
+    "sha256": "8ae12b8a60af46b877a7aabebcd64ad006315b5e7d6d9f2d7a3ccb9e4bfec3e1"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/abbi-falls-194d52d6.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/Abbi-Falls.png",
+    "width": 960,
+    "height": 820,
+    "bytes": 48434,
+    "sha256": "905afe80c17c04326fd8a9bc0aeba737ca6f24bb244a3f84061a570d5d90b58b"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/parvathamma-betta-9f549904.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/Parvathamma-Betta.png",
+    "width": 960,
+    "height": 820,
+    "bytes": 62096,
+    "sha256": "302ba3795cdb94001245ca2d74bbe2503a5611dcb5ac98a9c61103d17a079116"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/yagachi-dam-fb05e848.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/Yagachi-Dam.png",
+    "width": 960,
+    "height": 820,
+    "bytes": 38994,
+    "sha256": "7d9d897b6ea1ba87c3cc09161fe925847d63c8313e3e8f6dc4edf4478f7e2dbd"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/bisle-ghat-b88ab8c8.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/BISLE-GHAT.png",
+    "width": 960,
+    "height": 820,
+    "bytes": 42606,
+    "sha256": "028f6f5ac6305dd72aea1f17f10998f3794c04310fc2731d1c9f8515089a1780"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/hoysaleswara-temple-8a8e2aca.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/Hoysaleswara-Temple.png",
+    "width": 960,
+    "height": 820,
+    "bytes": 35202,
+    "sha256": "56965a2498f376e788a0a9b0c4878fba28a270f8f03535e787bf1c337ce2edf3"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/belur-sri-chennakeshava-temple-e3cee7e5.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/belur-sri-chennakeshava-temple.png",
+    "width": 960,
+    "height": 820,
+    "bytes": 68424,
+    "sha256": "25682d939d26ea3995998a1b19743e938df0db89b405d7910ea296f2122fb23b"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/gorur-dam-0a185dc2.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/gorur-dam.png",
+    "width": 960,
+    "height": 820,
+    "bytes": 50160,
+    "sha256": "3c2150b7acb3f3f442f1cec8fd279b5e68a6cffc6d6aafa84f6f68eb3bb30c99"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/shravanabelagola-9b7fda07.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/shravanabelagola.png",
+    "width": 960,
+    "height": 820,
+    "bytes": 66140,
+    "sha256": "24ee8e8838c95371110b5d33acf822c91e689a114ff1b5ec2972755b7240eaad"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/manjarabad-fort-93a9871a.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/manjarabad-fort.png",
+    "width": 960,
+    "height": 820,
+    "bytes": 109750,
+    "sha256": "22985b874ecc87664d8a62ef4f841d6cbf22286516ab8054be9476994320548a"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/rosarychurch-d508551c.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/06/rosarychurch.png",
+    "width": 960,
+    "height": 820,
+    "bytes": 40622,
+    "sha256": "3ae2a9bc46aef4ea8c56eaaf9898bc260f8af1c03512b55dc2e056e96fd4aaa6"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/6-f8142209.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2021/06/6.jpg",
+    "width": 1600,
+    "height": 991,
+    "bytes": 160358,
+    "sha256": "babc7b9e6577a11443d0a250b1ac8b5f906776cddc117add2c615fad45da6940"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/1-4b6b4927.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2021/06/1.jpg",
+    "width": 1600,
+    "height": 844,
+    "bytes": 61324,
+    "sha256": "c2d9e6e9fcc93bab0e010b2556715e0317deca781f8ada296e6a8886282a87bc"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/9-b59c4192.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2021/06/9.jpg",
+    "width": 749,
+    "height": 960,
+    "bytes": 38274,
+    "sha256": "88ef35af3c7ee29b255325ba4ad611e6e0fb61eb8746f00b1d11b8b1b1177383"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/3-a205f9e8.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2021/06/3.jpg",
+    "width": 1600,
+    "height": 1086,
+    "bytes": 474904,
+    "sha256": "d0fec06644dcac815bb50ee8fbe0378450c2493eea2ad2e210e39b4ba0ba2237"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/12010695-939627486112456-3739070943247917390-o-f3c5e57b.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2021/06/12010695_939627486112456_3739070943247917390_o.jpg",
+    "width": 1600,
+    "height": 955,
+    "bytes": 297398,
+    "sha256": "aec1dd23ddbd443946f9cc9729b5022d4a5b4ecd2d3636d123e62bc775be4f22"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/manjarabadfort-farmersson-resort-ddf3e5de.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2021/06/ManjarabadFort-farmersson-resort.jpg",
+    "width": 960,
+    "height": 500,
+    "bytes": 166082,
+    "sha256": "112307908b66ff5d6b9f36fdd86711ecded503b6304bad5cae035290ff565945"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/1749190533977-515f42c8.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2021/06/1749190533977.jpg",
+    "width": 712,
+    "height": 1200,
+    "bytes": 78906,
+    "sha256": "ca817fd629a2cf66c90706504be8b9a0430e2d63f4379a778f6d9d88dd6e493d"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/1749192093253-8a0a5bfe.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2021/06/1749192093253.jpg",
+    "width": 687,
+    "height": 1200,
+    "bytes": 82388,
+    "sha256": "c4aaaed9f65e1531ce655b5cbf1fc50d105a8882af7afc5016f36fe6d8b632d4"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/srvanabelagola-bahubali-statue-3a7f6caf.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2021/06/srvanabelagola-bahubali-statue.jpg",
+    "width": 539,
+    "height": 360,
+    "bytes": 24210,
+    "sha256": "4a318cc1c067011ea8306c99bd508ddc20d1c1d90f6a362a15b8dbf38a20f901"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/sunrise-over-fog-covered-peaks-visible-from-bisle-ghat-viewpoint-19de05a7.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2021/05/Sunrise-over-fog-covered-peaks-visible-from-Bisle-Ghat-viewpoint.jpg",
+    "width": 709,
+    "height": 1200,
+    "bytes": 88040,
+    "sha256": "abe1d5d7b381bf2237b7d84354c997db4e9fb138ef20bcffd5488bca726a8c3e"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/western-ghats-biodiversity-hotspot-at-bisle-ghat-with-rich-flora-and-fauna-a6030c31.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2021/05/Western-Ghats-biodiversity-hotspot-at-Bisle-Ghat-with-rich-flora-and-fauna.jpg",
+    "width": 699,
+    "height": 1200,
+    "bytes": 85888,
+    "sha256": "0c198083dd0ce7b481437765e6e45d44424d5fce4de057cde796b4e854063df7"
+  },
+  {
+    "kind": "journal media",
+    "src": "/images/journal/bisle-ghat-sakleshpur-farmers-son-resort-d6af5924.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2021/05/bisle-ghat-sakleshpur-farmers-son-resort.jpg",
+    "width": 1080,
+    "height": 809,
+    "bytes": 123072,
+    "sha256": "06bd9b2ccd0a82f6309ce212e53593aa8fd530b4fe6c3dd7569504ed0360485d"
+  },
+  {
+    "kind": "original video with embedded audio",
+    "src": "/videos/resort-welcome.mp4",
+    "poster": "/videos/resort-welcome-poster.webp",
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/04/video.mp4",
+    "bytes": 60451926,
+    "sha256": "c50e8ae9728761a3aff0ab329169f1ab71bd9572a0a413a84bd346cc5fd866e9",
+    "width": 1080,
+    "height": 1920,
+    "durationSeconds": 86.189615,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "sourceByteIdentical": true
+  },
+  {
+    "kind": "video poster",
+    "src": "/videos/resort-welcome-poster.webp",
+    "source": "Frame at 8 seconds of the local original video",
+    "width": 540,
+    "height": 960,
+    "bytes": 72690,
+    "sha256": "55fcdf74e611f88819bd3ab97db1d0de9592dd9dc42ba95a81b152306aa964dd"
+  }
+]

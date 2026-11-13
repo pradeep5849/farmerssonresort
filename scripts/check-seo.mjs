@@ -164,9 +164,15 @@ try {
   const count = (sitemap.match(/<loc>/g) || []).length;
   assert.equal(
     count,
-    indexable ? 104 : 0,
+    indexable ? 106 : 0,
     "Only canonical pages in sitemap; none in previews",
   );
+  const video = await fetch(origin + "/videos/resort-welcome.mp4", {
+    headers: { Range: "bytes=0-1023" },
+  });
+  assert.equal(video.status, 206, "Video supports seeking/range requests");
+  assert.equal(video.headers.get("content-type"), "video/mp4");
+  assert.equal((await video.arrayBuffer()).byteLength, 1024);
   const rss = await (await request("/feed/")).text();
   assert.equal(
     (rss.match(/<item>/g) || []).length,
