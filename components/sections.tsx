@@ -240,14 +240,14 @@ export function StaySection({ full = false }: { full?: boolean }) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Instagram size={17} aria-hidden="true" /> Instagram
+                    <Instagram size={16} aria-hidden="true" /> Instagram
                   </a>
                   <a
                     href="https://youtube.com/@farmerssonresortadventurou2065"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Youtube size={17} aria-hidden="true" /> YouTube
+                    <Youtube size={16} aria-hidden="true" /> YouTube
                   </a>
                 </div>
               </div>
