@@ -10,12 +10,20 @@ const tagId = id || adsId;
 export default function Analytics() {
   const [consent, setConsent] = useState<string | null>(null);
   useEffect(() => {
-    setConsent(localStorage.getItem("fsr-analytics-consent"));
+    try {
+      setConsent(localStorage.getItem("fsr-analytics-consent"));
+    } catch {
+      setConsent("denied");
+    }
   }, []);
   if (!tagId) return null;
   function choose(value: string) {
-    localStorage.setItem("fsr-analytics-consent", value);
-    setConsent(value);
+    try {
+      localStorage.setItem("fsr-analytics-consent", value);
+      setConsent(value);
+    } catch {
+      setConsent("denied");
+    }
   }
   return (
     <>
@@ -44,7 +52,11 @@ export default function Analytics() {
         <button
           className="privacy-choice"
           onClick={() => {
-            localStorage.removeItem("fsr-analytics-consent");
+            try {
+              localStorage.removeItem("fsr-analytics-consent");
+            } catch {
+              return;
+            }
             window.location.reload();
           }}
         >

@@ -8,7 +8,7 @@ export default function Header() {
   const menu = useRef<HTMLDetailsElement>(null);
   return (
     <header className="site-header">
-      <Link href="/" className="brand" aria-label="Farmers Son Resort home">
+      <Link href="/" className="brand">
         <span className="brand-mark">
           <Leaf size={24} strokeWidth={1.5} />
         </span>

@@ -1,0 +1,54 @@
+[
+  {
+    "route": "/",
+    "violations": 0,
+    "manualReview": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 11
+      }
+    ]
+  },
+  {
+    "route": "/accommodation/",
+    "violations": 0,
+    "manualReview": []
+  },
+  {
+    "route": "/activity-tariffs/",
+    "violations": 0,
+    "manualReview": []
+  },
+  {
+    "route": "/day-outing/",
+    "violations": 0,
+    "manualReview": []
+  },
+  {
+    "route": "/group-packages/",
+    "violations": 0,
+    "manualReview": []
+  },
+  {
+    "route": "/contact-us/",
+    "violations": 0,
+    "manualReview": []
+  },
+  {
+    "route": "/gallery-pinterest/",
+    "violations": 0,
+    "manualReview": []
+  },
+  {
+    "route": "/video/",
+    "violations": 0,
+    "manualReview": [
+      {
+        "id": "video-caption",
+        "impact": "critical",
+        "nodes": 1
+      }
+    ]
+  }
+]

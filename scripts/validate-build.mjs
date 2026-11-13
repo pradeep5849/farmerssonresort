@@ -55,7 +55,11 @@ for (const [route, body] of documents) {
   assert.equal(ids.length, new Set(ids).size, `${route}: unique IDs`);
   for (const match of body.matchAll(/<img\b([^>]+)>/g)) {
     const attrs = match[1];
-    assert.ok(/\balt="[^"]+"/.test(attrs), `${route}: image alt`);
+    assert.ok(
+      /\balt="[^"]+"/.test(attrs) ||
+        (/\balt=""/.test(attrs) && /aria-hidden="true"/.test(attrs)),
+      `${route}: meaningful alt or explicitly decorative thumbnail`,
+    );
     const raw = attrs.match(/\bsrc="([^"]+)"/)?.[1]?.replaceAll("&amp;", "&");
     assert.ok(raw, "Image src");
     const u = new URL(raw, "https://local.test");
@@ -72,6 +76,14 @@ for (const [route, body] of documents) {
     const href = raw.replaceAll("&amp;", "&");
     if (!href.startsWith("/") && !href.startsWith("#")) continue;
     const u = new URL(href, `https://local.test${route}`);
+    if (
+      u.pathname.startsWith("/videos/") ||
+      u.pathname.startsWith("/images/")
+    ) {
+      await stat(`public${u.pathname}`);
+      links++;
+      continue;
+    }
     let target = u.pathname;
     if (!target.endsWith("/")) target += "/";
     const doc = documents.get(target);
@@ -104,4 +116,28 @@ for (const post of posts)
   );
 console.log(
   `Validated ${media.length} unique images, ${documents.size} generated HTML documents, ${images} rendered images, ${links} local links/anchors and ${posts.length} journal routes.`,
+);
+
+const video = JSON.parse(await readFile("lib/video.json", "utf8"));
+const videoBytes = await readFile(`public${video.src}`);
+assert.equal(videoBytes.length, video.bytes, "Full original video length");
+assert.equal(
+  crypto.createHash("sha256").update(videoBytes).digest("hex"),
+  video.sha256,
+  "Original video and audio bytes unchanged",
+);
+await stat(`public${video.poster}`);
+for (const [route, body] of documents) {
+  for (const [, src] of body.matchAll(
+    /<(?:source|video)\b[^>]*\b(?:src|poster)="([^"]+)"/g,
+  )) {
+    assert.ok(src.startsWith("/"), `${route}: media must be app-local`);
+    await stat(`public${src}`);
+  }
+  for (const [, src] of body.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) {
+    assert.ok(!src.startsWith("http"), `${route}: image must be app-local`);
+  }
+}
+console.log(
+  `Verified original local video: ${video.bytes} bytes, SHA-256 ${video.sha256}`,
 );

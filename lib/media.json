@@ -274,5 +274,65 @@
     "originalHeight": 600,
     "sourceSha256": "8d7bf30f6e32e9bebd31b34424f1246d62c040748392553ad4c5321d597d97af",
     "bytes": 108626
+  },
+  {
+    "src": "/images/separate-guest-restroom.webp",
+    "alt": "Separate guest restroom block below the bamboo accommodation",
+    "category": "Accommodation",
+    "width": 1440,
+    "height": 1440,
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4498.jpg",
+    "originalWidth": 3648,
+    "originalHeight": 3648,
+    "sourceSha256": "2d32284079860f21de14b8d1ee48b7f70abc02b98ae829f8cc5d82a3f8a47707",
+    "bytes": 274292
+  },
+  {
+    "src": "/images/separate-restroom-interior.webp",
+    "alt": "Western-style toilet, washbasin and water heater in a separate guest restroom",
+    "category": "Accommodation",
+    "width": 1440,
+    "height": 1440,
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4499.jpg",
+    "originalWidth": 3648,
+    "originalHeight": 3648,
+    "sourceSha256": "fabce3837d23ef5d6276b51767b602237b5ac5a74bb7728f6395fa21a58c3558",
+    "bytes": 125614
+  },
+  {
+    "src": "/images/shaded-giant-chess.webp",
+    "alt": "Giant chess board beside the covered outdoor games area",
+    "category": "Activities",
+    "width": 1440,
+    "height": 1440,
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4524.jpg",
+    "originalWidth": 3648,
+    "originalHeight": 3648,
+    "sourceSha256": "c22a932e823013e4b0466c417c1954a94fbb9c0b80de8e4e53f52d4af3e81680",
+    "bytes": 444314
+  },
+  {
+    "src": "/images/pool-slide-and-gardens.webp",
+    "alt": "View of the plunge pool, water slide and surrounding palms",
+    "category": "Swimming pool",
+    "width": 1440,
+    "height": 1440,
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4525.jpg",
+    "originalWidth": 3648,
+    "originalHeight": 3648,
+    "sourceSha256": "5b5be9641f37275ffa430c920a6a6c47c104a0e5b198095d709379d6ba4c8c20",
+    "bytes": 412336
+  },
+  {
+    "src": "/images/garden-water-slide-tower.webp",
+    "alt": "Water-slide tower and paths in the resort garden",
+    "category": "Activities",
+    "width": 1440,
+    "height": 1440,
+    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4538.jpg",
+    "originalWidth": 3648,
+    "originalHeight": 3648,
+    "sourceSha256": "d80a6c1dac0148e3c3bf47560acc517824ac90c317acbdeeb692318108669574",
+    "bytes": 501720
   }
 ]

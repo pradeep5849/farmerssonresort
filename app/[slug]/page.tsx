@@ -12,6 +12,12 @@ import {
   Reviews,
 } from "@/components/sections";
 import Gallery from "@/components/gallery";
+import ResortVideo from "@/components/resort-video";
+import {
+  DayOuting,
+  GroupPackages,
+  AccommodationComparison,
+} from "@/components/phase1-sections";
 import {
   RichArticle,
   ArticleCards,
@@ -27,6 +33,18 @@ const pages: Record<
   string,
   { title: string; description: string; label: string } | undefined
 > = {
+  "day-outing": {
+    title: "Make a day of the outdoors.",
+    description:
+      "Plan a day outing at Farmers Son Resort near Sakleshpur. Published day activity tariff ₹1,000 per guest, GST extra; confirm timings, meals and inclusions.",
+    label: "DAY OUTINGS",
+  },
+  "group-packages": {
+    title: "Good days are better together.",
+    description:
+      "Enquire about corporate outings, family gatherings, friends’ groups, school or college trips and custom adventures at Farmers Son Resort.",
+    label: "GROUP ENQUIRIES",
+  },
   "about-us": {
     title: "A place to come together.",
     description:
@@ -199,6 +217,8 @@ export default async function Page({
   return (
     <>
       <PageIntro {...page} />
+      {slug === "day-outing" && <DayOuting />}
+      {slug === "group-packages" && <GroupPackages />}
       {slug === "about-us" && (
         <>
           <Story />
@@ -233,22 +253,11 @@ export default async function Page({
             </div>
             <div className="media-video">
               <h3>A glimpse of the resort</h3>
-              <video
-                controls
-                preload="none"
-                poster="/images/pinewood-cottages-exterior.webp"
-                aria-label="Resort video from the original Farmers Son Resort website"
-              >
-                <source
-                  src="https://farmerssonresort.com/wp-content/uploads/2025/04/video.mp4"
-                  type="video/mp4"
-                />
-                Your browser does not support video playback.
-              </video>
+              <ResortVideo />
               <p>
-                Original resort website video. Playback starts only when you
-                choose. The photographs and written descriptions throughout this
-                site provide an alternative overview of the property.
+                Resort welcome video. Playback starts only when you choose. The
+                photographs and written descriptions throughout this site
+                provide an alternative overview of the property.
               </p>
             </div>
           </section>
@@ -259,6 +268,7 @@ export default async function Page({
       {slug === "accommodation" && (
         <>
           <StaySection full />
+          <AccommodationComparison />
           <Contact />
         </>
       )}
@@ -322,23 +332,27 @@ export default async function Page({
                 .map(([key, p]) => (
                   <li key={key}>
                     <Link href={`/${key}/`}>
-                      {p!.label === "PRIVACY"
-                        ? "Privacy"
-                        : key === "blogs"
-                          ? "Travel journal"
-                          : key === "faq-page"
-                            ? "Sakleshpur FAQs"
-                            : key === "video"
-                              ? "Resort video"
-                              : key === "about-us"
-                                ? "Our story"
-                                : key === "accommodation"
-                                  ? "Accommodation"
-                                  : key === "activity-tariffs"
-                                    ? "Activities & tariffs"
-                                    : key === "contact-us"
-                                      ? "Contact & location"
-                                      : "Resort gallery"}
+                      {key === "day-outing"
+                        ? "Day outings"
+                        : key === "group-packages"
+                          ? "Group enquiries"
+                          : p!.label === "PRIVACY"
+                            ? "Privacy"
+                            : key === "blogs"
+                              ? "Travel journal"
+                              : key === "faq-page"
+                                ? "Sakleshpur FAQs"
+                                : key === "video"
+                                  ? "Resort video"
+                                  : key === "about-us"
+                                    ? "Our story"
+                                    : key === "accommodation"
+                                      ? "Accommodation"
+                                      : key === "activity-tariffs"
+                                        ? "Activities & tariffs"
+                                        : key === "contact-us"
+                                          ? "Contact & location"
+                                          : "Resort gallery"}
                     </Link>
                   </li>
                 ))}
@@ -383,22 +397,8 @@ export default async function Page({
       {slug === "video" && (
         <section className="section-pad">
           <div className="media-video">
-            <video
-              controls
-              preload="none"
-              poster="/images/pinewood-cottages-exterior.webp"
-              aria-label="Original resort video"
-            >
-              <source
-                src="https://farmerssonresort.com/wp-content/uploads/2025/04/video.mp4"
-                type="video/mp4"
-              />
-              Your browser does not support video playback.
-            </video>
-            <p>
-              Original video from the resort website. Playback starts only when
-              you choose.
-            </p>
+            <ResortVideo />
+            <p>Resort welcome video. Playback starts only when you choose.</p>
             <Link href="/gallery-pinterest/" className="underlined-link">
               Explore the photo gallery →
             </Link>
@@ -409,19 +409,21 @@ export default async function Page({
         <section className="section-pad article-body">
           <h2>Booking enquiries</h2>
           <p>
-            The enquiry planner opens WhatsApp with the arrival date, guest
-            count and stay preference you choose. It does not submit or store an
-            enquiry on this website. WhatsApp, your phone provider and email
-            service handle messages under their own policies. The resort handles
-            any information you send directly to arrange your visit.
+            The enquiry planner opens WhatsApp with your visit type, selected
+            dates, adult and child counts, stay preference and optional group
+            category. It does not submit or store an enquiry on this website.
+            WhatsApp, your phone provider and email service handle messages
+            under their own policies. The resort handles any information you
+            send directly to arrange your visit.
           </p>
           <h2>Optional analytics</h2>
           <p>
             When configured, Google Analytics and Ads measurement load only
             after you allow analytics. With consent, the site records visits and
-            clicks on booking contact links, including the contact method and
-            placement. An enquiry click is not a confirmed booking. Your enquiry
-            text and form selections are not included in those events.
+            clicks on booking contact links, including the contact method,
+            placement and stay/day/group enquiry intent. An enquiry click is not
+            a confirmed booking. Your enquiry text and form selections are not
+            included in those events.
           </p>
           <p>
             Your analytics choice is stored in this browser. Use the analytics

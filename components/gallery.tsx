@@ -27,7 +27,11 @@ export default function Gallery() {
   }
   return (
     <>
-      <div className="gallery-filters" aria-label="Filter photographs">
+      <div
+        className="gallery-filters"
+        role="group"
+        aria-label="Filter photographs"
+      >
         {categories.map((c) => (
           <button
             aria-pressed={category === c}
@@ -54,7 +58,8 @@ export default function Gallery() {
           >
             <Image
               src={m.src}
-              alt={m.alt}
+              alt=""
+              aria-hidden="true"
               width={m.width}
               height={m.height}
               sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw"

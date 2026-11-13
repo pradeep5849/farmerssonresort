@@ -12,6 +12,7 @@ import {
 } from "@/lib/site";
 import BookingLink from "./booking-link";
 import EnquiryForm from "./enquiry-form";
+import { ActivityCatalogue } from "./activity-catalogue";
 export function Photo({
   name,
   className = "",
@@ -33,6 +34,7 @@ export function Photo({
       height={m.height}
       sizes={sizes}
       priority={priority}
+      fetchPriority={priority ? "high" : undefined}
       className={className}
     />
   );
@@ -137,6 +139,28 @@ export function StaySection({ full = false }: { full?: boolean }) {
                     ))}
                   </ul>
                   <p className="fine-print">{s.extra}</p>
+                  {(
+                    {
+                      "pinewood-cottages": "pinewood-cottage-bedroom",
+                      "bamboo-cabins": "bamboo-cabin-bedroom",
+                      "army-tents": "army-tent-beds",
+                      "car-stay": "car-stay-interior",
+                    } as Record<string, string>
+                  )[s.id] && (
+                    <Photo
+                      name={
+                        (
+                          {
+                            "pinewood-cottages": "pinewood-cottage-bedroom",
+                            "bamboo-cabins": "bamboo-cabin-bedroom",
+                            "army-tents": "army-tent-beds",
+                            "car-stay": "car-stay-interior",
+                          } as Record<string, string>
+                        )[s.id]
+                      }
+                      className="stay-detail-photo"
+                    />
+                  )}
                 </>
               )}
               <BookingLink
@@ -145,6 +169,7 @@ export function StaySection({ full = false }: { full?: boolean }) {
                   `Hello Farmers Son Resort, please share availability and rates for ${s.name.toLowerCase()}.`,
                 )}
                 kind="whatsapp"
+                intent="stay"
                 placement={`stay_${s.id}`}
               >
                 Enquire about this stay <ArrowRight size={16} />
@@ -190,6 +215,7 @@ export function Experiences({ full = false }: { full?: boolean }) {
       </div>
       {full ? (
         <>
+          <ActivityCatalogue />
           <div className="tariff-intro">
             <h3>Published packages</h3>
             <p>
@@ -321,6 +347,14 @@ export function Reviews() {
             Surrounded by coffee plantation kids play zone is neat and clean”
           </blockquote>
           <figcaption>Indira H · quoted on the resort website</figcaption>
+        </figure>
+        <figure>
+          <blockquote>
+            “Perfect Budget Stay in Sakleshpur with Swimming Pool.”
+          </blockquote>
+          <figcaption>
+            Gangadhara HG · excerpt quoted on the resort website
+          </figcaption>
         </figure>
       </div>
       <a

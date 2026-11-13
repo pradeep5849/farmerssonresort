@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq-page/",
     "/site-map/",
     "/video/",
+    "/day-outing/",
+    "/group-packages/",
   ];
   const entries: MetadataRoute.Sitemap = core.map((path) => ({
     url: siteUrl + path,

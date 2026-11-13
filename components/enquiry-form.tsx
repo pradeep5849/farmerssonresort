@@ -1,67 +1,204 @@
 "use client";
-import { useState } from "react";
+import { useId, useRef, useState, useEffect, type FormEvent } from "react";
 import { whatsapp } from "@/lib/site";
-import BookingLink from "./booking-link";
-export default function EnquiryForm() {
-  const [date, setDate] = useState("");
-  const [guests, setGuests] = useState("2");
-  const [stay, setStay] = useState("Help me choose");
-  const today = new Date();
-  const minDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-  const href = whatsapp(
-    `Hello Farmers Son Resort, I would like to enquire about ${stay.toLowerCase()} for ${guests} guests${date ? ` arriving on ${date}` : ""}. Please share availability, current rates and inclusions.`,
-  );
+import {
+  formatEnquiry,
+  validateEnquiry,
+  localDate,
+  nextDay,
+  stayOptions,
+  groupOptions,
+  type Enquiry,
+  type EnquiryErrors,
+  type VisitType,
+} from "@/lib/enquiry";
+import { trackEnquiry } from "@/lib/tracking";
+export default function EnquiryForm({
+  initialVisit = "overnight",
+  initialGroup = "Not a group enquiry",
+}: {
+  initialVisit?: VisitType;
+  initialGroup?: string;
+}) {
+  const id = useId();
+  const form = useRef<HTMLFormElement>(null);
+  const [data, setData] = useState<Enquiry>({
+    visit: initialVisit,
+    checkIn: "",
+    checkOut: "",
+    adults: "2",
+    children: "0",
+    stay: "Help me choose",
+    group: initialGroup,
+  });
+  const [errors, setErrors] = useState<EnquiryErrors>({});
+  const [submitted, setSubmitted] = useState(false);
+  const [today, setToday] = useState("");
+  useEffect(() => {
+    setToday(localDate());
+  }, []);
+  function change<K extends keyof Enquiry>(field: K, value: Enquiry[K]) {
+    setData((d) => ({ ...d, [field]: value }));
+    setErrors((e) => ({ ...e, [field]: undefined }));
+  }
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const problems = validateEnquiry(data);
+    setErrors(problems);
+    setSubmitted(true);
+    if (Object.keys(problems).length) {
+      requestAnimationFrame(() =>
+        form.current
+          ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+          ?.focus(),
+      );
+      return;
+    }
+    trackEnquiry(
+      "whatsapp",
+      "enquiry_form",
+      data.group !== "Not a group enquiry"
+        ? "group"
+        : data.visit === "day"
+          ? "day_outing"
+          : "stay",
+    );
+    window.location.assign(whatsapp(formatEnquiry(data)));
+  }
+  const error = (key: keyof Enquiry) =>
+    errors[key] ? (
+      <span id={`${id}-${key}-error`} className="field-error">
+        {errors[key]}
+      </span>
+    ) : null;
+  const validity = (key: keyof Enquiry) => ({
+    "aria-invalid": !!errors[key],
+    "aria-describedby": errors[key] ? `${id}-${key}-error` : undefined,
+  });
   return (
-    <div className="enquiry-form">
+    <form
+      className="enquiry-form"
+      ref={form}
+      onSubmit={submit}
+      noValidate
+      aria-label="Resort booking enquiry"
+    >
       <h3>Make it your kind of getaway.</h3>
+      <p className="enquiry-intro">
+        Share a few details with the resort on WhatsApp. This is an enquiry, not
+        a confirmed booking.
+      </p>
       <div className="form-fields">
+        <label className="full-field">
+          Visit type
+          <select
+            value={data.visit}
+            onChange={(e) => change("visit", e.target.value as VisitType)}
+            {...validity("visit")}
+          >
+            <option value="overnight">Overnight stay</option>
+            <option value="day">Day outing</option>
+          </select>
+          {error("visit")}
+        </label>
         <label>
-          Arrival date
+          {data.visit === "day" ? "Visit date" : "Check-in date"}
           <input
             type="date"
-            min={minDate}
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
+            required
+            min={today || undefined}
+            value={data.checkIn}
+            onChange={(e) => change("checkIn", e.target.value)}
+            {...validity("checkIn")}
           />
+          {error("checkIn")}
+        </label>
+        {data.visit === "overnight" && (
+          <label>
+            Check-out date
+            <input
+              type="date"
+              required
+              min={nextDay(data.checkIn) || nextDay(today) || undefined}
+              value={data.checkOut}
+              onChange={(e) => change("checkOut", e.target.value)}
+              {...validity("checkOut")}
+            />
+            {error("checkOut")}
+          </label>
+        )}
+        <label>
+          Adults
+          <input
+            type="number"
+            required
+            inputMode="numeric"
+            min="1"
+            max="999"
+            step="1"
+            value={data.adults}
+            onChange={(e) => change("adults", e.target.value)}
+            {...validity("adults")}
+          />
+          {error("adults")}
         </label>
         <label>
-          Guests
-          <select value={guests} onChange={(e) => setGuests(e.target.value)}>
-            {["1", "2", "3", "4", "5", "6", "7", "8", "9", "10+"].map((x) => (
-              <option key={x}>{x}</option>
-            ))}
-          </select>
+          Children
+          <input
+            type="number"
+            required
+            inputMode="numeric"
+            min="0"
+            max="999"
+            step="1"
+            value={data.children}
+            onChange={(e) => change("children", e.target.value)}
+            {...validity("children")}
+          />
+          {error("children")}
         </label>
-        <label>
-          Stay preference
-          <select value={stay} onChange={(e) => setStay(e.target.value)}>
-            {[
-              "Help me choose",
-              "Pinewood cottages",
-              "Bamboo cabins",
-              "Bamboo dormitory",
-              "Army tents",
-              "Alpine tents",
-              "Car stay",
-              "Day visit",
-            ].map((x) => (
-              <option key={x}>{x}</option>
+        {data.visit === "overnight" && (
+          <label className="full-field">
+            Stay preference
+            <select
+              value={data.stay}
+              onChange={(e) => change("stay", e.target.value)}
+              {...validity("stay")}
+            >
+              {stayOptions.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+            {error("stay")}
+          </label>
+        )}
+        <label className="full-field">
+          Group or corporate enquiry (optional)
+          <select
+            value={data.group}
+            onChange={(e) => change("group", e.target.value)}
+            {...validity("group")}
+          >
+            {groupOptions.map((s) => (
+              <option key={s}>{s}</option>
             ))}
           </select>
+          {error("group")}
         </label>
       </div>
-      <BookingLink
-        href={href}
-        kind="whatsapp"
-        placement="enquiry_form"
-        className="btn btn-gold"
-      >
+      {submitted && Object.values(errors).some(Boolean) && (
+        <p className="error-summary" role="alert">
+          Please check the highlighted details before continuing.
+        </p>
+      )}
+      <button type="submit" className="btn btn-gold">
         Continue on WhatsApp ↗
-      </BookingLink>
+      </button>
       <p>
-        This opens WhatsApp with your choices. Availability and booking are
-        confirmed directly by the resort.
+        Your selected details open in WhatsApp for you to review and send. The
+        resort confirms availability, package inclusions, children’s charges and
+        any booking arrangements directly.
       </p>
-    </div>
+    </form>
   );
 }

@@ -10,6 +10,7 @@ import {
   Contact,
   Heading,
 } from "@/components/sections";
+import { QuickActions } from "@/components/phase1-sections";
 import BookingLink from "@/components/booking-link";
 import { whatsapp } from "@/lib/site";
 export default function Home() {
@@ -37,7 +38,7 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <Link href="/contact-us/" className="btn btn-gold">
-              Book your getaway <ArrowRight size={17} />
+              Book a stay <ArrowRight size={17} />
             </Link>
             <BookingLink
               className="text-link"
@@ -60,6 +61,7 @@ export default function Home() {
         <span>Local Malnad food</span>
         <span>Family & group getaways</span>
       </div>
+      <QuickActions />
       <Story />
       <StaySection />
       <Experiences />

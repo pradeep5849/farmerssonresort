@@ -16,6 +16,8 @@ export const business = {
 export const navigation = [
   ["Our story", "/about-us/"],
   ["Stays", "/accommodation/"],
+  ["Day outings", "/day-outing/"],
+  ["Groups", "/group-packages/"],
   ["Activities & tariffs", "/activity-tariffs/"],
   ["Gallery", "/gallery-pinterest/"],
   ["Journal", "/blogs/"],

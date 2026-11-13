@@ -1,0 +1,13 @@
+{
+  "src": "/videos/resort-welcome.mp4",
+  "poster": "/videos/resort-welcome-poster.webp",
+  "source": "https://farmerssonresort.com/wp-content/uploads/2025/04/video.mp4",
+  "bytes": 60451926,
+  "sha256": "c50e8ae9728761a3aff0ab329169f1ab71bd9572a0a413a84bd346cc5fd866e9",
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 86.189615,
+  "videoCodec": "h264",
+  "audioCodec": "aac",
+  "sourceByteIdentical": true
+}

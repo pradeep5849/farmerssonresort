@@ -1,5 +1,7 @@
 # Redesign validation and launch handoff
 
+**Phase 1 update (PR #3):** local welcome video/audio, five more resort photographs and current browser/Lighthouse checks are documented in [content parity](phase1-content-parity.md), [validation](phase1-validation.md) and [deployment requirements](phase1-hostinger-deployment.md). Earlier stage-specific observations below are retained as historical baselines.
+
 The metrics below are the PR #1 baseline. See [SEO migration](seo-migration.md) for the subsequent URL-preservation work, current coverage, integration tests and remaining cutover tasks.
 
 ## Implemented
