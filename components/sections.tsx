@@ -154,6 +154,7 @@ function AmenityIcon({ text }: { text: string }) {
   return <Icon size={21} aria-hidden="true" strokeWidth={1.7} />;
 }
 export function StaySection({ full = false }: { full?: boolean }) {
+  const PhotoLink = full ? "a" : Link;
   return (
     <section id="stays" className="stay-section section-pad">
       <Heading
@@ -172,13 +173,13 @@ export function StaySection({ full = false }: { full?: boolean }) {
             key={s.id}
           >
             {s.image && (
-              <Link
-                href={`/accommodation/#${s.id}`}
+              <PhotoLink
+                href={full ? `#${s.id}` : `/accommodation/#${s.id}`}
                 tabIndex={-1}
                 aria-hidden="true"
               >
                 <Photo name={s.image} />
-              </Link>
+              </PhotoLink>
             )}
             <div className="stay-card-copy">
               <span className="eyebrow">STAY / 0{i + 1}</span>

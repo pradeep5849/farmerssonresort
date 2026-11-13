@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import legacyRedirects from "./lib/legacy-redirects.json";
+import mediaFamilies from "./lib/legacy-media-families.json";
 import queryRedirects from "./lib/legacy-query-redirects.json";
 const config: NextConfig = {
   trailingSlash: true,
@@ -17,6 +18,11 @@ const config: NextConfig = {
         source,
         destination,
         permanent,
+      })),
+      ...mediaFamilies.map(({ stem, extension, destination }) => ({
+        source: `${stem}:variant(-scaled|-\\d+x\\d+|-scaled-\\d+x\\d+)?.${extension}`,
+        destination,
+        permanent: true,
       })),
       ...queryRedirects
         .filter((r) => r.destination !== "/")

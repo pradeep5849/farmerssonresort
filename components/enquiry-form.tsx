@@ -1,6 +1,6 @@
 "use client";
 import { useId, useRef, useState, useEffect, type FormEvent } from "react";
-import { whatsapp } from "@/lib/site";
+import { business, whatsapp } from "@/lib/site";
 import {
   formatEnquiry,
   validateEnquiry,
@@ -87,6 +87,11 @@ export default function EnquiryForm({
       <p className="enquiry-intro">
         Share a few details with the resort on WhatsApp. This is an enquiry, not
         a confirmed booking.
+      </p>
+      <p className="enquiry-intro">
+        {data.visit === "day"
+          ? `Day outing hours: ${business.dayVisitHours}.`
+          : `Stay check-in: ${business.stayCheckIn}. Check-out: ${business.stayCheckOut}. Prices are per person per day.`}
       </p>
       <div className="form-fields">
         <label className="full-field">

@@ -10,6 +10,9 @@ export const business = {
   address:
     "Heddurga Road, near Gundan Bellur, Palya Circle, off NH 75, Kittaganamane, Sakleshpur, Karnataka 573134",
   maps: "https://www.google.com/maps/dir/?api=1&destination=Farmers+Son+Resort+and+Adventurous+Sports+Sakleshpur",
+  stayCheckIn: "12 noon",
+  stayCheckOut: "10 am",
+  dayVisitHours: "10 am–5 pm",
   reviews:
     "https://www.tripadvisor.in/Hotel_Review-g13008399-d7646829-Reviews-Farmers_Son_Resort_Adventurous_Sports-Kittaganamane_Hassan_District_Karnataka.html",
 };
@@ -37,7 +40,7 @@ export const stays = [
     image: "pinewood-cottages-exterior",
     detail: "",
     price: 2200,
-    unit: "person",
+    unit: "person / day",
     occupancy: "2 queen-size beds",
     bathroom: "Attached bathroom",
     amenities: [
@@ -58,7 +61,7 @@ export const stays = [
     image: "bamboo-cabins-exterior",
     detail: "",
     price: 1700,
-    unit: "person",
+    unit: "person / day",
     occupancy: "2 adults + 1 child",
     bathroom:
       "Private restroom approximately 10 metres from the cabin; no attached bathroom",
@@ -105,7 +108,7 @@ export const stays = [
     image: "army-tent-exterior",
     detail: "Ideal for groups who prefer staying together.",
     price: 1700,
-    unit: "person",
+    unit: "person / day",
     occupancy: "7-sharing tent; two 3-sharing tents",
     bathroom: "Private restrooms outside the tents",
     amenities: [
@@ -129,7 +132,7 @@ export const stays = [
     detail:
       "Two-sharing tents for a simple camping experience within the resort’s secured compound.",
     price: 1575,
-    unit: "person",
+    unit: "person / day",
     occupancy: "Two-sharing tents",
     bathroom: "Separate western-style restroom in the camping compound",
     amenities: [
@@ -146,7 +149,7 @@ export const stays = [
     detail:
       "A cosy and comfortable room surrounded by the serene beauty of the coffee plantation, perfect for a relaxing stay for 2 guests.",
     price: 2000,
-    unit: "person",
+    unit: "person / day",
     occupancy: "Double occupancy · 2 guests",
     bathroom: "Attached modern bathroom with geyser and hot water",
     amenities: [

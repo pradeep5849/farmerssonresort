@@ -45,6 +45,29 @@ const schema = {
   telephone: business.phone,
   logo: siteUrl + brand.src,
   email: business.email,
+  sameAs: [
+    "https://www.facebook.com/farmerssonresort",
+    "https://www.instagram.com/farmerssoncamping/",
+    "https://youtube.com/@farmerssonresortadventurou2065",
+    business.reviews,
+  ],
+  amenityFeature: [
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Swimming pool",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Covered dining hall",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Private drive-in cinema by arrangement",
+      value: true,
+    },
+  ],
   address: {
     "@type": "PostalAddress",
     streetAddress:

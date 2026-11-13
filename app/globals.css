@@ -2389,3 +2389,17 @@ tbody tr:nth-child(even) {
   outline: 3px solid var(--gold);
   outline-offset: 4px;
 }
+.journal-booking {
+  margin: 40px 0;
+  padding: clamp(24px, 4vw, 38px);
+  background: #e4e6da;
+  border: 1px solid #cbd3c1;
+  border-radius: 8px;
+}
+.journal-booking h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  margin: 14px 0;
+}
+.journal-booking .btn {
+  text-decoration: none;
+}

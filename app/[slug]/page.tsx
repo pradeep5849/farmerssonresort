@@ -12,7 +12,8 @@ import {
   Reviews,
 } from "@/components/sections";
 import { Facilities, Recognition } from "@/components/facilities";
-import Gallery from "@/components/gallery";
+import BookingFaqs from "@/components/booking-faqs";
+import Gallery from "@/components/gallery-loader";
 import ResortVideo from "@/components/resort-video";
 import {
   DayOuting,
@@ -26,87 +27,102 @@ import {
   ArticleTopics,
   RelatedArticles,
 } from "@/components/journal";
+import { breadcrumbSchema } from "@/lib/structured-data";
 import archives from "@/lib/archives.json";
 import faqs from "@/lib/faqs.json";
 import posts from "@/lib/posts.json";
 import { siteUrl } from "@/lib/site";
 const pages: Record<
   string,
-  { title: string; description: string; label: string } | undefined
+  | { title: string; searchTitle?: string; description: string; label: string }
+  | undefined
 > = {
   "facilities-experiences": {
+    searchTitle: "Resort Facilities & Drive-in Cinema in Sakleshpur",
     title: "Make more of your time here.",
     description:
       "Explore the swimming pool, dining spaces, private drive-in cinema, bike rentals and backwater picnics at Farmers Son Resort, Sakleshpur.",
     label: "FACILITIES & EXPERIENCES",
   },
   "day-outing": {
+    searchTitle: "Day Outing in Sakleshpur",
     title: "Make a day of the outdoors.",
     description:
-      "Plan a day outing at Farmers Son Resort near Sakleshpur. Published day activity tariff ₹1,000 per guest, GST extra; confirm timings, meals and inclusions.",
+      "Plan a day outing at Farmers Son Resort near Sakleshpur. Day outings run 10 am–5 pm. Published tariff ₹1,000 per guest, GST extra; confirm meals and inclusions.",
     label: "DAY OUTINGS",
   },
   "group-packages": {
+    searchTitle: "Group & Corporate Outings in Sakleshpur",
     title: "Good days are better together.",
     description:
       "Enquire about corporate outings, family gatherings, friends’ groups, school or college trips and custom adventures at Farmers Son Resort.",
     label: "GROUP ENQUIRIES",
   },
   "about-us": {
+    searchTitle: "About Our Sakleshpur Resort",
     title: "A place to come together.",
     description:
       "Get to know Farmers Son Resort: a rustic, budget-friendly adventure stay amid the coffee country of Sakleshpur.",
     label: "OUR STORY",
   },
   accommodation: {
+    searchTitle: "Cottages & Camping in Sakleshpur",
     title: "Stay a little closer to nature.",
     description:
       "Explore pinewood cottages, bamboo cabins, dormitory stays, army tents, alpine camping and the double-occupancy Pepper Trail Room in Sakleshpur.",
     label: "SIX WAYS TO STAY",
   },
   "activity-tariffs": {
+    searchTitle: "Activities & Resort Tariffs in Sakleshpur",
     title: "Days made for a little adventure.",
     description:
       "Discover swimming, games, outdoor activities and published stay and day-visit tariffs at Farmers Son Resort.",
     label: "ACTIVITIES & TARIFFS",
   },
   "gallery-pinterest": {
+    searchTitle: "Sakleshpur Resort Photos & Gallery",
     title: "Real places. Good memories.",
     description:
       "Explore original photographs of our accommodation, swimming pool, dining hall, gardens and activities.",
     label: "THE RESORT GALLERY",
   },
   "contact-us": {
+    searchTitle: "Contact & Directions in Sakleshpur",
     title: "Let’s plan your getaway.",
     description:
       "Contact Farmers Son Resort directly for availability, current prices, group bookings and directions to our Sakleshpur property.",
     label: "CONTACT & LOCATION",
   },
   blogs: {
+    searchTitle: "Sakleshpur Travel Guides & Resort Journal",
     title: "A little further into Malnad.",
     description:
       "Explore the resort’s travel journal, with local guides to Sakleshpur, Hassan, heritage temples and Western Ghats viewpoints.",
     label: "THE TRAVEL JOURNAL",
   },
   "faq-page": {
+    searchTitle: "Booking & Sakleshpur Travel FAQs",
     title: "A few things before you go.",
     description:
-      "Answers from the resort’s existing Sakleshpur travel FAQs, with links to stays, activities and direct booking enquiries.",
+      "Answers to booking questions at Farmers Son Resort, plus practical Sakleshpur travel FAQs, room arrangements and direct enquiry guidance.",
     label: "SAKLESHPUR FAQs",
   },
   "site-map": {
+    searchTitle: "Website Pages & Travel Topics",
     title: "Find your way around.",
     description:
       "Browse stays, activities, travel guides, categories and topics from the Farmers Son Resort website.",
     label: "WEBSITE DIRECTORY",
   },
   video: {
+    searchTitle: "Sakleshpur Resort Video",
     title: "A glimpse of life here.",
     description:
       "Watch the original Farmers Son Resort video and explore real photographs of the property.",
     label: "THE RESORT FILM",
   },
   privacy: {
+    searchTitle: "Privacy & Enquiry Information",
     title: "Your visit. Your choices.",
     description:
       "How this website handles booking enquiries and optional analytics.",
@@ -129,11 +145,12 @@ export async function generateMetadata({
   if (!p) return {};
   const description = p.description;
   return {
-    title: "seoTitle" in p ? { absolute: p.seoTitle } : p.title,
+    title:
+      "seoTitle" in p ? { absolute: p.seoTitle } : p.searchTitle || p.title,
     description,
     alternates: { canonical: `/${slug}/` },
     openGraph: {
-      title: p.title,
+      title: "searchTitle" in p ? p.searchTitle || p.title : p.title,
       description,
       url: `/${slug}/`,
       ...("image" in p && p.image
@@ -206,6 +223,25 @@ export default async function Page({
             Travel access, opening times and local conditions can change.
             Confirm current arrangements before setting out.
           </p>
+          <aside
+            className="journal-booking"
+            aria-label="Plan your resort visit"
+          >
+            <span className="eyebrow">EXPLORE, THEN UNWIND</span>
+            <h2>A place to stay while you explore Sakleshpur.</h2>
+            <p>
+              Make Farmers Son Resort your base for a local getaway. Compare our
+              stays or plan a day outing with your family, friends or group.
+            </p>
+            <div className="action-row">
+              <Link href="/accommodation/" className="btn btn-gold">
+                Explore stays →
+              </Link>
+              <Link href="/day-outing/" className="underlined-link">
+                Plan a day outing →
+              </Link>
+            </div>
+          </aside>
           <Link href="/blogs/" className="underlined-link">
             ← Back to the journal
           </Link>
@@ -215,7 +251,14 @@ export default async function Page({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+            __html: JSON.stringify([
+              schema,
+              breadcrumbSchema([
+                { name: "Home", path: "/" },
+                { name: "Journal", path: "/blogs/" },
+                { name: p.title, path: `/${p.slug}/` },
+              ]),
+            ]).replace(/</g, "\\u003c"),
           }}
         />
       </>
@@ -278,6 +321,7 @@ export default async function Page({
         <>
           <StaySection full />
           <AccommodationComparison />
+          <BookingFaqs />
           <Contact />
         </>
       )}
@@ -317,19 +361,23 @@ export default async function Page({
         </section>
       )}
       {slug === "faq-page" && (
-        <section className="section-pad">
-          <div className="faq-list">
-            {faqs.map((f) => (
-              <details key={f.question}>
-                <summary>{f.question}</summary>
-                <p>{f.answer}</p>
-              </details>
-            ))}
-          </div>
-          <Link href="/contact-us/" className="section-link">
-            Ask the resort team →
-          </Link>
-        </section>
+        <>
+          <BookingFaqs />
+          <section className="section-pad">
+            <h2>Travelling to Sakleshpur</h2>
+            <div className="faq-list">
+              {faqs.map((f) => (
+                <details key={f.question}>
+                  <summary>{f.question}</summary>
+                  <p>{f.answer}</p>
+                </details>
+              ))}
+            </div>
+            <Link href="/contact-us/" className="section-link">
+              Ask the resort team →
+            </Link>
+          </section>
+        </>
       )}
       {slug === "site-map" && (
         <section className="section-pad">
