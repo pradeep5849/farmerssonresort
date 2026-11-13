@@ -1,0 +1,932 @@
+[
+  {
+    "source": "/footer",
+    "destination": "/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/my-account",
+    "destination": "/contact-us/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/checkout",
+    "destination": "/contact-us/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/cart",
+    "destination": "/contact-us/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/shop",
+    "destination": "/contact-us/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/landing",
+    "destination": "/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/campsite",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/accommodation-slider",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/accommodation-side-filter",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/gallery-masonry",
+    "destination": "/gallery-pinterest/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/accommodation-four-columns-wide",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/accommodation-three-columns-wide",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/accommodation-two-columns",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/accommodation-three-columns",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/accommodation-side-info",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/accommodation-standard",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/user-dashboard",
+    "destination": "/contact-us/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/glamping",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/prices-and-offers",
+    "destination": "/activity-tariffs/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/campsite-activities",
+    "destination": "/activity-tariffs/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/travel-trailer",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/campground",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/post-gallery",
+    "destination": "/blogs/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/summer-camp",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/blog-standard",
+    "destination": "/blogs/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/my-account-2",
+    "destination": "/contact-us/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/checkout-2",
+    "destination": "/contact-us/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/cart-2",
+    "destination": "/contact-us/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/shop-2",
+    "destination": "/contact-us/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/privacy-policy-2",
+    "destination": "/privacy/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/sample-page",
+    "destination": "/",
+    "permanent": true,
+    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+  },
+  {
+    "source": "/accommodation-type/cabin",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation-type/tent",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation-type/trailers",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/bell-glamp-exclusive",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/bell-glamp-one",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/big-glamps",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/big-tent",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/cabin-big",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/cabin-small",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/camper-trailer",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/caravan-soler-tent",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/classic-tent",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/comfortable-tent",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/compact-camper",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/family-cabin",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/family-cabins",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/family-tent",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/geo-dome-tents",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/glamping-tent",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/isolate-cabin",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/lux-cabins",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/modern-tents",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/portable",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/romantic-tents",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/rv-camper-zone-b",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/rv-caravan-zone-b",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/safari-tent",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/safari-tents",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/small-cabin-wood",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/small-cabin",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/trailers-zone-a",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/trailers",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/accommodation/tree-house",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/air-condition",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/barbeque-equipment",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/bathroom-linen-extra-fee",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/bathroom-sink-out",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/bathroom",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/bedding",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/bedrooms-bedding",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/bicycle-on-request",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/complete-plates-cutlery-6",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/crib-on-request",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/double-bed-1-160x200",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/essentials",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/fridge",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/garden-table-chairs",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/gas-stove",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/hair-dryer",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/kettle",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/kitchen",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/outdore-equipment",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/private-toilet-out",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/shower-out",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/single-bed-1-80x200",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/sink",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/sunlounger",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/sunshade",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/amenity/tools-available",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/clients-category/explore",
+    "destination": "/about-us/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/location/brasil",
+    "destination": "/contact-us/#location",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/location/indonesia",
+    "destination": "/contact-us/#location",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/location/italy",
+    "destination": "/contact-us/#location",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/location/portugal",
+    "destination": "/contact-us/#location",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/location/spain",
+    "destination": "/contact-us/#location",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/masonry-gallery-category/masonry",
+    "destination": "/gallery-pinterest/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/masonry-gallery-category/pinterest",
+    "destination": "/gallery-pinterest/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/testimonials-category/home-1",
+    "destination": "/about-us/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/testimonials-category/home-6",
+    "destination": "/about-us/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/zone/zona-b",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/zone/zona-c",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/zone/zone-a",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+  },
+  {
+    "source": "/gallery",
+    "destination": "/gallery-pinterest/",
+    "permanent": true,
+    "reason": "Compatibility alias"
+  },
+  {
+    "source": "/stay",
+    "destination": "/accommodation/",
+    "permanent": true,
+    "reason": "Compatibility alias"
+  },
+  {
+    "source": "/privacy-policy",
+    "destination": "/privacy/",
+    "permanent": true,
+    "reason": "Compatibility alias"
+  },
+  {
+    "source": "/sitemap_index.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Compatibility alias"
+  },
+  {
+    "source": "/wp-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Compatibility alias"
+  },
+  {
+    "source": "/wp-content/uploads/2026/11/d1b342a5-3b60-4428-b17f-c1bd7390c0eb-1024x535.png",
+    "destination": "/images/journal/d1b342a5-3b60-4428-b17f-c1bd7390c0eb-effdbeb8.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2026/11/86496283-917f-4119-a3c8-b7d3404ee744.png",
+    "destination": "/images/journal/86496283-917f-4119-a3c8-b7d3404ee744-01c5cede.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2026/09/532d4f9b-35f4-43d0-a74d-35dda201905f-1024x534.png",
+    "destination": "/images/journal/532d4f9b-35f4-43d0-a74d-35dda201905f-75612737.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2026/09/fbc85898-3b8a-4a39-808e-940bee9e5e2d-1024x534.png",
+    "destination": "/images/journal/fbc85898-3b8a-4a39-808e-940bee9e5e2d-682a1433.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2026/09/Resort-in-Sakleshpur-surrounded-by-lush-greenery.png",
+    "destination": "/images/journal/resort-in-sakleshpur-surrounded-by-lush-greenery-9e90f10e.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2026/04/Dhakoli-Blog-Banner-3-scaled.jpg",
+    "destination": "/images/journal/dhakoli-blog-banner-3-scaled-417f0c65.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2026/07/image-683x1024.png",
+    "destination": "/images/journal/image-f9509638.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2026/07/155.jpg",
+    "destination": "/images/journal/155-efd0cba0.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/hosahalli-gudda.webp",
+    "destination": "/images/journal/hosahalli-gudda-e03c7898.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/windmilltemple.webp",
+    "destination": "/images/journal/windmilltemple-ef5b7a4e.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/betta-byraveshwara-temple-sakleshpur.jpg",
+    "destination": "/images/journal/betta-byraveshwara-temple-sakleshpur-5ab220b4.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/Hasanamba-temple.png",
+    "destination": "/images/journal/hasanamba-temple-ac879784.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/Abbi-Falls.png",
+    "destination": "/images/journal/abbi-falls-194d52d6.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/Parvathamma-Betta.png",
+    "destination": "/images/journal/parvathamma-betta-9f549904.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/Yagachi-Dam.png",
+    "destination": "/images/journal/yagachi-dam-fb05e848.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/BISLE-GHAT.png",
+    "destination": "/images/journal/bisle-ghat-b88ab8c8.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/Hoysaleswara-Temple.png",
+    "destination": "/images/journal/hoysaleswara-temple-8a8e2aca.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/belur-sri-chennakeshava-temple.png",
+    "destination": "/images/journal/belur-sri-chennakeshava-temple-e3cee7e5.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/gorur-dam.png",
+    "destination": "/images/journal/gorur-dam-0a185dc2.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/shravanabelagola.png",
+    "destination": "/images/journal/shravanabelagola-9b7fda07.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/manjarabad-fort.png",
+    "destination": "/images/journal/manjarabad-fort-93a9871a.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2025/06/rosarychurch.png",
+    "destination": "/images/journal/rosarychurch-d508551c.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2021/06/6.jpg",
+    "destination": "/images/journal/6-f8142209.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2021/06/1.jpg",
+    "destination": "/images/journal/1-4b6b4927.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2021/06/9.jpg",
+    "destination": "/images/journal/9-b59c4192.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2021/06/3.jpg",
+    "destination": "/images/journal/3-a205f9e8.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2021/06/12010695_939627486112456_3739070943247917390_o.jpg",
+    "destination": "/images/journal/12010695-939627486112456-3739070943247917390-o-f3c5e57b.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2021/06/ManjarabadFort-farmersson-resort.jpg",
+    "destination": "/images/journal/manjarabadfort-farmersson-resort-ddf3e5de.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2021/06/1749190533977.jpg",
+    "destination": "/images/journal/1749190533977-515f42c8.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2021/06/1749192093253.jpg",
+    "destination": "/images/journal/1749192093253-8a0a5bfe.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2021/06/srvanabelagola-bahubali-statue.jpg",
+    "destination": "/images/journal/srvanabelagola-bahubali-statue-3a7f6caf.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2021/05/Sunrise-over-fog-covered-peaks-visible-from-Bisle-Ghat-viewpoint.jpg",
+    "destination": "/images/journal/sunrise-over-fog-covered-peaks-visible-from-bisle-ghat-viewpoint-19de05a7.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2021/05/Western-Ghats-biodiversity-hotspot-at-Bisle-Ghat-with-rich-flora-and-fauna.jpg",
+    "destination": "/images/journal/western-ghats-biodiversity-hotspot-at-bisle-ghat-with-rich-flora-and-fauna-a6030c31.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/wp-content/uploads/2021/05/bisle-ghat-sakleshpur-farmers-son-resort.jpg",
+    "destination": "/images/journal/bisle-ghat-sakleshpur-farmers-son-resort-d6af5924.webp",
+    "permanent": true,
+    "reason": "Historical article image served by the web app"
+  },
+  {
+    "source": "/post-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Legacy Yoast sitemap alias"
+  },
+  {
+    "source": "/page-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Legacy Yoast sitemap alias"
+  },
+  {
+    "source": "/accommodation-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Legacy Yoast sitemap alias"
+  },
+  {
+    "source": "/category-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Legacy Yoast sitemap alias"
+  },
+  {
+    "source": "/post_tag-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Legacy Yoast sitemap alias"
+  },
+  {
+    "source": "/location-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Legacy Yoast sitemap alias"
+  },
+  {
+    "source": "/zone-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Legacy Yoast sitemap alias"
+  },
+  {
+    "source": "/accommodation-type-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Legacy Yoast sitemap alias"
+  },
+  {
+    "source": "/amenity-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Legacy Yoast sitemap alias"
+  },
+  {
+    "source": "/clients-category-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Legacy Yoast sitemap alias"
+  },
+  {
+    "source": "/masonry-gallery-category-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Legacy Yoast sitemap alias"
+  },
+  {
+    "source": "/testimonials-category-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Legacy Yoast sitemap alias"
+  },
+  {
+    "source": "/author-sitemap.xml",
+    "destination": "/sitemap.xml",
+    "permanent": true,
+    "reason": "Legacy Yoast sitemap alias"
+  }
+]

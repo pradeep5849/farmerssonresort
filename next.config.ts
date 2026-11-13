@@ -1,21 +1,26 @@
 import type { NextConfig } from "next";
+import legacyRedirects from "./lib/legacy-redirects.json";
+import queryRedirects from "./lib/legacy-query-redirects.json";
 const config: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
-      {
-        source: "/gallery",
-        destination: "/gallery-pinterest/",
-        permanent: true,
-      },
-      { source: "/stay", destination: "/accommodation/", permanent: true },
-      {
-        source: "/cozy-beach-campfire",
-        destination: "/bisle-ghat-viewpoint/",
-        permanent: true,
-      },
+      ...legacyRedirects.map(({ source, destination, permanent }) => ({
+        source,
+        destination,
+        permanent,
+      })),
+      ...queryRedirects
+        .filter((r) => r.destination !== "/")
+        .map((r) => ({
+          source: "/",
+          has: [{ type: "query" as const, key: r.key, value: String(r.id) }],
+          destination: r.destination,
+          permanent: true,
+        })),
+      { source: "/blogs/page/1", destination: "/blogs/", permanent: true },
     ];
   },
   async headers() {

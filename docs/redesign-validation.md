@@ -1,5 +1,7 @@
 # Redesign validation and launch handoff
 
+The metrics below are the PR #1 baseline. See [SEO migration](seo-migration.md) for the subsequent URL-preservation work, current coverage, integration tests and remaining cutover tasks.
+
 ## Implemented
 
 - Home, about, accommodation (six verified categories), activities and tariffs, categorized gallery, contact/location, journal index, 21 original journal routes and privacy page.

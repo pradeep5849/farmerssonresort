@@ -1,0 +1,89 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import archives from "@/lib/archives.json";
+import { PageIntro } from "@/components/sections";
+import { ArticleCards, Pagination } from "@/components/journal";
+import { siteUrl } from "@/lib/site";
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return archives
+    .filter((a) => a.path.split("/").filter(Boolean).length > 1)
+    .map((a) => ({ segments: a.path.split("/").filter(Boolean) }));
+}
+async function getArchive(params: Promise<{ segments: string[] }>) {
+  const { segments } = await params;
+  return archives.find((a) => a.path === `/${segments.join("/")}/`);
+}
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ segments: string[] }>;
+}): Promise<Metadata> {
+  const a = await getArchive(params);
+  if (!a) return {};
+  return {
+    title: `${a.title}${a.page > 1 ? ` · Page ${a.page}` : ""}`,
+    description: a.description,
+    alternates: { canonical: a.path },
+    openGraph: { title: a.title, url: a.path, description: a.description },
+  };
+}
+export default async function Archive({
+  params,
+}: {
+  params: Promise<{ segments: string[] }>;
+}) {
+  const a = await getArchive(params);
+  if (!a) notFound();
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: a.title,
+    url: siteUrl + a.path,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: a.postSlugs.map((slug, i) => ({
+        "@type": "ListItem",
+        position: (a.page - 1) * 10 + i + 1,
+        url: `${siteUrl}/${slug}/`,
+      })),
+    },
+  };
+  return (
+    <>
+      <PageIntro
+        label={`${a.kind.toUpperCase()} ARCHIVE${a.page > 1 ? ` · PAGE ${a.page}` : ""}`}
+        title={a.title}
+        description={a.description}
+      />
+      <section className="section-pad">
+        <nav className="breadcrumbs" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span>/</span>
+          <Link href="/blogs/">Journal</Link>
+          <span>/</span>
+          <span aria-current="page">
+            {a.title}
+            {a.page > 1 ? ` · ${a.page}` : ""}
+          </span>
+        </nav>
+        <p className="archive-summary">
+          {a.total} article{a.total === 1 ? "" : "s"} · page {a.page} of{" "}
+          {a.pages}
+        </p>
+        <ArticleCards slugs={a.postSlugs} />
+        <Pagination {...a} />
+        <Link href="/site-map/" className="section-link">
+          Browse all topics →
+        </Link>
+      </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+        }}
+      />
+    </>
+  );
+}
