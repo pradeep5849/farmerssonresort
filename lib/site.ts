@@ -14,6 +14,7 @@ export const business = {
     "https://www.tripadvisor.in/Hotel_Review-g13008399-d7646829-Reviews-Farmers_Son_Resort_Adventurous_Sports-Kittaganamane_Hassan_District_Karnataka.html",
 };
 export const navigation = [
+  ["Home", "/"],
   ["Our story", "/about-us/"],
   ["Book a Stay", "/accommodation/"],
   ["Book a Day Outing", "/day-outing/"],
