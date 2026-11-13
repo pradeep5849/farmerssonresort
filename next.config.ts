@@ -7,6 +7,12 @@ const config: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "www.farmerssonresort.com" }],
+        destination: "https://farmerssonresort.com/:path*",
+        permanent: true,
+      },
       ...legacyRedirects.map(({ source, destination, permanent }) => ({
         source,
         destination,

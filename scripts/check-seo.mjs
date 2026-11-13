@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
+import { request as httpRequest } from "node:http";
 import { setTimeout as delay } from "node:timers/promises";
 const inventory = JSON.parse(
   await readFile("docs/seo-url-inventory.json", "utf8"),
@@ -105,6 +106,27 @@ try {
       normalize(new URL(rule.destination, origin).pathname),
     );
   });
+  // Use node:http here: fetch rewrites the Host header from the request URL.
+  const www = await new Promise((resolve, reject) => {
+    const req = httpRequest(
+      origin + "/about-us/?utm_source=canonical-test",
+      { headers: { Host: "www.farmerssonresort.com" } },
+      (response) => {
+        response.resume();
+        resolve(response);
+      },
+    );
+    req.on("error", reject);
+    req.end();
+  });
+  assert.equal(www.statusCode, 308, "Preserve canonical host redirect");
+  const canonicalTarget = new URL(www.headers.location);
+  assert.equal(canonicalTarget.origin, "https://farmerssonresort.com");
+  assert.equal(normalize(canonicalTarget.pathname), "/about-us");
+  assert.equal(
+    canonicalTarget.searchParams.get("utm_source"),
+    "canonical-test",
+  );
   // Permanent redirects keep ad attribution query parameters.
   const utm = await request(
     "/prices-and-offers/?utm_source=seo-test&gclid=example",

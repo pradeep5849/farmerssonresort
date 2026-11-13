@@ -15,7 +15,7 @@ The 204-path inventory is a coverage claim for the public sources above, not pro
 
 ## Canonical host
 
-All 193 audited WordPress pages declare `https://farmerssonresort.com` as the canonical host. `https://www.farmerssonresort.com/` returns HTTP 301 to the apex host. The app now preserves that established apex origin in metadata, structured data, RSS and XML sitemap instead of introducing a `www` canonical migration. The existing `www` → apex redirect must also be retained in the approved domain/hosting cutover; this PR does not change DNS or Hostinger configuration.
+All 193 audited WordPress pages declare `https://farmerssonresort.com` as the canonical host. `https://www.farmerssonresort.com/` returns HTTP 301 to the apex host. The app now preserves that established apex origin in metadata, structured data, RSS and XML sitemap instead of introducing a `www` canonical migration. A host-specific permanent redirect preserves `www` → apex when those domains are attached to the app. Hostinger preview hostnames are unaffected. This PR does not change DNS or Hostinger configuration.
 
 ## Preserved and restored
 
@@ -30,7 +30,7 @@ All 193 audited WordPress pages declare `https://farmerssonresort.com` as the ca
 
 ## Redirect decisions
 
-`lib/legacy-redirects.json` contains **155 explicit rules**: the 103 legacy page/archive mappings, 34 article-image mappings, 15 sitemap compatibility mappings, and 3 existing convenience aliases. `/blogs/page/1/` has one additional normalization rule in Next configuration.
+`lib/legacy-redirects.json` contains **155 explicit rules**: the 103 legacy page/archive mappings, 34 article-image mappings, 15 sitemap compatibility mappings, and 3 existing convenience aliases. Next configuration also normalizes `/blogs/page/1/` and preserves the `www` → apex host redirect.
 
 Theme-demo accommodation types (safari/geodome/RV), foreign locations, generic amenities and lorem-ipsum layouts are redirected to the verified stays, contact/location, gallery or story pages. Do not copy their dollar tariffs, capacities, international locations or unsupported facilities into resort content. Old WooCommerce cart/account/checkout/shop placeholders lead to direct booking enquiries; no functioning ecommerce checkout is implied.
 
