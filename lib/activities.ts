@@ -69,7 +69,7 @@ export const arrangedActivities = [
       "R3 racing experience",
     ],
     condition:
-      "These options are advertised on the resort homepage. Confirm current operation, package access, any extra charges and age/height or supervision conditions directly.",
+      "Contact us to plan your pool and adventure activities, including availability, package access, extra charges and participation requirements.",
   },
   {
     title: "Evenings together",
@@ -81,7 +81,7 @@ export const arrangedActivities = [
       "Campfire with music",
     ],
     condition:
-      "Ask for the schedule and package. The published cinema arrangement mentions a welcome drink, selected evening activity, dinner, non-alcoholic beverages and campfire with music. The screening is complimentary only with the required dinner and activity package; confirm its price and inclusions.",
+      "Ask us for the schedule and package. Our cinema arrangement includes a welcome drink, selected evening activity, dinner, non-alcoholic beverages and campfire with music. The screening is complimentary only with the required dinner and activity package; confirm its price and inclusions.",
   },
   {
     title: "Explore the surroundings",
@@ -93,7 +93,7 @@ export const arrangedActivities = [
       "Cave exploration",
     ],
     condition:
-      "These experiences are advertised on the resort website. Confirm the route, conditions, supervision, timing and any extra charge before planning to participate.",
+      "Contact us to plan an experience in the surrounding countryside. Ask about routes, participation requirements, supervision, timings and any extra charges.",
   },
   {
     title: "Backwater adventures",
@@ -103,6 +103,6 @@ export const arrangedActivities = [
       "Water zorbing",
     ],
     condition:
-      "Backwater games require confirmation. The website lists “₹1,350* for 7 riders” and a separate minimum-10-guest group condition; the price basis and rider requirements are unclear. Body and water zorbing also appear in the published paid-extras list.",
+      "Contact us for backwater activity options, group requirements and current pricing. Body and water zorbing are optional paid activities.",
   },
 ];

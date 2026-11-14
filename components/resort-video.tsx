@@ -20,7 +20,7 @@ export default function ResortVideo() {
         Playback and sound start only when you choose.
       </p>
       <a className="underlined-link" href={video.src}>
-        Open the original resort video ↗
+        Watch our resort video ↗
       </a>
     </div>
   );

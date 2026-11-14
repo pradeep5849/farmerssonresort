@@ -348,8 +348,8 @@ export function Experiences({ full = false }: { full?: boolean }) {
                 ₹1,000 <small>/ guest</small>
               </h3>
               <p>
-                GST extra. Contact us for timings, inclusions and group
-                arrangements.
+                GST extra. Day outings run from 10 am to 5 pm. Contact us for
+                inclusions and group arrangements.
               </p>
             </article>
           </div>
@@ -361,13 +361,13 @@ export function Experiences({ full = false }: { full?: boolean }) {
           <div className="table-scroll">
             <table>
               <caption>
-                Published activity charges · subject to staff availability and
-                fixed timings
+                Activity prices · subject to staff availability and fixed
+                timings
               </caption>
               <thead>
                 <tr>
                   <th scope="col">Activity</th>
-                  <th scope="col">Published price</th>
+                  <th scope="col">Price</th>
                 </tr>
               </thead>
               <tbody>
@@ -381,10 +381,9 @@ export function Experiences({ full = false }: { full?: boolean }) {
             </table>
           </div>
           <p className="fine-print">
-            *The source lists ATV and dirt bike charges for “2 slabs”; ask the
-            team to explain the duration or circuit before paying. Backwater
-            water games are also advertised; the price and rider conditions
-            require confirmation.
+            Contact us for ATV and dirt bike ride duration, track details and
+            availability. Ask us about backwater water games, current prices and
+            group requirements.
           </p>
           <div className="editorial-pair">
             <Photo name="resort-dining-hall" />
@@ -413,7 +412,7 @@ export function Experiences({ full = false }: { full?: boolean }) {
         </>
       ) : (
         <Link href="/activity-tariffs/" className="section-link">
-          See activities & published tariffs <ArrowRight size={17} />
+          Explore activities & prices <ArrowRight size={17} />
         </Link>
       )}
     </section>
@@ -424,7 +423,7 @@ export function Reviews() {
     <section className="reviews section-pad">
       <Heading
         label="WORDS FROM OUR GUESTS"
-        description="Guest comments reproduced from the current resort homepage. Read more experiences on TripAdvisor."
+        description="Hear from guests who have stayed with us. Read more guest experiences on TripAdvisor."
       >
         Small moments.
         <br />
@@ -436,22 +435,20 @@ export function Reviews() {
             “Well maintained room and playing area service boy is good with
             customers.”
           </blockquote>
-          <figcaption>Sridhar Reddy · quoted on the resort website</figcaption>
+          <figcaption>Sridhar Reddy</figcaption>
         </figure>
         <figure>
           <blockquote>
             “Budgeted stay and swimming pool is very neat and clean....
             Surrounded by coffee plantation kids play zone is neat and clean”
           </blockquote>
-          <figcaption>Indira H · quoted on the resort website</figcaption>
+          <figcaption>Indira H</figcaption>
         </figure>
         <figure>
           <blockquote>
             “Perfect Budget Stay in Sakleshpur with Swimming Pool.”
           </blockquote>
-          <figcaption>
-            Gangadhara HG · excerpt quoted on the resort website
-          </figcaption>
+          <figcaption>Gangadhara HG</figcaption>
         </figure>
       </div>
       <a
@@ -552,8 +549,8 @@ export function Contact() {
           </a>
         </div>
         <p className="fine-print">
-          For a quick reply, please call. The current website advises that email
-          replies may take up to 48 hours.
+          For urgent enquiries, please call us. Please allow up to 48 hours for
+          an email reply.
         </p>
       </div>
       <EnquiryForm />
