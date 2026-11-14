@@ -48,7 +48,7 @@ const pages: Record<
     searchTitle: "Day Outing in Sakleshpur",
     title: "Make a day of the outdoors.",
     description:
-      "Plan a day outing at Farmers Son Resort near Sakleshpur. Day outings run 10 am–5 pm. Published tariff ₹1,000 per guest, GST extra; confirm meals and inclusions.",
+      "Plan a day outing at Farmers Son Resort near Sakleshpur. Day outings run 10 am–5 pm. Day outing tariff ₹1,000 per guest, GST extra; confirm meals and inclusions.",
     label: "DAY OUTINGS",
   },
   "group-packages": {
@@ -76,14 +76,14 @@ const pages: Record<
     searchTitle: "Activities & Resort Tariffs in Sakleshpur",
     title: "Days made for a little adventure.",
     description:
-      "Discover swimming, games, outdoor activities and published stay and day-visit tariffs at Farmers Son Resort.",
+      "Discover swimming, games, outdoor activities and stay and day-visit prices at Farmers Son Resort.",
     label: "ACTIVITIES & TARIFFS",
   },
   "gallery-pinterest": {
     searchTitle: "Sakleshpur Resort Photos & Gallery",
     title: "Real places. Good memories.",
     description:
-      "Explore original photographs of our accommodation, swimming pool, dining hall, gardens and activities.",
+      "Explore photographs of our accommodation, swimming pool, dining hall, gardens and activities.",
     label: "THE RESORT GALLERY",
   },
   "contact-us": {
@@ -118,7 +118,7 @@ const pages: Record<
     searchTitle: "Sakleshpur Resort Video",
     title: "A glimpse of life here.",
     description:
-      "Watch the original Farmers Son Resort video and explore real photographs of the property.",
+      "Watch our Farmers Son Resort video and explore real photographs of the property.",
     label: "THE RESORT FILM",
   },
   privacy: {
@@ -306,9 +306,9 @@ export default async function Page({
               <h3>A glimpse of the resort</h3>
               <ResortVideo />
               <p>
-                Resort welcome video. Playback starts only when you choose. The
-                photographs and written descriptions throughout this site
-                provide an alternative overview of the property.
+                Watch our welcome video, or explore our photographs and
+                descriptions for a closer look at the rooms, gardens and pools.
+                Playback starts only when you choose.
               </p>
             </div>
           </section>

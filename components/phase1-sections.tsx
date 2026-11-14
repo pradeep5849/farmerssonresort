@@ -71,7 +71,7 @@ export function AccommodationComparison() {
     <section className="section-pad stay-comparison">
       <Heading
         label="CHOOSE WITH CONFIDENCE"
-        description="Compare the published details. The team will confirm room allocation, capacity and your final package before booking."
+        description="Compare our stays. We will confirm room allocation, capacity and your final package before booking."
       >
         The details that
         <br />
@@ -92,7 +92,7 @@ export function AccommodationComparison() {
               <th scope="col">Stay</th>
               <th scope="col">Bathroom arrangement</th>
               <th scope="col">Occupancy</th>
-              <th scope="col">Published rate</th>
+              <th scope="col">Rate per person per day</th>
             </tr>
           </thead>
           <tbody>
@@ -141,9 +141,7 @@ export function DayOuting() {
               <strong>
                 ₹1,000 <small>/ guest</small>
               </strong>
-              <span>
-                Published day-activity tariff · without stay · GST extra
-              </span>
+              <span>Day outing tariff · without stay · GST extra</span>
             </div>
             <BookingLink
               href={whatsapp(
@@ -172,16 +170,15 @@ export function DayOuting() {
           <article>
             <h3>Games & pool time</h3>
             <p>
-              The published package catalogue includes pool and water-slide
-              activities, indoor games, outdoor games and light adventure
-              activities. Confirm which are included in your day outing and
-              operating that day.
+              Enjoy pool and water-slide activities, indoor games, outdoor games
+              and light adventure activities. Contact us to confirm what is
+              included in your day outing and available on your visit date.
             </p>
             <Link
               href="/activity-tariffs/#included-activities"
               className="underlined-link"
             >
-              Explore included activities →
+              Explore games & activities →
             </Link>
           </article>
           <article>
@@ -195,19 +192,19 @@ export function DayOuting() {
           <article>
             <h3>Children & optional adventures</h3>
             <p>
-              The published children’s age/height wording needs clarification;
-              ask for the rate for your children. Paintball, ATV, dirt bike,
-              zipline and other paid extras are listed separately.
+              Contact us for children’s rates and age or height requirements.
+              Paintball, ATV, dirt bike, zipline and other paid extras are
+              listed separately.
             </p>
             <Link href="/activity-tariffs/" className="underlined-link">
-              View published paid extras →
+              View optional paid activities →
             </Link>
           </article>
         </div>
         <p className="fine-print">
-          The ₹1,000 published tariff is not a confirmed quote. GST is extra;
-          current price, available activities, children’s charges and package
-          inclusions are confirmed by the team.
+          GST is extra on the ₹1,000 tariff. Contact us to confirm the current
+          price, available activities, children’s charges and package inclusions
+          for your visit.
         </p>
       </section>
       <section className="section-pad enquiry-landing" id="day-enquiry">
@@ -258,8 +255,7 @@ const groups = [
   {
     title: "Team-building enquiries",
     option: "Team-building enquiry",
-    detail:
-      "Discuss the games and group activities available. No fixed facilitated team-building programme is promised.",
+    detail: "Contact us to discuss games and outdoor activities for your team.",
   },
   {
     title: "Custom adventure enquiries",
@@ -283,13 +279,10 @@ export function GroupPackages() {
             </h2>
             <p>
               From friends and family to a team day out, start with your group’s
-              plans. The resort advertises custom and group enquiries; rates and
-              arrangements are confirmed individually.
+              plans. Tell us your dates, group size and visit ideas so we can
+              discuss suitable arrangements.
             </p>
-            <p>
-              These are enquiry categories, not pre-priced packages or a
-              guarantee of specific services.
-            </p>
+            <p>Contact us for a personalised quote for your group.</p>
             <Link className="underlined-link" href="#group-enquiry">
               Tell us about your group →
             </Link>
@@ -329,9 +322,8 @@ export function GroupPackages() {
             bathroom arrangements before booking.
           </p>
           <p>
-            There is no published fixed group or corporate package price.
-            Children’s charges, any group discount and special arrangements are
-            confirmed on enquiry.
+            Ask us for a personalised group or corporate quote, including
+            children’s charges and any special arrangements.
           </p>
           <Link href="/day-outing/" className="underlined-link">
             Explore day outings →

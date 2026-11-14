@@ -185,7 +185,9 @@ export default function EnquiryForm({
             {...validity("group")}
           >
             {groupOptions.map((s) => (
-              <option key={s}>{s}</option>
+              <option key={s} value={s}>
+                {s === "Not a group enquiry" ? "Not travelling as a group" : s}
+              </option>
             ))}
           </select>
           {error("group")}

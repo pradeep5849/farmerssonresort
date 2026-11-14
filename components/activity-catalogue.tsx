@@ -3,12 +3,12 @@ export function ActivityCatalogue() {
   return (
     <>
       <section id="included-activities" className="activity-catalogue">
-        <span className="eyebrow">PUBLISHED AS INCLUDED IN PACKAGES</span>
+        <span className="eyebrow">GAMES & ACTIVITIES</span>
         <h3>More ways to play.</h3>
         <p>
-          The resort lists these games and activities as included in its
-          published packages. Confirm the inclusions for your chosen stay or day
-          outing, available equipment and supervised activity times.
+          Explore our games and activities. Contact us to confirm what is
+          included in your chosen stay or day outing, available equipment and
+          supervised activity times.
         </p>
         <div className="catalogue-grid">
           {includedActivities.map((g) => (
@@ -40,10 +40,9 @@ export function ActivityCatalogue() {
           ))}
         </div>
         <p className="fine-print">
-          Published paid extras are listed separately below. Age, height, health
-          and supervision restrictions are not consistently published; ask the
-          team before choosing an activity. Do not assume an activity is
-          operating on your date.
+          Optional paid activities are listed below. Contact us for activity
+          availability, age, height and health requirements, and supervised
+          timings.
         </p>
       </section>
     </>
