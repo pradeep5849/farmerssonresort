@@ -156,7 +156,7 @@ test("form reports errors, validates dates and sends a group stay enquiry", asyn
   expect(message).toContain("Children: 2");
   expect(message).toContain("Bamboo cabins");
   expect(message).toContain("Starting from ₹1,700/person/day");
-  expect(message).toContain("Contact us for the final tariff.");
+  expect(message).toContain("Please confirm availability, current rates");
   expect(message).not.toContain("subtotal");
   expect(message).toContain("Corporate outing");
   expect(message).toContain("not a confirmed booking");

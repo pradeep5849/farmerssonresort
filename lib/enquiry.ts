@@ -1,4 +1,4 @@
-import { stayPrice, stays, stayTariffNote } from "./site";
+import { stayPrice, stays } from "./site";
 
 export type VisitType = "overnight" | "day";
 export const stayOptions = ["Help me choose", ...stays.map((stay) => stay.enquiryOption)];
@@ -79,7 +79,7 @@ export function formatEnquiry(e: Enquiry): string {
   if (e.visit === "overnight") {
     lines.push(`Stay preference: ${e.stay}`);
     const stay = stays.find((option) => option.enquiryOption === e.stay);
-    if (stay) lines.push(stayPrice(stay), stayTariffNote);
+    if (stay) lines.push(stayPrice(stay));
   }
   if (e.group !== "Not a group enquiry")
     lines.push(`Group enquiry: ${e.group}`);
