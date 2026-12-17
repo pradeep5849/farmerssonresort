@@ -68,7 +68,7 @@ for (const width of [360, 390, 768, 1024, 1440])
         wordpress.push(r.url());
     });
     for (const path of routes) {
-      await page.goto(path);
+      await page.goto(path, { waitUntil: "domcontentloaded" });
       await expect(page.locator("h1")).toHaveCount(1);
       expect(
         await page.evaluate(
@@ -283,7 +283,7 @@ test("key pages pass automated accessibility checks", async ({
     "/gallery-pinterest/",
     "/video/",
   ]) {
-    await page.goto(route);
+    await page.goto(route, { waitUntil: "domcontentloaded" });
     const a = await new AxeBuilder({ page }).analyze();
     results.push({ route, violations: a.violations, incomplete: a.incomplete });
   }

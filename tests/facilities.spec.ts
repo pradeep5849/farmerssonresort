@@ -28,7 +28,7 @@ test("facilities navigation works at mobile, tablet and desktop widths", async (
 test("facility facts and cinema package conditions accompany the schedule action", async ({
   page,
 }) => {
-  await page.goto("/facilities-experiences/");
+  await page.goto("/facilities-experiences/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#swimming")).toContainText("25 × 50 ft");
   await expect(page.locator("#dining")).toContainText("50+ guests");
   const cinema = page.locator("#cinema");
