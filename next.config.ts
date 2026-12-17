@@ -8,6 +8,15 @@ const config: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
+      ...[
+        ["/aboutus", "/about-us/"],
+        ["/blog", "/blogs/"],
+      ].map(([source, destination]) => ({
+        source,
+        has: [{ type: "host" as const, value: "www.farmerssonresort.com" }],
+        destination: `https://farmerssonresort.com${destination}`,
+        permanent: true,
+      })),
       {
         source: "/:path*",
         has: [{ type: "host" as const, value: "www.farmerssonresort.com" }],

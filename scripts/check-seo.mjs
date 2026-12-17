@@ -164,6 +164,24 @@ try {
     canonicalTarget.searchParams.get("utm_source"),
     "canonical-test",
   );
+  for (const [alias, destination] of [
+    ["/aboutus/", "/about-us/"],
+    ["/blog/", "/blogs/"],
+  ]) {
+    const query = "?utm_source=audit&gclid=test&gbraid=a&wbraid=b";
+    const result = await new Promise((resolve, reject) => {
+      const request = httpRequest(origin + alias + query, {
+        headers: { Host: "www.farmerssonresort.com" },
+      }, (response) => {
+        response.resume();
+        resolve(response);
+      });
+      request.on("error", reject);
+      request.end();
+    });
+    assert.equal(result.statusCode, 308, `Permanent alias redirect for ${alias}`);
+    assert.equal(result.headers.location, `https://farmerssonresort.com${destination}${query}`);
+  }
   // Old original/scaled/thumbnail names must reach the local image, not WordPress.
   await batch(mediaFamilies, async (family) => {
     for (const suffix of ["", "-scaled", "-150x150", "-scaled-1024x768"]) {
