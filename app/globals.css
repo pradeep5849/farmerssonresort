@@ -2435,3 +2435,17 @@ tbody tr:nth-child(even) {
   display: inline;
   width: auto;
 }
+
+.stay-card > a.stay-card-poster {
+  align-self: start;
+}
+
+.stay-grid .stay-card > a.stay-card-poster img,
+.stay-grid .stay-card:last-child:nth-child(3) > a.stay-card-poster img {
+  display: block;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+  transform: none;
+}

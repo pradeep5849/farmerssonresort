@@ -45,7 +45,7 @@ export default function BookingFaqs() {
             Are the displayed stay prices per room or per person?
           </summary>
           <p>
-            The displayed stay prices are per person per day. Confirm
+            The displayed starting prices are per person per day. Confirm
             availability and your final quote with the resort team before
             booking.
           </p>

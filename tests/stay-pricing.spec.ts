@@ -4,26 +4,33 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
   page,
 }) => {
   await page.goto("/accommodation/");
+  const note =
+    "Prices vary depending on occupancy, travel dates and availability. Contact us for the final tariff.";
+  await expect(page.getByText(note, { exact: true })).toBeVisible();
   const prices = [
-    ["pinewood-cottages", "₹2,200 / person / day"],
-    ["bamboo-cabins", "₹1,700 / person / day"],
-    ["bamboo-dormitory", "₹1,700 / person / day"],
-    ["army-tents", "₹1,700 / person / day"],
-    ["alpine-tents", "₹1,500 / person / day"],
-    ["pepper-trail-room", "₹2,000 / person / day"],
+    ["pinewood-cottages", "Starting from ₹2,200/person/day"],
+    ["bamboo-cabins", "Starting from ₹1,700/person/day"],
+    ["bamboo-dormitory", "Starting from ₹1,700/person/day"],
+    ["army-tents", "Starting from ₹1,700/person/day"],
+    ["alpine-tents", "Starting from ₹1,500/person/day"],
+    ["pepper-trail-room", "Starting from ₹2,000/person/day"],
   ];
-  const data = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) =>
-    nodes.map((node) => JSON.parse(node.textContent || "{}")),
+  const data = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((nodes) =>
+      nodes.map((node) => JSON.parse(node.textContent || "{}")),
+    );
+  const tariffs = data.find(
+    (node) => node.name === "Farmers Son Resort accommodation tariffs",
   );
-  const tariffs = data.find((node) => node.name === "Farmers Son Resort accommodation tariffs");
   expect(tariffs.itemListElement).toHaveLength(prices.length);
   for (const [id, price] of prices) {
-    const offer = tariffs.itemListElement.find((row: { item: { url: string } }) =>
-      row.item.url.endsWith(`#${id}`),
+    const offer = tariffs.itemListElement.find(
+      (row: { item: { url: string } }) => row.item.url.endsWith(`#${id}`),
     ).item;
     expect(offer.priceSpecification).toMatchObject({
       priceCurrency: "INR",
-      price: Number(price.match(/[0-9,]+/)![0].replace(",", "")),
+      minPrice: Number(price.match(/[0-9,]+/)![0].replace(",", "")),
       unitText: "per person per day",
     });
     const card = page.locator(`#${id}`);
@@ -48,8 +55,9 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
     const message = new URL(href!).searchParams.get("text");
     expect(message).toContain(name);
     expect(message).toContain(price);
+    expect(message).toContain("Please confirm the final tariff");
     if (id !== "alpine-tents") {
-      await expect(card).not.toContainText(/GST|meals|activities included/i);
+      await expect(card).not.toContainText(/\bGST\b|meals|activities included/i);
     }
   }
   await expect(page.locator("#pepper-trail-room")).toContainText(
@@ -70,15 +78,16 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
   await expect(preference).toHaveValue("Pepper Trail Room – 2 Sharing");
   await expect(preference).not.toContainText("Mercedes");
   await page.goto("/activity-tariffs/");
+  await expect(page.getByText(note, { exact: true })).toBeVisible();
   for (const [, price] of prices)
     await expect(page.locator(".tariff-grid")).toContainText(price);
   await expect(page.locator("main")).not.toContainText("₹1,785");
   await page.goto("/");
   await expect(page.locator("#pinewood-cottages .stay-price")).toHaveText(
-    "₹2,200 / person / day",
+    "Starting from ₹2,200/person/day",
   );
   await expect(page.locator("#bamboo-cabins .stay-price")).toHaveText(
-    "₹1,700 / person / day",
+    "Starting from ₹1,700/person/day",
   );
 });
 
@@ -119,4 +128,60 @@ test("stay social links use the resort accounts and original inside photos remai
         .evaluate((img) => (img as HTMLImageElement).naturalWidth),
     )
     .toBeGreaterThan(0);
+});
+
+test("all four accommodation posters keep their full aspect ratio on mobile and desktop", async ({
+  page,
+}) => {
+  const expected = [
+    [
+      "pinewood-cottages",
+      "premium-pinewood-cottage",
+      "Premium Pinewood Cottage",
+      1199,
+      1312,
+    ],
+    ["bamboo-cabins", "bamboo-cabin-room", "Bamboo Cabin Room", 1199, 1312],
+    [
+      "bamboo-dormitory",
+      "bamboo-dormitory-five-sharing",
+      "Five-sharing Bamboo Dormitory",
+      1218,
+      1292,
+    ],
+    ["army-tents", "army-tent-stay", "Army Tent Stay", 1218, 1292],
+  ] as const;
+  await page.goto("/accommodation/");
+  for (const viewport of [
+    { width: 390, height: 850 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    for (const [id, filename, alt, width, height] of expected) {
+      const link = page.locator(`#${id} > .stay-card-poster`);
+      const img = link.getByRole("img", { name: new RegExp(alt) });
+      await expect(link).toHaveAttribute(
+        "href",
+        `/images/stay-cards/${filename}.avif`,
+      );
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          img.evaluate((image) => (image as HTMLImageElement).naturalWidth),
+        )
+        .toBeGreaterThan(0);
+      await link.hover();
+      const box = await img.boundingBox();
+      expect(
+        Math.abs(box!.height - (box!.width * height) / width),
+      ).toBeLessThan(1);
+      await expect(img).toHaveCSS("object-fit", "contain");
+      await expect(img).toHaveCSS("transform", "none");
+    }
+  }
+  await page.goto("/");
+  await expect(page.locator(".stay-card-poster")).toHaveCount(3);
+  await expect(
+    page.locator("#pinewood-cottages > .stay-card-poster"),
+  ).toHaveAttribute("href", "/accommodation/#pinewood-cottages");
 });

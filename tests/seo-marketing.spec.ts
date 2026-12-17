@@ -11,7 +11,7 @@ test("search titles improve intent without replacing visible headings or prices"
     "Stay a little closer to nature.",
   );
   await expect(page.locator("#pinewood-cottages .stay-price")).toHaveText(
-    "₹2,200 / person / day",
+    "Starting from ₹2,200/person/day",
   );
   const schema = await page
     .locator('script[type="application/ld+json"]')

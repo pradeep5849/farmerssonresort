@@ -26,7 +26,7 @@ export function accommodationOffersSchema() {
         url: `${siteUrl}/accommodation/#${stay.id}`,
         priceSpecification: {
           "@type": "UnitPriceSpecification",
-          price: stay.price,
+          minPrice: stay.price,
           priceCurrency: "INR",
           unitText: "per person per day",
         },
