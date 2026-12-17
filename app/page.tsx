@@ -45,7 +45,7 @@ export default function Home() {
             escape is closer than you think.
           </p>
           <div className="hero-actions">
-            <Link href="/contact-us/" className="btn btn-gold">
+            <Link href="/contact-us/" prefetch={false} className="btn btn-gold">
               Book a stay <ArrowRight size={17} />
             </Link>
             <BookingLink

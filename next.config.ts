@@ -38,7 +38,7 @@ const config: NextConfig = {
   async headers() {
     return [
       {
-        source: "/images/hero/pool-v1-:width(480|720|960).avif",
+        source: "/images/hero/pool-v1-:width(480|720|768|960).avif",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {
