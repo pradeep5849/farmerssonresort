@@ -132,10 +132,15 @@ try {
     assert.ok(html.includes(`name="description" content="${escape(pair.description)}"`), `Approved description: ${path}`);
     assert.ok(html.includes('property="og:image"'), `Share image: ${path}`);
   });
-  for (const path of ["/aboutus", "/blog/"]) {
+  for (const [path, destination] of [
+    ["/aboutus", "/about-us/"],
+    ["/blog/", "/blogs/"],
+    ["/activities", "/activity-tariffs/"],
+    ["/contactus", "/contact-us/"],
+  ]) {
     const { response, url } = await target(`${path}?utm_source=migration&gclid=test&gbraid=a&wbraid=b`);
     assert.equal(response.status, 200);
-    assert.equal(url.pathname, path === "/aboutus" ? "/about-us/" : "/blogs/");
+    assert.equal(url.pathname, destination);
     for (const key of ["utm_source", "gclid", "gbraid", "wbraid"]) assert.ok(url.searchParams.has(key));
   }
   // Use node:http here: fetch rewrites the Host header from the request URL.
@@ -248,6 +253,17 @@ try {
   assert.equal(video.status, 206, "Video supports seeking/range requests");
   assert.equal(video.headers.get("content-type"), "video/mp4");
   assert.equal((await video.arrayBuffer()).byteLength, 1024);
+  const videoPage = await (await request("/video/")).text();
+  const videoMarkup = videoPage.match(/<video\b[^>]*>/)?.[0] ?? "";
+  assert.ok(videoMarkup.includes("controls"), "Video retains playback controls");
+  assert.doesNotMatch(videoMarkup, /\bautoplay\b/i);
+  assert.ok(videoPage.includes('"@type":"VideoObject"'));
+  assert.ok(videoPage.includes('"contentUrl":"' +
+    (indexable ? "https://farmerssonresort.com" : "https://farmerssonresort.in") +
+    '/videos/resort-welcome.mp4"'));
+  assert.ok(homeMarkup.includes('"@type":"WebSite"'));
+  const archive = await (await request("/category/camping-story/")).text();
+  assert.ok(archive.includes('content="Camping story: 3 entries in the Farmers Son Resort travel journal.'));
   const rss = await (await request("/feed/")).text();
   assert.equal(
     (rss.match(/<item>/g) || []).length,

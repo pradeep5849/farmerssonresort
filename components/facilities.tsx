@@ -28,7 +28,7 @@ export function Facilities() {
       </nav>
       <section id="swimming" className="section-pad facility-section">
         <div className="editorial-pair">
-          <Photo name="resort-swimming-pool" priority />
+          <Photo name="resort-swimming-pool" priority unoptimized />
           <div>
             <span className="eyebrow">01 / MAKE A SPLASH</span>
             <h2>

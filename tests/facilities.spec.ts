@@ -28,8 +28,12 @@ test("facilities navigation works at mobile, tablet and desktop widths", async (
 test("facility facts and cinema package conditions accompany the schedule action", async ({
   page,
 }) => {
-  await page.goto("/facilities-experiences/");
+  await page.goto("/facilities-experiences/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#swimming")).toContainText("25 × 50 ft");
+  const pool = page.locator("#swimming img");
+  await expect(pool).toHaveAttribute("src", "/images/resort-swimming-pool.webp");
+  await expect.poll(() => pool.evaluate((image) => (image as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0);
   await expect(page.locator("#dining")).toContainText("50+ guests");
   const cinema = page.locator("#cinema");
   await expect(cinema).toContainText("English subtitles");
