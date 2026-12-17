@@ -175,6 +175,7 @@ function StayCardPhoto({
       >
         <Image
           {...poster}
+          alt={poster.alt}
           sizes={
             full
               ? "(max-width: 850px) 88vw, (max-width: 1660px) 39vw, 630px"

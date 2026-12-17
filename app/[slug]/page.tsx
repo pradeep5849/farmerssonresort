@@ -33,6 +33,7 @@ import { accommodationOffersSchema, breadcrumbSchema } from "@/lib/structured-da
 import archives from "@/lib/archives.json";
 import faqs from "@/lib/faqs.json";
 import posts from "@/lib/posts.json";
+import video from "@/lib/video.json";
 import { siteUrl } from "@/lib/site";
 const pages: Record<
   string,
@@ -40,7 +41,7 @@ const pages: Record<
   | undefined
 > = {
   "facilities-experiences": {
-    searchTitle: "Resort Facilities & Drive-in Cinema in Sakleshpur",
+    searchTitle: "Pool & Resort Facilities in Sakleshpur",
     title: "Make more of your time here.",
     description:
       "Explore the swimming pool, dining spaces, private drive-in cinema, bike rentals and backwater picnics at Farmers Son Resort, Sakleshpur.",
@@ -148,11 +149,14 @@ export async function generateMetadata({
   const fallbackTitle = "seoTitle" in p
     ? p.seoTitle
     : `${p.searchTitle || p.title} | Farmers Son Resort`;
+  const image = slug === "video"
+    ? { src: video.poster, alt: "A frame from the Farmers Son Resort welcome video", width: 540, height: 960 }
+    : "image" in p ? p.image : undefined;
   return searchMetadata(
     `/${slug}/`,
     fallbackTitle,
     p.description,
-    "image" in p ? p.image : undefined,
+    image,
   );
 }
 export default async function Page({
@@ -451,6 +455,22 @@ export default async function Page({
       )}
       {slug === "video" && (
         <section className="section-pad">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "VideoObject",
+                "@id": `${siteUrl}/video/#film`,
+                name: "Farmers Son Resort welcome video",
+                description: "A short walk around the gardens, play areas and swimming pools at Farmers Son Resort.",
+                thumbnailUrl: publicAssetOrigin + video.poster,
+                contentUrl: publicAssetOrigin + video.src,
+                duration: `PT${Math.round(video.durationSeconds)}S`,
+                mainEntityOfPage: `${siteUrl}/video/`,
+              }).replace(/</g, "\\u003c"),
+            }}
+          />
           <div className="media-video">
             <ResortVideo />
             <p>Resort welcome video. Playback starts only when you choose.</p>

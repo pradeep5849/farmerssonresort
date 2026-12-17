@@ -13,10 +13,23 @@ import {
 } from "@/components/sections";
 import { QuickActions } from "@/components/phase1-sections";
 import BookingLink from "@/components/booking-link";
-import { whatsapp } from "@/lib/site";
+import { business, siteUrl, whatsapp } from "@/lib/site";
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": `${siteUrl}/#website`,
+            url: `${siteUrl}/`,
+            name: business.name,
+            publisher: { "@id": `${siteUrl}/#resort` },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <HeroCarousel>
         <div className="hero-shade" />
         <div className="hero-content">

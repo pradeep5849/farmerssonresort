@@ -966,6 +966,18 @@
     "reason": "Historical Ads sitelink with an About intent."
   },
   {
+    "source": "/activities",
+    "destination": "/activity-tariffs/",
+    "permanent": true,
+    "reason": "Historical GA4 landing page with two recorded conversions and activities intent."
+  },
+  {
+    "source": "/contactus",
+    "destination": "/contact-us/",
+    "permanent": true,
+    "reason": "Historical GA4 landing page with one recorded conversion and contact intent."
+  },
+  {
     "source": "/blog",
     "destination": "/blogs/",
     "permanent": true,

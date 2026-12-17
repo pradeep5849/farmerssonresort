@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { breadcrumbSchema } from "@/lib/structured-data";
 import archives from "@/lib/archives.json";
+import posts from "@/lib/posts.json";
 import { PageIntro } from "@/components/sections";
 import { ArticleCards, Pagination } from "@/components/journal";
 import { siteUrl } from "@/lib/site";
@@ -27,10 +28,15 @@ export async function generateMetadata({
   const label = a.title === "Digital Nomad"
     ? a.kind === "tag" ? "Digital Nomad topic" : "Digital Nomad articles"
     : a.title;
+  const pageLabel = a.page > 1 ? ` (page ${a.page})` : "";
+  const topic = `${label}${pageLabel}`;
+  const description = `${topic}: ${a.total} ${a.total === 1 ? "entry" : "entries"} in the Farmers Son Resort travel journal.`;
+  const title = posts.find((post) => post.slug === a.postSlugs[0])?.title;
+  const withExample = title ? `${description} Includes ${title.replace(/[.!?]$/, "")}.` : description;
   return searchMetadata(
     a.path,
     `${label}${a.page > 1 ? ` · Page ${a.page}` : ""} | Farmers Son Resort`,
-    a.description,
+    withExample.length <= 160 ? withExample : description,
   );
 }
 export default async function Archive({
