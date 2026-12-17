@@ -1,13 +1,7 @@
+import { formatRupees, stayPrice, stays } from "./site";
+
 export type VisitType = "overnight" | "day";
-export const stayOptions = [
-  "Help me choose",
-  "Pinewood cottages",
-  "Bamboo cabins",
-  "Bamboo dormitory",
-  "Weatherproof army tents",
-  "Alpine tents",
-  "Pepper Trail Room – 2 Sharing",
-] as const;
+export const stayOptions = ["Help me choose", ...stays.map((stay) => stay.enquiryOption)];
 export const groupOptions = [
   "Not a group enquiry",
   "Corporate outing",
@@ -68,7 +62,7 @@ export function validateEnquiry(
     errors.adults = "Enter 1–999 adults; larger groups can call the resort.";
   if (!/^\d+$/.test(e.children) || Number(e.children) > 999)
     errors.children = "Enter 0–999 children.";
-  if (!stayOptions.includes(e.stay as (typeof stayOptions)[number]))
+  if (!stayOptions.includes(e.stay))
     errors.stay = "Choose one of the listed stay preferences.";
   if (!groupOptions.includes(e.group as (typeof groupOptions)[number]))
     errors.group = "Choose one of the listed enquiry types.";
@@ -82,7 +76,20 @@ export function formatEnquiry(e: Enquiry): string {
   ];
   if (e.visit === "overnight") lines.push(`Check-out: ${e.checkOut}`);
   lines.push(`Adults: ${Number(e.adults)}`, `Children: ${Number(e.children)}`);
-  if (e.visit === "overnight") lines.push(`Stay preference: ${e.stay}`);
+  if (e.visit === "overnight") {
+    lines.push(`Stay preference: ${e.stay}`);
+    const stay = stays.find((option) => option.enquiryOption === e.stay);
+    if (stay) {
+      lines.push(`Listed stay rate: ${stayPrice(stay)}`);
+      const days = (Date.parse(e.checkOut) - Date.parse(e.checkIn)) / 86400000;
+      const adults = Number(e.adults);
+      if (Number.isInteger(days) && days > 0 && Number.isInteger(adults) && adults > 0) {
+        lines.push(
+          `Estimated adult stay subtotal: ${formatRupees(stay.price * adults * days)} (${adults} adults × ${days} tariff day${days === 1 ? "" : "s"}; children's rates, taxes and extras to be confirmed).`,
+        );
+      }
+    }
+  }
   if (e.group !== "Not a group enquiry")
     lines.push(`Group enquiry: ${e.group}`);
   lines.push(

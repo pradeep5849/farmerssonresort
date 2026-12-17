@@ -37,6 +37,7 @@ export const stays = [
   {
     id: "pinewood-cottages",
     name: "Premium Pinewood Cottage",
+    enquiryOption: "Pinewood cottages",
     image: "pinewood-cottages-exterior",
     detail: "",
     price: 2200,
@@ -58,6 +59,7 @@ export const stays = [
   {
     id: "bamboo-cabins",
     name: "Bamboo Cabin Room",
+    enquiryOption: "Bamboo cabins",
     image: "bamboo-cabins-exterior",
     detail: "",
     price: 1700,
@@ -82,6 +84,7 @@ export const stays = [
   {
     id: "bamboo-dormitory",
     name: "Bamboo Dormitory – 5 Sharing",
+    enquiryOption: "Bamboo dormitory",
     image: "bamboo-dormitory-beds",
     detail: "",
     price: 1700,
@@ -105,6 +108,7 @@ export const stays = [
   {
     id: "army-tents",
     name: "Army Tent Stay",
+    enquiryOption: "Weatherproof army tents",
     image: "army-tent-exterior",
     detail: "Ideal for groups who prefer staying together.",
     price: 1700,
@@ -128,10 +132,11 @@ export const stays = [
   {
     id: "alpine-tents",
     name: "Alpine tent camping",
+    enquiryOption: "Alpine tents",
     image: "alpine-camping-tent",
     detail:
       "Two-sharing tents for a simple camping experience within the resort’s secured compound.",
-    price: 1575,
+    price: 1500,
     unit: "person / day",
     occupancy: "Two-sharing tents",
     bathroom: "Separate western-style restroom in the camping compound",
@@ -145,6 +150,7 @@ export const stays = [
   {
     id: "pepper-trail-room",
     name: "Pepper Trail Room – 2 Sharing",
+    enquiryOption: "Pepper Trail Room – 2 Sharing",
     image: "pepper-trail-room",
     detail:
       "A cosy and comfortable room surrounded by the serene beauty of the coffee plantation, perfect for a relaxing stay for 2 guests.",
@@ -166,10 +172,13 @@ export const stays = [
       "Ideal for couples, friends or anyone looking for a peaceful plantation getaway.",
   },
 ];
+export function formatRupees(amount: number) {
+  return `₹${amount.toLocaleString("en-IN")}`;
+}
 export function stayPrice(stay: (typeof stays)[number]) {
   return stay.price === null
     ? "Price on enquiry"
-    : `₹${stay.price.toLocaleString("en-IN")} / ${stay.unit}`;
+    : `${formatRupees(stay.price)} / ${stay.unit}`;
 }
 export const paidActivities = [
   ["Paintball", "₹300 per person"],
