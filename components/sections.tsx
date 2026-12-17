@@ -41,11 +41,13 @@ export function Photo({
   name,
   className = "",
   priority = false,
+  unoptimized = false,
   sizes = "(max-width: 700px) 90vw, 45vw",
 }: {
   name: string;
   className?: string;
   priority?: boolean;
+  unoptimized?: boolean;
   sizes?: string;
 }) {
   const m = media.find(
@@ -60,6 +62,7 @@ export function Photo({
       height={m.height}
       sizes={sizes}
       priority={priority}
+      unoptimized={unoptimized}
       fetchPriority={priority ? "high" : undefined}
       className={className}
     />
