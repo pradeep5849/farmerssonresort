@@ -41,7 +41,7 @@ export const stays = [
     image: "pinewood-cottages-exterior",
     detail: "",
     price: 2200,
-    unit: "person / day",
+    unit: "person/day",
     occupancy: "2 queen-size beds",
     bathroom: "Attached bathroom",
     amenities: [
@@ -63,7 +63,7 @@ export const stays = [
     image: "bamboo-cabins-exterior",
     detail: "",
     price: 1700,
-    unit: "person / day",
+    unit: "person/day",
     occupancy: "2 adults + 1 child",
     bathroom:
       "Private restroom approximately 10 metres from the cabin; no attached bathroom",
@@ -88,7 +88,7 @@ export const stays = [
     image: "bamboo-dormitory-beds",
     detail: "",
     price: 1700,
-    unit: "person / day",
+    unit: "person/day",
     occupancy: "5 individual beds",
     bathroom:
       "Dedicated private restroom next to the room; no attached bathroom",
@@ -112,7 +112,7 @@ export const stays = [
     image: "army-tent-exterior",
     detail: "Ideal for groups who prefer staying together.",
     price: 1700,
-    unit: "person / day",
+    unit: "person/day",
     occupancy: "7-sharing tent; two 3-sharing tents",
     bathroom: "Private restrooms outside the tents",
     amenities: [
@@ -137,7 +137,7 @@ export const stays = [
     detail:
       "Two-sharing tents for a simple camping experience within the resort’s secured compound.",
     price: 1500,
-    unit: "person / day",
+    unit: "person/day",
     occupancy: "Two-sharing tents",
     bathroom: "Separate western-style restroom in the camping compound",
     amenities: [
@@ -155,7 +155,7 @@ export const stays = [
     detail:
       "A cosy and comfortable room surrounded by the serene beauty of the coffee plantation, perfect for a relaxing stay for 2 guests.",
     price: 2000,
-    unit: "person / day",
+    unit: "person/day",
     occupancy: "Double occupancy · 2 guests",
     bathroom: "Attached modern bathroom with geyser and hot water",
     amenities: [
@@ -178,8 +178,10 @@ export function formatRupees(amount: number) {
 export function stayPrice(stay: (typeof stays)[number]) {
   return stay.price === null
     ? "Price on enquiry"
-    : `${formatRupees(stay.price)} / ${stay.unit}`;
+    : `Starting from ${formatRupees(stay.price)}/${stay.unit}`;
 }
+export const stayTariffNote =
+  "Prices vary depending on occupancy, travel dates and availability. Contact us for the final tariff.";
 export const paidActivities = [
   ["Paintball", "₹300 per person"],
   ["ATV bike", "₹250 for 2 slabs*"],

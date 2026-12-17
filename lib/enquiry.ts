@@ -1,4 +1,4 @@
-import { formatRupees, stayPrice, stays } from "./site";
+import { stayPrice, stays, stayTariffNote } from "./site";
 
 export type VisitType = "overnight" | "day";
 export const stayOptions = ["Help me choose", ...stays.map((stay) => stay.enquiryOption)];
@@ -79,16 +79,7 @@ export function formatEnquiry(e: Enquiry): string {
   if (e.visit === "overnight") {
     lines.push(`Stay preference: ${e.stay}`);
     const stay = stays.find((option) => option.enquiryOption === e.stay);
-    if (stay) {
-      lines.push(`Listed stay rate: ${stayPrice(stay)}`);
-      const days = (Date.parse(e.checkOut) - Date.parse(e.checkIn)) / 86400000;
-      const adults = Number(e.adults);
-      if (Number.isInteger(days) && days > 0 && Number.isInteger(adults) && adults > 0) {
-        lines.push(
-          `Estimated adult stay subtotal: ${formatRupees(stay.price * adults * days)} (${adults} adults × ${days} tariff day${days === 1 ? "" : "s"}; children's rates, taxes and extras to be confirmed).`,
-        );
-      }
-    }
+    if (stay) lines.push(stayPrice(stay), stayTariffNote);
   }
   if (e.group !== "Not a group enquiry")
     lines.push(`Group enquiry: ${e.group}`);

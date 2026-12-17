@@ -21,10 +21,12 @@ import {
   Youtube,
 } from "lucide-react";
 import media from "@/lib/media.json";
+import { stayPosters } from "@/lib/stay-posters";
 import {
   business,
   stays,
   stayPrice,
+  stayTariffNote,
   activityGroups,
   paidActivities,
   whatsapp,
@@ -153,8 +155,48 @@ function AmenityIcon({ text }: { text: string }) {
                       : Trees;
   return <Icon size={21} aria-hidden="true" strokeWidth={1.7} />;
 }
-export function StaySection({ full = false }: { full?: boolean }) {
+function StayCardPhoto({
+  stay,
+  full,
+}: {
+  stay: (typeof stays)[number];
+  full: boolean;
+}) {
+  const poster = stayPosters[stay.id];
+  const detailUrl = `/accommodation/#${stay.id}`;
   const PhotoLink = full ? "a" : Link;
+
+  if (poster) {
+    return (
+      <PhotoLink
+        className="stay-card-poster"
+        href={full ? poster.src : detailUrl}
+      >
+        <Image
+          {...poster}
+          sizes={
+            full
+              ? "(max-width: 850px) 88vw, (max-width: 1660px) 39vw, 630px"
+              : "(max-width: 600px) 88vw, (max-width: 850px) 43vw, (max-width: 1660px) 28vw, 450px"
+          }
+        />
+      </PhotoLink>
+    );
+  }
+
+  if (!stay.image) return null;
+  return (
+    <PhotoLink
+      href={full ? `#${stay.id}` : detailUrl}
+      tabIndex={-1}
+      aria-hidden="true"
+    >
+      <Photo name={stay.image} />
+    </PhotoLink>
+  );
+}
+
+export function StaySection({ full = false }: { full?: boolean }) {
   return (
     <section id="stays" className="stay-section section-pad">
       <Heading
@@ -172,15 +214,7 @@ export function StaySection({ full = false }: { full?: boolean }) {
             className={"stay-card" + (!s.image ? " stay-card-no-photo" : "")}
             key={s.id}
           >
-            {s.image && (
-              <PhotoLink
-                href={full ? `#${s.id}` : `/accommodation/#${s.id}`}
-                tabIndex={-1}
-                aria-hidden="true"
-              >
-                <Photo name={s.image} />
-              </PhotoLink>
-            )}
+            <StayCardPhoto stay={s} full={full} />
             <div className="stay-card-copy">
               <span className="eyebrow">STAY / 0{i + 1}</span>
               <h3>{s.name}</h3>
@@ -225,7 +259,7 @@ export function StaySection({ full = false }: { full?: boolean }) {
               <BookingLink
                 className="btn btn-gold stay-book"
                 href={whatsapp(
-                  `Hello Farmers Son Resort, I would like to enquire about ${s.name} at the listed rate of ${stayPrice(s)}. Please confirm availability and the final tariff.`,
+                  `Hello Farmers Son Resort, I would like to enquire about ${s.name}. ${stayPrice(s)}. ${stayTariffNote}`,
                 )}
                 kind="whatsapp"
                 intent="stay"
@@ -256,6 +290,7 @@ export function StaySection({ full = false }: { full?: boolean }) {
           </article>
         ))}
       </div>
+      <p className="fine-print">{stayTariffNote}</p>
       {full && (
         <aside className="stay-social">
           <div>
@@ -353,6 +388,7 @@ export function Experiences({ full = false }: { full?: boolean }) {
               </p>
             </article>
           </div>
+          <p className="fine-print">{stayTariffNote}</p>
           <p className="fine-print">
             Children’s charges and custom group packages are confirmed on
             enquiry.
