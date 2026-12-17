@@ -1,12 +1,23 @@
 "use client";
 import { useState, useEffect } from "react";
 import Script from "next/script";
-const rawId = process.env.NEXT_PUBLIC_GA4_ID;
-const id = rawId && /^G-[A-Z0-9]+$/.test(rawId) ? rawId : undefined;
-const label = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
-const adsId =
-  label && /^AW-\d+\/[\w-]+$/.test(label) ? label.split("/")[0] : undefined;
-const tagId = id || adsId;
+const measurementIds = (process.env.NEXT_PUBLIC_GA4_ID ?? "")
+  .split(",")
+  .map((value) => value.trim())
+  .filter((value) => /^G-[A-Z0-9]+$/.test(value));
+const configuredAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "";
+const label = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL ?? "";
+const emailAdsId = /^AW-\d+\/[\w-]+$/.test(label) ? label.split("/")[0] : undefined;
+const destinations = [
+  ...new Set([
+    ...measurementIds,
+    ...[configuredAdsId, emailAdsId].filter((value) => value && /^AW-\d+$/.test(value)),
+  ]),
+];
+const tagId = destinations[0];
+const destinationConfigs = destinations
+  .map((destination) => `gtag('config',${JSON.stringify(destination)});`)
+  .join("");
 export default function Analytics({ launchEnabled }: { launchEnabled: boolean }) {
   const [primaryHost, setPrimaryHost] = useState(false);
   const [consent, setConsent] = useState<string | null>(null);
@@ -38,7 +49,7 @@ export default function Analytics({ launchEnabled }: { launchEnabled: boolean })
           <Script
             id="resort-analytics"
             strategy="afterInteractive"
-          >{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${id ? `gtag('config','${id}');` : ""}${adsId ? `gtag('config','${adsId}');` : ""}`}</Script>
+          >{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${destinationConfigs}`}</Script>
         </>
       )}
       {consent === null ? (

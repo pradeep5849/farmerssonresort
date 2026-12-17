@@ -154,7 +154,7 @@ export const stays = [
     image: "pepper-trail-room",
     detail:
       "A cosy and comfortable room surrounded by the serene beauty of the coffee plantation, perfect for a relaxing stay for 2 guests.",
-    price: 2000,
+    price: 2200,
     unit: "person/day",
     occupancy: "Double occupancy · 2 guests",
     bathroom: "Attached modern bathroom with geyser and hot water",
