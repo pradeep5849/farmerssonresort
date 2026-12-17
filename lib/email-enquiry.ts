@@ -6,7 +6,7 @@ export const enquiryChallengeAction = "resort_enquiry";
 export const enquiryBodyLimit = 24 * 1024;
 
 export type EnquirySubmission = {
-  kind: "message" | "callback";
+  kind: "message" | "newsletter";
   name: string;
   email: string;
   message: string;
@@ -18,7 +18,8 @@ export function parseEnquirySubmission(input: unknown): EnquirySubmission | null
   if (!input || typeof input !== "object" || Array.isArray(input)) return null;
   const values = input as Record<string, unknown>;
   const { kind, token, requestId, company } = values;
-  if ((kind !== "message" && kind !== "callback") || company !== "") return null;
+  if ((kind !== "message" && kind !== "newsletter") || company !== "") return null;
+  if (kind === "newsletter" && values.newsletterConsent !== true) return null;
   if (typeof token !== "string" || !token || token.length > 2048) return null;
   if (typeof requestId !== "string" || !UUID.test(requestId)) return null;
   const email = typeof values.email === "string" ? values.email.trim() : "";

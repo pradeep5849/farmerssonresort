@@ -83,15 +83,17 @@ export async function POST(request: Request) {
         from,
         to: [recipient],
         reply_to: email,
-        subject: kind === "message" ? "New Farmers Son Resort enquiry" : "Farmers Son Resort email reply request",
+        subject: kind === "message" ? "New Farmers Son Resort enquiry" : "Farmers Son Resort newsletter opt-in request",
         text: kind === "message"
           ? `Name: ${name}\nEmail: ${email}\n\n${message}`
-          : `This visitor requested a reply by email: ${email}`,
+          : `This visitor requested to join the resort newsletter: ${email}`,
       }),
       signal: AbortSignal.timeout(8000),
     });
     if (!delivery.ok) return answer(502, "We could not send this enquiry. Please try again or use WhatsApp.");
-    return answer(200, "Your request was accepted. The resort will reply by email.");
+    return answer(200, kind === "message"
+      ? "Your request was accepted. The resort will reply by email."
+      : "Your request to join the newsletter was sent.");
   } catch {
     return answer(503, "We could not confirm delivery. Please try again or use WhatsApp.");
   }

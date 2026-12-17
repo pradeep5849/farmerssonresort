@@ -14,7 +14,7 @@ The permanent public origin is `https://farmerssonresort.com`. The app preview s
 
 | Item | Owner input or access | Acceptance |
 |---|---|---|
-| Enquiry delivery | Provision a Turnstile widget for the preview and launch hosts, a Resend sender on an already authorized domain, and a dedicated preview test inbox. Populate the application environment privately using the documented variable names. | Both forms reach the preview test inbox with correct Reply-To. Failed, forged and repeated requests do not generate false successes. Preview cannot route to the configured production recipient. |
+| Enquiry delivery | Provision a Turnstile widget for the preview and launch hosts, a Resend sender on an already authorized domain, and a dedicated preview test inbox. Populate the application environment privately using the documented variable names. | The contact enquiry and newsletter opt-in reach the preview test inbox with correct Reply-To. Confirm the owner-approved mailing-list destination and opt-in workflow before enabling actual subscriptions. Failed, forged and repeated requests do not generate false successes. Preview cannot route to the configured production recipient. |
 | Measurement | Confirm intended GA4 stream, GTM role and Google Ads lead conversion destination. Provide a first-party way to reconcile real enquiries and bookings. | Intent clicks, delivered form leads and confirmed bookings are measured separately. Rejecting consent emits no measurement. Preview records no production events. Verify attribution and deduplication using supervised diagnostics. |
 | Search and backlinks | Export Search Console Links, indexing, Security Issues and 16-month page/query history. Include known linked historical image paths and active Ads landing URL associations. | Resolve every valuable orphan/legacy destination, approve intentional retirements, and keep URL-level evidence before cutover. Existing `.com` ownership and mail records are preserved. |
 | Business profile and accessibility | Supply read-only Business Profile export, any authoritative captions/transcript for the welcome film, and privacy retention details. | Business address, categories and links agree. Manual keyboard/screen reader review, accurate captions where needed, and owner-approved handling/retention text pass. |
@@ -33,7 +33,7 @@ The permanent public origin is `https://farmerssonresort.com`. The app preview s
 | SEO-01 | Native metadata replaces the Rank Math runtime. Keep migration copy, canonical, robot, sitemap and social coverage. |
 | SEO-02, SEO-03 | Reconciled 38 approved SEO pairs and stay routes. Retain commercial landing pages and their distinct purposes. |
 | SEO-04 | Maintain source manifests for current sitemaps, redirects and archive classifications. Review duplicate or thin archives with usage evidence. |
-| SEO-05 | Keep the five valid booking and enquiry journeys and preserve the pricing alias. Confirm campaign intent and tariff accuracy before launch. |
+| SEO-05 | Keep the valid booking and enquiry journeys and preserve the pricing alias. Confirm campaign intent and tariff accuracy before launch. |
 | SEO-06 | Keep the original 22 articles at their slugs while overlapping search intent and backlinks are reviewed. |
 | SEO-07 | Shared Open Graph and Twitter fallback, crawlable preview assets and stable LodgingBusiness identifier. Verify final-domain social fetches and NAP. |
 | SEO-08 | Test all 193 WordPress sitemap destinations and both app indexing modes. Keep production canonicals on .com. |

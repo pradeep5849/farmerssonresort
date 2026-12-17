@@ -51,10 +51,11 @@ test("the email endpoint rejects bots and routes both valid previews only to a t
     expect((await POST(request({ ...input, message: "x".repeat(26000) }))).status).toBe(413);
     resultHost = "example.invalid";
     expect((await POST(request(input))).status).toBe(403);
+    expect((await POST(request({ ...input, kind: "newsletter" }))).status).toBe(400);
     expect(deliveries).toHaveLength(0);
     resultHost = "farmerssonresort.in";
     expect((await POST(request(input))).status).toBe(200);
-    expect((await POST(request({ ...input, kind: "callback" }))).status).toBe(200);
+    expect((await POST(request({ ...input, kind: "newsletter", newsletterConsent: true }))).status).toBe(200);
     expect(deliveries.map((d) => d.to)).toEqual([[env.ENQUIRY_PREVIEW_TO_EMAIL], [env.ENQUIRY_PREVIEW_TO_EMAIL]]);
     expect(deliveries[0]?.reply_to).toBe(input.email);
     expect(deliveries[1]?.text).not.toContain(input.message);

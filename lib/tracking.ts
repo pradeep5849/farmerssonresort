@@ -22,9 +22,9 @@ export function trackEnquiry(
   });
 }
 
-export function trackEmailEnquiry(kind: "message" | "callback") {
+export function trackEmailEnquiry(kind: "message" | "newsletter") {
   const track = analytics();
-  track?.("event", kind === "message" ? "generate_lead" : "email_reply_request", {
+  track?.("event", kind === "message" ? "generate_lead" : "newsletter_signup_request", {
     contact_method: "email_form",
     placement: "contact",
   });

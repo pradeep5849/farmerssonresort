@@ -2430,3 +2430,8 @@ tbody tr:nth-child(even) {
 .email-enquiry button:disabled {
   opacity: 0.65;
 }
+
+.email-enquiry .newsletter-consent input {
+  display: inline;
+  width: auto;
+}

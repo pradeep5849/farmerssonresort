@@ -469,8 +469,9 @@ export default async function Page({
             When the email forms are available, we collect the email address
             and any name and message you provide so the resort can reply. The
             forms use Cloudflare Turnstile to prevent abuse and Resend to send
-            the enquiry to the resort. Email form details are kept out of
-            analytics.
+            the enquiry to the resort. If you opt in to the newsletter, the
+            resort receives your email address to handle that request separately.
+            Email form details are kept out of analytics.
           </p>
           <h2>Optional analytics</h2>
           <p>
