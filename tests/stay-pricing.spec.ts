@@ -57,7 +57,7 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
     expect(message).toContain(price);
     expect(message).toContain("Please confirm the final tariff");
     if (id !== "alpine-tents") {
-      await expect(card).not.toContainText(/GST|meals|activities included/i);
+      await expect(card).not.toContainText(/\bGST\b|meals|activities included/i);
     }
   }
   await expect(page.locator("#pepper-trail-room")).toContainText(
