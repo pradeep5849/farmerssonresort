@@ -170,7 +170,7 @@ function StayCardPhoto({
     return (
       <PhotoLink
         className="stay-card-poster"
-        href={full ? poster.src : detailUrl}
+        href={full ? poster.src.replace(/\.avif$/, ".webp") : detailUrl}
       >
         <Image
           {...poster}

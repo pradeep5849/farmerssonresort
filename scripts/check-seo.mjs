@@ -222,9 +222,20 @@ try {
     home.headers.get("x-robots-tag"),
     indexable ? null : "noindex, nofollow",
   );
+  const homeMarkup = await home.text();
+  assert.match(homeMarkup, /rel="canonical" href="https:\/\/farmerssonresort\.com\/"/);
+  assert.ok(homeMarkup.includes(`name="robots" content="${indexable ? "index, follow" : "noindex, nofollow"}"`));
+  assert.ok(homeMarkup.includes('"@id":"https://farmerssonresort.com/#resort"'));
+  assert.ok(homeMarkup.includes('"url":"https://farmerssonresort.com"'));
   const robots = await (await request("/robots.txt")).text();
   assert.ok(robots.includes(indexable ? "Allow: /" : "Disallow: /"));
+  assert.equal(robots.includes("Sitemap: https://farmerssonresort.com/sitemap.xml"), indexable);
   const sitemap = await (await request("/sitemap.xml")).text();
+  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((entry) => entry[1]);
+  assert.equal(new Set(locations).size, locations.length, "Unique sitemap URLs");
+  for (const location of locations) {
+    assert.equal(new URL(location).origin, "https://farmerssonresort.com");
+  }
   const count = (sitemap.match(/<loc>/g) || []).length;
   assert.equal(
     count,

@@ -13,7 +13,7 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
     ["bamboo-dormitory", "Starting from ₹1,700/person/day"],
     ["army-tents", "Starting from ₹1,700/person/day"],
     ["alpine-tents", "Starting from ₹1,500/person/day"],
-    ["pepper-trail-room", "Starting from ₹2,000/person/day"],
+    ["pepper-trail-room", "Starting from ₹2,200/person/day"],
   ];
   const data = await page
     .locator('script[type="application/ld+json"]')
@@ -162,7 +162,7 @@ test("all four accommodation posters keep their full aspect ratio on mobile and 
       const img = link.getByRole("img", { name: new RegExp(alt) });
       await expect(link).toHaveAttribute(
         "href",
-        `/images/stay-cards/${filename}.avif`,
+        `/images/stay-cards/${filename}.webp`,
       );
       await img.scrollIntoViewIfNeeded();
       await expect
@@ -177,8 +177,16 @@ test("all four accommodation posters keep their full aspect ratio on mobile and 
       ).toBeLessThan(1);
       await expect(img).toHaveCSS("object-fit", "contain");
       await expect(img).toHaveCSS("transform", "none");
+      const original = await page.request.get(await link.getAttribute("href") || "");
+      expect(original.headers()["content-type"]).toContain("image/webp");
     }
   }
+  await page.locator("#pinewood-cottages > .stay-card-poster").click();
+  await expect(page).toHaveURL(/premium-pinewood-cottage\.webp$/);
+  await expect.poll(() => page.evaluate(() => {
+    const image = document.querySelector("img");
+    return document.contentType === "image/webp" && image?.naturalWidth === 1199;
+  })).toBe(true);
   await page.goto("/");
   await expect(page.locator(".stay-card-poster")).toHaveCount(3);
   await expect(
