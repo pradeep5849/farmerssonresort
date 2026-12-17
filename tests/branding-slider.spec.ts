@@ -65,6 +65,22 @@ test("all original homepage slides, controls and keyboard navigation work", asyn
   await expect(hero.locator(".hero-slide-status")).toContainText("01 / 03");
   await expect(page.locator("h1")).toHaveCount(1);
 });
+test("mobile homepage downloads the responsive pool image once", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const heroRequests: string[] = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith("/images/hero/pool-v1-") ||
+      url.searchParams.get("url") === "/images/hero/pool.webp") {
+      heroRequests.push(url.pathname);
+    }
+  });
+  await page.goto("/");
+  const photo = page.locator(".hero-slide.is-active img");
+  await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+  expect(heroRequests).toEqual(["/images/hero/pool-v1-480.avif"]);
+});
 test("autoplay advances and pause freezes the selected slide", async ({
   page,
 }) => {
