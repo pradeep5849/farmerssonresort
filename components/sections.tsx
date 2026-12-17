@@ -33,6 +33,7 @@ import {
   navigation,
 } from "@/lib/site";
 import Brand from "./brand";
+import ResortVideo from "./resort-video";
 import BookingLink from "./booking-link";
 import EnquiryForm from "./enquiry-form";
 import { ActivityCatalogue } from "./activity-catalogue";
@@ -498,11 +499,11 @@ export function Reviews() {
     </section>
   );
 }
-export function Location() {
+export function Location({ showVideo = false }: { showVideo?: boolean }) {
   return (
     <section id="location" className="location section-pad">
       <div className="editorial-pair">
-        <Photo name="resort-garden-walkway" />
+        {showVideo ? <ResortVideo /> : <Photo name="resort-garden-walkway" />}
         <div>
           <span className="eyebrow">A LITTLE OFF THE EVERYDAY</span>
           <h2>
