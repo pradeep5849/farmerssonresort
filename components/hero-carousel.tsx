@@ -1,8 +1,22 @@
 "use client";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import slides from "@/lib/home-slides.json";
+const mobileHeroMedia = "(max-width: 600px)";
+const mobilePoolSrcSet = [480, 720, 960]
+  .map((width) => `/images/hero/pool-v1-${width}.avif ${width}w`)
+  .join(", ");
+const { props: poolImage } = getImageProps({
+  src: slides[0].src,
+  alt: slides[0].alt,
+  width: slides[0].width,
+  height: slides[0].height,
+  sizes: "100vw",
+  loading: "eager",
+  fetchPriority: "high",
+  className: "hero-photo",
+});
 export default function HeroCarousel({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState(0);
   const [ready, setReady] = useState([0]);
@@ -31,11 +45,7 @@ export default function HeroCarousel({ children }: { children: ReactNode }) {
     if (!primaryLoaded || !playing) return;
     const next = (index + 1) % slides.length;
     const warm = () => setReady((loaded) => loaded.includes(next) ? loaded : [...loaded, next]);
-    if (typeof window.requestIdleCallback === "function") {
-      const task = window.requestIdleCallback(warm, { timeout: 2000 });
-      return () => window.cancelIdleCallback(task);
-    }
-    const task = window.setTimeout(warm, 1000);
+    const task = window.setTimeout(warm, 3000);
     return () => window.clearTimeout(task);
   }, [index, primaryLoaded, playing]);
   const rotating = playing && !hovered && !focused && visible;
@@ -88,6 +98,10 @@ export default function HeroCarousel({ children }: { children: ReactNode }) {
           move(index + (dx < 0 ? 1 : -1));
       }}
     >
+      <link rel="preload" as="image" type="image/avif" media={mobileHeroMedia}
+        imageSrcSet={mobilePoolSrcSet} imageSizes="100vw" fetchPriority="high" />
+      <link rel="preload" as="image" media="(width > 600px)" href={poolImage.src}
+        imageSrcSet={poolImage.srcSet} imageSizes={poolImage.sizes} fetchPriority="high" />
       <div className="hero-slides">
         {slides.map((slide, i) => (
           <div
@@ -98,18 +112,22 @@ export default function HeroCarousel({ children }: { children: ReactNode }) {
             aria-roledescription="slide"
             aria-label={i + 1 + " of " + slides.length + ": " + slide.label}
           >
-            {(ready.includes(i) || index === i) && (
+            {i === 0 ? (
+              <picture>
+                <source type="image/avif" media={mobileHeroMedia} srcSet={mobilePoolSrcSet} sizes="100vw" />
+                {/* next/image supplies the desktop and fallback attributes above. */}
+                <img {...poolImage} alt={slide.alt} onLoad={() => setPrimaryLoaded(true)} />
+              </picture>
+            ) : (ready.includes(i) || index === i) && (
               <Image
                 src={slide.src}
                 alt={slide.alt}
                 width={slide.width}
                 height={slide.height}
                 sizes="100vw"
-                priority={i === 0}
-                fetchPriority={i === 0 ? "high" : "low"}
-                loading={i === 0 ? undefined : "lazy"}
+                fetchPriority="low"
+                loading="lazy"
                 className="hero-photo"
-                onLoad={i === 0 ? () => setPrimaryLoaded(true) : undefined}
               />
             )}
           </div>

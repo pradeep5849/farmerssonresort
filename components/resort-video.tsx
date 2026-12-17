@@ -1,8 +1,9 @@
 import video from "@/lib/video.json";
-export default function ResortVideo() {
+export default function ResortVideo({ lazy = false }: { lazy?: boolean }) {
   return (
     <div className="media-video">
       <video
+        {...(lazy ? { loading: "lazy" } : {})}
         controls
         playsInline
         preload="none"

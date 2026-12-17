@@ -507,7 +507,7 @@ export function Location({ showVideo = false }: { showVideo?: boolean }) {
   return (
     <section id="location" className="location section-pad">
       <div className="editorial-pair">
-        {showVideo ? <ResortVideo /> : <Photo name="resort-garden-walkway" />}
+        {showVideo ? <ResortVideo lazy /> : <Photo name="resort-garden-walkway" />}
         <div>
           <span className="eyebrow">A LITTLE OFF THE EVERYDAY</span>
           <h2>
