@@ -89,7 +89,7 @@ export default function Home() {
         </Link>
       </section>
       <Reviews />
-      <Location />
+      <Location showVideo />
       <Contact />
     </>
   );
