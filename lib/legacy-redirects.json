@@ -43,9 +43,9 @@
   },
   {
     "source": "/accommodation-slider",
-    "destination": "/accommodation/",
+    "destination": "/gallery-pinterest/",
     "permanent": true,
-    "reason": "Legacy page alias or inherited theme/commerce page; use verified equivalent"
+    "reason": "Existing photo gallery preserves photo-tour intent and links to stays."
   },
   {
     "source": "/accommodation-side-filter",
@@ -253,9 +253,9 @@
   },
   {
     "source": "/accommodation/classic-tent",
-    "destination": "/accommodation/",
+    "destination": "/accommodation/#alpine-tents",
     "permanent": true,
-    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+    "reason": "Verified camping option; old Classic Tent inventory unconfirmed."
   },
   {
     "source": "/accommodation/comfortable-tent",
@@ -277,15 +277,15 @@
   },
   {
     "source": "/accommodation/family-cabins",
-    "destination": "/accommodation/",
+    "destination": "/accommodation/#bamboo-cabins",
     "permanent": true,
-    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+    "reason": "Verified cabin option; old family capacity and inventory unconfirmed."
   },
   {
     "source": "/accommodation/family-tent",
-    "destination": "/accommodation/",
+    "destination": "/accommodation/#army-tents",
     "permanent": true,
-    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+    "reason": "Verified tent options for groups; old individual inventory remains unconfirmed."
   },
   {
     "source": "/accommodation/geo-dome-tents",
@@ -295,9 +295,9 @@
   },
   {
     "source": "/accommodation/glamping-tent",
-    "destination": "/accommodation/",
+    "destination": "/accommodation/#alpine-tents",
     "permanent": true,
-    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+    "reason": "Closest confirmed tent stay; the resort does not advertise unverified glamping inventory."
   },
   {
     "source": "/accommodation/isolate-cabin",
@@ -355,9 +355,9 @@
   },
   {
     "source": "/accommodation/small-cabin-wood",
-    "destination": "/accommodation/",
+    "destination": "/accommodation/#pinewood-cottages",
     "permanent": true,
-    "reason": "Inherited theme listing/taxonomy; no verified resort offer at this URL"
+    "reason": "Verified wood-built stay; old listing remains unconfirmed."
   },
   {
     "source": "/accommodation/small-cabin",
@@ -958,5 +958,41 @@
     "destination": "/images/hero/bamboo.webp",
     "permanent": true,
     "reason": "Original WordPress branding/homepage image now served locally"
+  },
+  {
+    "source": "/aboutus",
+    "destination": "/about-us/",
+    "permanent": true,
+    "reason": "Historical Ads sitelink with an About intent."
+  },
+  {
+    "source": "/blog",
+    "destination": "/blogs/",
+    "permanent": true,
+    "reason": "Historical Ads sitelink for the journal."
+  },
+  {
+    "source": "/tag/manjarabad-fort-entrance",
+    "destination": "/manjarabad-fort-sakleshpur-travel-guide-2026/",
+    "permanent": true,
+    "reason": "Empty historical tag. Destination answers entrance, visiting and access questions."
+  },
+  {
+    "source": "/tag/travel",
+    "destination": "/blogs/",
+    "permanent": true,
+    "reason": "Empty historical travel tag. Journal is the relevant destination."
+  },
+  {
+    "source": "/tag/cabin",
+    "destination": "/accommodation/#bamboo-cabins",
+    "permanent": true,
+    "reason": "Empty cabin tag. Destination shows verified cabin options."
+  },
+  {
+    "source": "/tag/tent",
+    "destination": "/accommodation/#alpine-tents",
+    "permanent": true,
+    "reason": "Empty tent tag. Destination shows verified camping options."
   }
 ]

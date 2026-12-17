@@ -1,26 +1,36 @@
 export type EnquiryIntent = "stay" | "day_outing" | "group" | "general";
 type EventWindow = Window & { gtag?: (...args: unknown[]) => void };
+
+function analytics() {
+  try {
+    if (window.localStorage.getItem("fsr-analytics-consent") !== "granted") return;
+    return (window as EventWindow).gtag;
+  } catch {
+    return;
+  }
+}
+
 export function trackEnquiry(
   kind: "phone" | "whatsapp" | "email",
   placement: string,
   intent: EnquiryIntent = "general",
 ) {
-  let allowed = false;
-  try {
-    allowed =
-      window.localStorage.getItem("fsr-analytics-consent") === "granted";
-  } catch {
-    return;
-  }
-  if (!allowed) return;
-  const w = window as EventWindow;
-  // Contact intent only: never send selected dates, guest counts or message text.
-  w.gtag?.("event", "booking_enquiry_click", {
+  analytics()?.("event", "booking_enquiry_click", {
     contact_method: kind,
     placement,
     enquiry_type: intent,
   });
+}
+
+export function trackEmailEnquiry(kind: "message" | "callback") {
+  const track = analytics();
+  track?.("event", kind === "message" ? "generate_lead" : "email_reply_request", {
+    contact_method: "email_form",
+    placement: "contact",
+  });
   const conversion = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
-  if (conversion && /^AW-\d+\/[\w-]+$/.test(conversion))
-    w.gtag?.("event", "conversion", { send_to: conversion });
+  if (kind === "message" && window.location.hostname === "farmerssonresort.com" &&
+      conversion && /^AW-\d+\/[\w-]+$/.test(conversion)) {
+    track?.("event", "conversion", { send_to: conversion });
+  }
 }

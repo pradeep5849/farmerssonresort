@@ -7,16 +7,18 @@ const label = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
 const adsId =
   label && /^AW-\d+\/[\w-]+$/.test(label) ? label.split("/")[0] : undefined;
 const tagId = id || adsId;
-export default function Analytics() {
+export default function Analytics({ launchEnabled }: { launchEnabled: boolean }) {
+  const [primaryHost, setPrimaryHost] = useState(false);
   const [consent, setConsent] = useState<string | null>(null);
   useEffect(() => {
+    setPrimaryHost(window.location.hostname === "farmerssonresort.com");
     try {
       setConsent(localStorage.getItem("fsr-analytics-consent"));
     } catch {
       setConsent("denied");
     }
   }, []);
-  if (!tagId) return null;
+  if (!tagId || !launchEnabled || !primaryHost) return null;
   function choose(value: string) {
     try {
       localStorage.setItem("fsr-analytics-consent", value);
@@ -43,7 +45,7 @@ export default function Analytics() {
         <aside className="consent" aria-label="Analytics preference">
           <p>
             Allow optional Google Analytics and Ads measurement for visits and
-            booking enquiry clicks? No booking details are sent.
+            enquiry activity? No booking or contact details are sent.
           </p>
           <button onClick={() => choose("granted")}>Allow analytics</button>
           <button onClick={() => choose("denied")}>No thanks</button>

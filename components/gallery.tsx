@@ -58,13 +58,13 @@ export default function Gallery() {
           >
             <Image
               src={m.src}
-              loading={i < 3 ? "eager" : "lazy"}
+              loading={i === 0 ? "eager" : "lazy"}
               fetchPriority={i === 0 ? "high" : "auto"}
               alt=""
               aria-hidden="true"
               width={m.width}
               height={m.height}
-              sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw"
+              sizes="(max-width: 600px) 88vw, (max-width: 850px) 43vw, 29vw"
             />
             <span>{m.alt}</span>
           </button>

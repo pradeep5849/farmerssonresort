@@ -1,3 +1,5 @@
+import EmailEnquiryForms from "@/components/email-enquiry-forms";
+import { publicAssetOrigin, searchMetadata } from "@/lib/search-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -143,30 +145,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = pages[slug] || posts.find((p) => p.slug === slug);
   if (!p) return {};
-  const description = p.description;
-  return {
-    title:
-      "seoTitle" in p ? { absolute: p.seoTitle } : p.searchTitle || p.title,
-    description,
-    alternates: { canonical: `/${slug}/` },
-    openGraph: {
-      title: "searchTitle" in p ? p.searchTitle || p.title : p.title,
-      description,
-      url: `/${slug}/`,
-      ...("image" in p && p.image
-        ? {
-            images: [
-              {
-                url: p.image.src,
-                width: p.image.width,
-                height: p.image.height,
-                alt: p.image.alt,
-              },
-            ],
-          }
-        : {}),
-    },
-  };
+  const fallbackTitle = "seoTitle" in p
+    ? p.seoTitle
+    : `${p.searchTitle || p.title} | Farmers Son Resort`;
+  return searchMetadata(
+    `/${slug}/`,
+    fallbackTitle,
+    p.description,
+    "image" in p ? p.image : undefined,
+  );
 }
 export default async function Page({
   params,
@@ -184,7 +171,7 @@ export default async function Page({
       headline: p.title,
       datePublished: p.publishedAt,
       dateModified: p.modifiedAt,
-      ...(p.image ? { image: siteUrl + p.image.src } : {}),
+      ...(p.image ? { image: publicAssetOrigin + p.image.src } : {}),
       mainEntityOfPage: `${siteUrl}/${p.slug}/`,
       publisher: { "@type": "Organization", name: "Farmers Son Resort" },
     };
@@ -342,6 +329,9 @@ export default async function Page({
       {slug === "contact-us" && (
         <>
           <Contact />
+          {process.env.NEXT_PUBLIC_ENQUIRY_TURNSTILE_SITE_KEY && (
+            <EmailEnquiryForms siteKey={process.env.NEXT_PUBLIC_ENQUIRY_TURNSTILE_SITE_KEY} />
+          )}
           <Location />
         </>
       )}
@@ -470,19 +460,26 @@ export default async function Page({
           <p>
             The enquiry planner opens WhatsApp with your visit type, selected
             dates, adult and child counts, stay preference and optional group
-            category. It does not submit or store an enquiry on this website.
+            category. The WhatsApp planner opens a draft on your device.
             WhatsApp, your phone provider and email service handle messages
             under their own policies. The resort handles any information you
             send directly to arrange your visit.
+          </p>
+          <p>
+            When the email forms are available, we collect the email address
+            and any name and message you provide so the resort can reply. The
+            forms use Cloudflare Turnstile to prevent abuse and Resend to send
+            the enquiry to the resort. Email form details are kept out of
+            analytics.
           </p>
           <h2>Optional analytics</h2>
           <p>
             When configured, Google Analytics and Ads measurement load only
             after you allow analytics. With consent, the site records visits and
             clicks on booking contact links, including the contact method,
-            placement and stay/day/group enquiry intent. An enquiry click is not
-            a confirmed booking. Your enquiry text and form selections are not
-            included in those events.
+            placement and stay/day/group enquiry intent. Successful email
+            submissions are measured separately. Your contact details, enquiry
+            text and form selections are not included in those events.
           </p>
           <p>
             Your analytics choice is stored in this browser. Use the analytics

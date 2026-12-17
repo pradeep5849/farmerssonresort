@@ -29,14 +29,15 @@ export default function HeroCarousel({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => {
     if (!primaryLoaded || !playing) return;
-    const warm = () => setReady(slides.map((_, i) => i));
+    const next = (index + 1) % slides.length;
+    const warm = () => setReady((loaded) => loaded.includes(next) ? loaded : [...loaded, next]);
     if (typeof window.requestIdleCallback === "function") {
       const task = window.requestIdleCallback(warm, { timeout: 2000 });
       return () => window.cancelIdleCallback(task);
     }
     const task = window.setTimeout(warm, 1000);
     return () => window.clearTimeout(task);
-  }, [primaryLoaded, playing]);
+  }, [index, primaryLoaded, playing]);
   const rotating = playing && !hovered && !focused && visible;
   useEffect(() => {
     if (!rotating) return;
@@ -47,8 +48,10 @@ export default function HeroCarousel({ children }: { children: ReactNode }) {
     return () => window.clearInterval(timer);
   }, [rotating]);
   function move(next: number) {
+    const target = (next + slides.length) % slides.length;
+    setReady((loaded) => loaded.includes(target) ? loaded : [...loaded, target]);
     setPlaying(false);
-    setIndex((next + slides.length) % slides.length);
+    setIndex(target);
   }
   return (
     <section

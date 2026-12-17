@@ -17,6 +17,9 @@ const posts = JSON.parse(await readFile("lib/posts.json", "utf8"));
 const mediaFamilies = JSON.parse(
   await readFile("lib/legacy-media-families.json", "utf8"),
 );
+const sourceSitemap = JSON.parse(await readFile("docs/wordpress-sitemap-coverage.json", "utf8"));
+const gapDecisions = JSON.parse(await readFile("docs/migration-gap-decisions.json", "utf8"));
+const verifiedMetadata = JSON.parse(await readFile("lib/migration-metadata.json", "utf8"));
 const indexable = process.env.SITE_INDEXABLE === "true";
 const origin = "http://127.0.0.1:3217";
 const server = spawn(
@@ -109,6 +112,32 @@ try {
       normalize(new URL(rule.destination, origin).pathname),
     );
   });
+  assert.equal(new Set(sourceSitemap).size, 193);
+  await batch(sourceSitemap, async (path) => {
+    const { response } = await target(path);
+    assert.equal(response.status, 200, `WordPress sitemap URL resolves: ${path}`);
+  });
+  assert.equal(Object.keys(gapDecisions.historical404s).length, 35);
+  await batch(Object.entries(gapDecisions.historical404s), async ([path, entry]) => {
+    const first = await request(path);
+    assert.equal(first.status, Number(entry.decision), `Historical decision for ${path}`);
+    if (entry.destination)
+      assert.equal((await target(path)).response.status, 200, `Historical destination: ${path}`);
+  });
+  assert.equal(gapDecisions.seoPairs.length, 38);
+  await batch(Object.entries(verifiedMetadata), async ([path, pair]) => {
+    const html = await (await request(path)).text();
+    const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
+    assert.ok(html.includes(`<title>${escape(pair.title)}</title>`), `Approved title: ${path}`);
+    assert.ok(html.includes(`name="description" content="${escape(pair.description)}"`), `Approved description: ${path}`);
+    assert.ok(html.includes('property="og:image"'), `Share image: ${path}`);
+  });
+  for (const path of ["/aboutus", "/blog/"]) {
+    const { response, url } = await target(`${path}?utm_source=migration&gclid=test&gbraid=a&wbraid=b`);
+    assert.equal(response.status, 200);
+    assert.equal(url.pathname, path === "/aboutus" ? "/about-us/" : "/blogs/");
+    for (const key of ["utm_source", "gclid", "gbraid", "wbraid"]) assert.ok(url.searchParams.has(key));
+  }
   // Use node:http here: fetch rewrites the Host header from the request URL.
   const www = await new Promise((resolve, reject) => {
     const req = httpRequest(

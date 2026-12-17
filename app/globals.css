@@ -2403,3 +2403,30 @@ tbody tr:nth-child(even) {
 .journal-booking .btn {
   text-decoration: none;
 }
+
+.email-enquiry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 325px), 1fr));
+  gap: 24px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.email-enquiry label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.email-enquiry input, .email-enquiry textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+}
+
+.email-enquiry [hidden] {
+  display: none;
+}
+
+.email-enquiry button:disabled {
+  opacity: 0.65;
+}
