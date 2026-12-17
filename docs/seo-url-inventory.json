@@ -90,7 +90,7 @@
   {
     "path": "/accommodation-slider/",
     "result": "permanent redirect",
-    "destination": "/accommodation/",
+    "destination": "/gallery-pinterest/",
     "legacyTitle": "Resorts in Sakleshpur | Homestays in Sakleshpur | Hotels in Sakleshpur | Budget Resorts Hassan | All Inclusive Resort Sakleshpur, Hassan - farmerssonresort",
     "legacyDescription": "Book the best resorts and hotels in Sakleshpur and Hassan. Farmer's Son Resorts & Adventure Sports aims at providing a onestop getaway camping site in Sakleshpur and Hassan.",
     "legacyStatus": 200
@@ -226,7 +226,7 @@
   {
     "path": "/accommodation/classic-tent/",
     "result": "permanent redirect",
-    "destination": "/accommodation/",
+    "destination": "/accommodation/#alpine-tents",
     "legacyTitle": "Classic Tent - farmerssonresortbeddingsairconcribbed_singledouble_bedgaskettleplate_cutlerysinkfridgetowelshair_dryeressentialstolietshowersink_bathtoolsbicyclesun_shadegarder_fursunlogerbarbequetrailerfridgeparkingpet_friendlywifidouble_bedtoolspowertap_waterglamppet_friendlyshowerwifi",
     "legacyDescription": "",
     "legacyStatus": 200
@@ -258,7 +258,7 @@
   {
     "path": "/accommodation/family-cabins/",
     "result": "permanent redirect",
-    "destination": "/accommodation/",
+    "destination": "/accommodation/#bamboo-cabins",
     "legacyTitle": "Family Cabin - farmerssonresortbeddingsairconcribbed_singledouble_bedgaskettleplate_cutlerysinkfridgetowelshair_dryeressentialstolietshowersink_bathtoolsbicyclesun_shadegarder_fursunlogerbarbequeairconbarbequetowelssink_bathbeddingsbicyclepet_friendlyshowerwifitrailer",
     "legacyDescription": "",
     "legacyStatus": 200
@@ -266,7 +266,7 @@
   {
     "path": "/accommodation/family-tent/",
     "result": "permanent redirect",
-    "destination": "/accommodation/",
+    "destination": "/accommodation/#army-tents",
     "legacyTitle": "Family Tent - farmerssonresortbeddingsairconcribbed_singledouble_bedgaskettleplate_cutlerysinkfridgetowelshair_dryeressentialstolietshowersink_bathtoolsbicyclesun_shadegarder_fursunlogerbarbequeairconbarbequetowelssink_bathcamperbed_singlegarder_furfirst_aidparkingpowertoolssun_shadeaccess",
     "legacyDescription": "",
     "legacyStatus": 200
@@ -282,7 +282,7 @@
   {
     "path": "/accommodation/glamping-tent/",
     "result": "permanent redirect",
-    "destination": "/accommodation/",
+    "destination": "/accommodation/#alpine-tents",
     "legacyTitle": "Glamping Tent - farmerssonresortbeddingsairconcribbed_singledouble_bedgaskettleplate_cutlerysinkfridgetowelshair_dryeressentialstolietshowersink_bathtoolsbicyclesun_shadegarder_fursunlogerbarbequeairconpowerdouble_bedparkingairconbarbequetowelssink_bath",
     "legacyDescription": "",
     "legacyStatus": 200
@@ -362,7 +362,7 @@
   {
     "path": "/accommodation/small-cabin-wood/",
     "result": "permanent redirect",
-    "destination": "/accommodation/",
+    "destination": "/accommodation/#pinewood-cottages",
     "legacyTitle": "Small Cabin Wood - farmerssonresortbeddingsairconcribbed_singledouble_bedgaskettleplate_cutlerysinkfridgetowelshair_dryeressentialstolietshowersink_bathtoolsbicyclesun_shadegarder_fursunlogerbarbequepet_friendlyrestoranpowertolietairconbarbequetowelssink_bathbeddingsbicycle",
     "legacyDescription": "",
     "legacyStatus": 200

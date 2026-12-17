@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search-metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -23,12 +24,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const a = await getArchive(params);
   if (!a) return {};
-  return {
-    title: `${a.title}${a.page > 1 ? ` · Page ${a.page}` : ""}`,
-    description: a.description,
-    alternates: { canonical: a.path },
-    openGraph: { title: a.title, url: a.path, description: a.description },
-  };
+  const label = a.title === "Digital Nomad"
+    ? a.kind === "tag" ? "Digital Nomad topic" : "Digital Nomad articles"
+    : a.title;
+  return searchMetadata(
+    a.path,
+    `${label}${a.page > 1 ? ` · Page ${a.page}` : ""} | Farmers Son Resort`,
+    a.description,
+  );
 }
 export default async function Archive({
   params,

@@ -1,0 +1,555 @@
+{
+  "seoPairs": [
+    {
+      "path": "/",
+      "title": "Farmers Son Resort in Sakleshpur | Stays & Adventure",
+      "description": "Explore stays, outdoor activities and tariffs at Farmers Son Resort in Sakleshpur. Enquire directly about availability for your dates.",
+      "decision": "use approved pair",
+      "nextTitle": "Farmers Son Resort in Sakleshpur | Stays & Adventure",
+      "nextDescription": "Explore stays, outdoor activities and tariffs at Farmers Son Resort in Sakleshpur. Enquire directly about availability for your dates."
+    },
+    {
+      "path": "/activity-tariffs/",
+      "title": "Activities & Tariffs in Sakleshpur | Farmers Son Resort",
+      "description": "Compare adventure activities and current tariffs at Farmers Son Resort in Sakleshpur. Ask about rates and what your package includes.",
+      "decision": "adapt to verified Next.js offer",
+      "nextTitle": "Activities & Tariffs in Sakleshpur | Farmers Son Resort",
+      "nextDescription": "Compare adventure activities, swimming, day outings and current tariffs at Farmers Son Resort. Ask what your package includes."
+    },
+    {
+      "path": "/contact-us/",
+      "title": "Contact & Directions | Farmers Son Resort, Sakleshpur",
+      "description": "Find directions and contact details for Farmers Son Resort. Enquire about accommodation, rates and activities for your Sakleshpur trip.",
+      "decision": "adapt to verified Next.js offer",
+      "nextTitle": "Contact & Directions in Sakleshpur | Farmers Son Resort",
+      "nextDescription": "Find directions and contact Farmers Son Resort in Sakleshpur. Enquire about stays, tariffs, activities and group availability."
+    },
+    {
+      "path": "/about-us/",
+      "title": "Budget Adventure Stay in Sakleshpur | Farmers Son Resort",
+      "description": "Explore Farmers Son Resort in Sakleshpur for budget stays, local food and outdoor adventures. Compare stay options and enquire about rates.",
+      "decision": "use approved pair",
+      "nextTitle": "Budget Adventure Stay in Sakleshpur | Farmers Son Resort",
+      "nextDescription": "Explore Farmers Son Resort in Sakleshpur for budget stays, local food and outdoor adventures. Compare stay options and enquire about rates."
+    },
+    {
+      "path": "/gallery-pinterest/",
+      "title": "Stays & Activities Photo Gallery | Farmers Son Resort",
+      "description": "See photos of accommodation, activities and events at Farmers Son Resort in Sakleshpur, then explore options for your visit.",
+      "decision": "use approved pair",
+      "nextTitle": "Stays & Activities Photo Gallery | Farmers Son Resort",
+      "nextDescription": "See photos of accommodation, activities and events at Farmers Son Resort in Sakleshpur, then explore options for your visit."
+    },
+    {
+      "path": "/faq-page/",
+      "title": "Farmers Son Resort FAQs | Plan Your Sakleshpur Visit",
+      "description": "Find answers about visiting Farmers Son Resort in Sakleshpur. Contact the resort if you need help planning your stay or activities.",
+      "decision": "use approved pair",
+      "nextTitle": "Farmers Son Resort FAQs | Plan Your Sakleshpur Visit",
+      "nextDescription": "Find answers about visiting Farmers Son Resort in Sakleshpur. Contact the resort if you need help planning your stay or activities."
+    },
+    {
+      "path": "/accommodation-slider/",
+      "title": "Accommodation Photo Tour | Farmers Son Resort",
+      "description": "Browse photos of the accommodation listed at Farmers Son Resort in Sakleshpur, then open each stay for details and availability enquiries.",
+      "decision": "redirect",
+      "destination": "/gallery-pinterest/",
+      "evidence": "Existing photo gallery preserves photo-tour intent and links to stays."
+    },
+    {
+      "path": "/accommodation/",
+      "title": "Sakleshpur Accommodation | Farmers Son Resort",
+      "description": "Compare tents, cabins, campers and other stays listed at Farmers Son Resort. Ask about availability and find the right option for your Sakleshpur trip.",
+      "decision": "adapt to verified Next.js offer",
+      "nextTitle": "Cottages & Camping in Sakleshpur | Farmers Son Resort",
+      "nextDescription": "Compare cottages, cabins, dormitory stays and camping at Farmers Son Resort in Sakleshpur. Check current tariffs and enquire about availability."
+    },
+    {
+      "path": "/accommodation/family-tent/",
+      "title": "Family Tent in Sakleshpur | Farmers Son Resort",
+      "description": "Explore the Family Tent at Farmers Son Resort. Ask the resort about capacity, rates and availability for your family's Sakleshpur visit.",
+      "decision": "redirect",
+      "destination": "/accommodation/#army-tents",
+      "evidence": "Verified tent options for groups; old individual inventory remains unconfirmed."
+    },
+    {
+      "path": "/accommodation/family-cabins/",
+      "title": "Family Cabin in Sakleshpur | Farmers Son Resort",
+      "description": "View the Family Cabin listing at Farmers Son Resort in Sakleshpur. Check the photos and ask the resort about occupancy and available dates.",
+      "decision": "redirect",
+      "destination": "/accommodation/#bamboo-cabins",
+      "evidence": "Verified cabin option; old family capacity and inventory unconfirmed."
+    },
+    {
+      "path": "/accommodation/glamping-tent/",
+      "title": "Glamping Tent in Sakleshpur | Farmers Son Resort",
+      "description": "Considering a glamping stay in Sakleshpur? View the Glamping Tent at Farmers Son Resort and ask about available dates and what is included.",
+      "decision": "redirect",
+      "destination": "/accommodation/#alpine-tents",
+      "evidence": "Closest confirmed tent stay; the resort does not advertise unverified glamping inventory."
+    },
+    {
+      "path": "/accommodation/tree-house/",
+      "title": "Tree House in Sakleshpur | Farmers Son Resort",
+      "description": "Take a look at the Tree House listing at Farmers Son Resort. Ask about rates and availability if you're planning a tree house stay in Sakleshpur.",
+      "decision": "redirect",
+      "destination": "/accommodation/",
+      "evidence": "Old listing uses demo copy. No verified current equivalent or proven demand in the available snapshots. Review with owner and Search Console/backlinks."
+    },
+    {
+      "path": "/accommodation/bell-glamp-exclusive/",
+      "title": "Bell Glamp Exclusive | Farmers Son Resort, Sakleshpur",
+      "description": "Browse the Bell Glamp Exclusive listing at Farmers Son Resort and ask how it differs from the other bell tents, along with current rates and dates.",
+      "decision": "redirect",
+      "destination": "/accommodation/",
+      "evidence": "Old listing uses demo copy. No verified current equivalent or proven demand in the available snapshots. Review with owner and Search Console/backlinks."
+    },
+    {
+      "path": "/accommodation/bell-glamp-one/",
+      "title": "Bell Glamp One | Farmers Son Resort, Sakleshpur",
+      "description": "See the Bell Glamp One listing at Farmers Son Resort. Enquire about this Sakleshpur glamping option and ask what is included for your dates.",
+      "decision": "redirect",
+      "destination": "/accommodation/",
+      "evidence": "Old listing uses demo copy. No verified current equivalent or proven demand in the available snapshots. Review with owner and Search Console/backlinks."
+    },
+    {
+      "path": "/accommodation/camper-trailer/",
+      "title": "Camper Trailer Stay | Farmers Son Resort, Sakleshpur",
+      "description": "Review the Camper Trailer at Farmers Son Resort, compare it with other Sakleshpur stays and enquire about rates for your dates.",
+      "decision": "redirect",
+      "destination": "/accommodation/",
+      "evidence": "Old listing uses demo copy. No verified current equivalent or proven demand in the available snapshots. Review with owner and Search Console/backlinks."
+    },
+    {
+      "path": "/accommodation/classic-tent/",
+      "title": "Classic Tent in Sakleshpur | Farmers Son Resort",
+      "description": "See the Classic Tent listing at Farmers Son Resort and enquire about rates, inclusions and available dates for your Sakleshpur tent stay.",
+      "decision": "redirect",
+      "destination": "/accommodation/#alpine-tents",
+      "evidence": "Verified camping option; old Classic Tent inventory unconfirmed."
+    },
+    {
+      "path": "/accommodation/compact-camper/",
+      "title": "Compact Camper Stay | Farmers Son Resort, Sakleshpur",
+      "description": "Explore the Compact Camper listing at Farmers Son Resort in Sakleshpur. Contact the resort to check available dates and stay inclusions.",
+      "decision": "redirect",
+      "destination": "/accommodation/",
+      "evidence": "Old listing uses demo copy. No verified current equivalent or proven demand in the available snapshots. Review with owner and Search Console/backlinks."
+    },
+    {
+      "path": "/accommodation/geo-dome-tents/",
+      "title": "Geo-Dome Tents in Sakleshpur | Farmers Son Resort",
+      "description": "Discover the Geo-Dome Tents listed at Farmers Son Resort in Sakleshpur. View the stay photos and ask the resort for dates and package details.",
+      "decision": "redirect",
+      "destination": "/accommodation/",
+      "evidence": "Old listing uses demo copy. No verified current equivalent or proven demand in the available snapshots. Review with owner and Search Console/backlinks."
+    },
+    {
+      "path": "/accommodation/small-cabin-wood/",
+      "title": "Small Wood Cabin Stay | Farmers Son Resort",
+      "description": "See the Small Cabin Wood listing at Farmers Son Resort in Sakleshpur. Ask about availability and compare it with other cabin options.",
+      "decision": "redirect",
+      "destination": "/accommodation/#pinewood-cottages",
+      "evidence": "Verified wood-built stay; old listing remains unconfirmed."
+    },
+    {
+      "path": "/blogs/",
+      "title": "Sakleshpur Travel Guides | Farmers Son Resort",
+      "description": "Plan a trip to Sakleshpur with guides to nearby forts, viewpoints, temples and waterfalls.",
+      "decision": "use approved pair",
+      "nextTitle": "Sakleshpur Travel Guides | Farmers Son Resort",
+      "nextDescription": "Plan a trip to Sakleshpur with guides to nearby forts, viewpoints, temples and waterfalls."
+    },
+    {
+      "path": "/mankanahalli-ridge-point-sakleshpur-travel-guide/",
+      "title": "Mankanahalli Ridge Point, Sakleshpur | Visitor Guide",
+      "description": "Learn about Mankanahalli Ridge Point, its watershed setting and what to check before heading to the viewpoint.",
+      "decision": "use approved pair",
+      "nextTitle": "Mankanahalli Ridge Point, Sakleshpur | Visitor Guide",
+      "nextDescription": "Learn about Mankanahalli Ridge Point, its watershed setting and what to check before heading to the viewpoint."
+    },
+    {
+      "path": "/top-tourist-places-near-sakleshpur-weekend-getaway/",
+      "title": "Places to Visit Near Sakleshpur | Weekend Guide",
+      "description": "Plan a Sakleshpur weekend with nearby forts, waterfalls and viewpoints, and find ideas for where to stay.",
+      "decision": "use approved pair",
+      "nextTitle": "Places to Visit Near Sakleshpur | Weekend Guide",
+      "nextDescription": "Plan a Sakleshpur weekend with nearby forts, waterfalls and viewpoints, and find ideas for where to stay."
+    },
+    {
+      "path": "/hosahalli-gudda/",
+      "title": "Hosahalli Gudda Trek Near Sakleshpur | Visitor Guide",
+      "description": "Discover Hosahalli Gudda near Sakleshpur and what to check about access and trail conditions before visiting the viewpoint.",
+      "decision": "use approved pair",
+      "nextTitle": "Hosahalli Gudda Trek Near Sakleshpur | Visitor Guide",
+      "nextDescription": "Discover Hosahalli Gudda near Sakleshpur and what to check about access and trail conditions before visiting the viewpoint."
+    },
+    {
+      "path": "/wind-mill-temple-mavanur-malleshwara-temple/",
+      "title": "Mavanur Malleshwara Temple | Hassan Windmill Temple",
+      "description": "Learn about the Windmill Temple at Mavanur and how to include the hilltop temple in a trip around Hassan.",
+      "decision": "use approved pair",
+      "nextTitle": "Mavanur Malleshwara Temple | Hassan Windmill Temple",
+      "nextDescription": "Learn about the Windmill Temple at Mavanur and how to include the hilltop temple in a trip around Hassan."
+    },
+    {
+      "path": "/betta-bhairaveshwara-temple-sakleshpur/",
+      "title": "Betta Bhairaveshwara Temple, Sakleshpur | Visitor Guide",
+      "description": "Explore the hilltop Betta Bhairaveshwara Temple near Sakleshpur and plan a visit through the surrounding Western Ghats.",
+      "decision": "use approved pair",
+      "nextTitle": "Betta Bhairaveshwara Temple, Sakleshpur | Visitor Guide",
+      "nextDescription": "Explore the hilltop Betta Bhairaveshwara Temple near Sakleshpur and plan a visit through the surrounding Western Ghats."
+    },
+    {
+      "path": "/hasanamba-temple/",
+      "title": "Hasanamba Temple, Hassan | Visitor Guide",
+      "description": "Learn about Hasanamba Temple in Hassan and what to verify about opening dates before you travel.",
+      "decision": "use approved pair",
+      "nextTitle": "Hasanamba Temple, Hassan | Visitor Guide",
+      "nextDescription": "Learn about Hasanamba Temple in Hassan and what to verify about opening dates before you travel."
+    },
+    {
+      "path": "/mookana-mane-abbi-falls/",
+      "title": "Mookana Mane Abbi Falls | Sakleshpur Visitor Guide",
+      "description": "Plan a visit to Mookana Mane Abbi Falls near Sakleshpur and check access and seasonal conditions before travelling.",
+      "decision": "use approved pair",
+      "nextTitle": "Mookana Mane Abbi Falls | Sakleshpur Visitor Guide",
+      "nextDescription": "Plan a visit to Mookana Mane Abbi Falls near Sakleshpur and check access and seasonal conditions before travelling."
+    },
+    {
+      "path": "/maga-thinda-marayana-betta-parvathamma-betta/",
+      "title": "Parvathamma Betta Trek | Sakleshpur Area Guide",
+      "description": "Discover Parvathamma Betta, also called Maga Thinda Marayana Betta, and learn about its hilltop temple and views.",
+      "decision": "use approved pair",
+      "nextTitle": "Parvathamma Betta Trek | Sakleshpur Area Guide",
+      "nextDescription": "Discover Parvathamma Betta, also called Maga Thinda Marayana Betta, and learn about its hilltop temple and views."
+    },
+    {
+      "path": "/yagachi-dam/",
+      "title": "Yagachi Dam Near Belur | Visitor Guide",
+      "description": "Learn about Yagachi Dam near Belur and how to include it in a day trip around Hassan.",
+      "decision": "use approved pair",
+      "nextTitle": "Yagachi Dam Near Belur | Visitor Guide",
+      "nextDescription": "Learn about Yagachi Dam near Belur and how to include it in a day trip around Hassan."
+    },
+    {
+      "path": "/halebidu-hoysaleswara-temple/",
+      "title": "Hoysaleswara Temple, Halebidu | Visitor Guide",
+      "description": "Explore Hoysaleswara Temple in Halebidu and plan a heritage stop on a trip through Hassan district.",
+      "decision": "use approved pair",
+      "nextTitle": "Hoysaleswara Temple, Halebidu | Visitor Guide",
+      "nextDescription": "Explore Hoysaleswara Temple in Halebidu and plan a heritage stop on a trip through Hassan district."
+    },
+    {
+      "path": "/belur-sri-chennakeshava-temple/",
+      "title": "Chennakeshava Temple, Belur | Visitor Guide",
+      "description": "Discover Chennakeshava Temple in Belur and plan a visit to one of the region’s Hoysala heritage sites.",
+      "decision": "use approved pair",
+      "nextTitle": "Chennakeshava Temple, Belur | Visitor Guide",
+      "nextDescription": "Discover Chennakeshava Temple in Belur and plan a visit to one of the region’s Hoysala heritage sites."
+    },
+    {
+      "path": "/gorur-dam/",
+      "title": "Gorur Dam & Hemavathi Reservoir | Visitor Guide",
+      "description": "Find out where Gorur Dam is and how to include the Hemavathi Reservoir in a trip around Hassan.",
+      "decision": "use approved pair",
+      "nextTitle": "Gorur Dam & Hemavathi Reservoir | Visitor Guide",
+      "nextDescription": "Find out where Gorur Dam is and how to include the Hemavathi Reservoir in a trip around Hassan."
+    },
+    {
+      "path": "/shravanabelagola-temple-detour-bangalore-sakleshpur/",
+      "title": "Bengaluru to Sakleshpur via Shravanabelagola",
+      "description": "Plan a Shravanabelagola detour on your Bengaluru-to-Sakleshpur drive and link it with a visit to the heritage site.",
+      "decision": "use approved pair",
+      "nextTitle": "Bengaluru to Sakleshpur via Shravanabelagola",
+      "nextDescription": "Plan a Shravanabelagola detour on your Bengaluru-to-Sakleshpur drive and link it with a visit to the heritage site."
+    },
+    {
+      "path": "/resort-in-sakleshpur-travel-guide/",
+      "title": "Bisle Ghat Scenic Drive | Sakleshpur Travel Guide",
+      "description": "Plan a drive to Bisle Ghat from Sakleshpur or Kukke Subramanya. Explore the viewpoint, forest routes and nearby stops before you travel.",
+      "decision": "use approved pair",
+      "nextTitle": "Bisle Ghat Scenic Drive | Sakleshpur Travel Guide",
+      "nextDescription": "Plan a drive to Bisle Ghat from Sakleshpur or Kukke Subramanya. Explore the viewpoint, forest routes and nearby stops before you travel."
+    },
+    {
+      "path": "/manjarabad-fort-sakleshpur/",
+      "title": "Manjarabad Fort History and Hill Views | Sakleshpur",
+      "description": "Explore Manjarabad Fort’s star-shaped design, history and views over the Western Ghats near Sakleshpur.",
+      "decision": "use approved pair",
+      "nextTitle": "Manjarabad Fort History and Hill Views | Sakleshpur",
+      "nextDescription": "Explore Manjarabad Fort’s star-shaped design, history and views over the Western Ghats near Sakleshpur."
+    },
+    {
+      "path": "/floating-church-shettihalli-hassan-sakleshpur/",
+      "title": "Shettihalli Floating Church | Hassan Travel Guide",
+      "description": "Discover the Shettihalli Floating Church near Hassan, its seasonal reservoir setting and how to include it in a Sakleshpur itinerary.",
+      "decision": "use approved pair",
+      "nextTitle": "Shettihalli Floating Church | Hassan Travel Guide",
+      "nextDescription": "Discover the Shettihalli Floating Church near Hassan, its seasonal reservoir setting and how to include it in a Sakleshpur itinerary."
+    },
+    {
+      "path": "/shettihalli-rosary-church/",
+      "title": "Shettihalli Rosary Church | Hassan Heritage Stop",
+      "description": "Learn about Shettihalli Rosary Church, a historic ruin by the reservoir in Hassan district, and what to verify before visiting.",
+      "decision": "use approved pair",
+      "nextTitle": "Shettihalli Rosary Church | Hassan Heritage Stop",
+      "nextDescription": "Learn about Shettihalli Rosary Church, a historic ruin by the reservoir in Hassan district, and what to verify before visiting."
+    },
+    {
+      "path": "/shravanabelagola/",
+      "title": "Shravanabelagola & Gomateshwara Statue | Visitor Guide",
+      "description": "Plan a visit to Shravanabelagola, home of the Gomateshwara statue, and include it in a Hassan itinerary.",
+      "decision": "use approved pair",
+      "nextTitle": "Shravanabelagola & Gomateshwara Statue | Visitor Guide",
+      "nextDescription": "Plan a visit to Shravanabelagola, home of the Gomateshwara statue, and include it in a Hassan itinerary."
+    }
+  ],
+  "historical404s": {
+    "/amenity/single-bed-1-80x200/page/2/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Thin pagination for generic theme accommodation listings; no verified matching product page.",
+      "sourceWords": 125,
+      "knownHistoricalAnalytics": true
+    },
+    "/category/3d/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/bonus/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/boosters/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/cleaners/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/decoders/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/dvo/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/emulators/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": true
+    },
+    "/category/enablers/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/epic/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": true
+    },
+    "/category/excel/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/finetunes/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/injectors/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/lan/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/licenses/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/makers/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/nodvd/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/patches/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/plugins/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/tables/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/trailers/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/uncategorized/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/unlockers/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": true
+    },
+    "/category/visualizers/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/category/webdl/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/tag/cabin/": {
+      "decision": "308",
+      "destination": "/accommodation/#bamboo-cabins",
+      "reason": "Empty cabin tag. Destination shows verified cabin options.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/tag/caravan/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty tag outside the current sitemap, with no uniquely matching verified destination.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/tag/equipment/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty tag outside the current sitemap, with no uniquely matching verified destination.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/tag/manjarabad-fort-entrance/": {
+      "decision": "308",
+      "destination": "/manjarabad-fort-sakleshpur-travel-guide-2026/",
+      "reason": "Empty historical tag. Destination answers entrance, visiting and access questions.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/tag/nature/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty tag outside the current sitemap, with no uniquely matching verified destination.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/tag/rv/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty tag outside the current sitemap, with no uniquely matching verified destination.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/tag/tent/": {
+      "decision": "308",
+      "destination": "/accommodation/#alpine-tents",
+      "reason": "Empty tent tag. Destination shows verified camping options.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/tag/travel/": {
+      "decision": "308",
+      "destination": "/blogs/",
+      "reason": "Empty historical travel tag. Journal is the relevant destination.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/tag/trx9m2yna6nao2j4/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": false
+    },
+    "/tag/uhlm51c8u0b1wz5u6a/": {
+      "decision": "404",
+      "destination": null,
+      "reason": "Empty WordPress archive outside current sitemap. No relevant public content to migrate.",
+      "sourceWords": 8,
+      "knownHistoricalAnalytics": true
+    }
+  }
+}
