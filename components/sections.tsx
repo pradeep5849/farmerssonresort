@@ -225,7 +225,7 @@ export function StaySection({ full = false }: { full?: boolean }) {
               <BookingLink
                 className="btn btn-gold stay-book"
                 href={whatsapp(
-                  `Hello Farmers Son Resort, I would like to book ${s.name}. Please confirm availability.`,
+                  `Hello Farmers Son Resort, I would like to enquire about ${s.name} at the listed rate of ${stayPrice(s)}. Please confirm availability and the final tariff.`,
                 )}
                 kind="whatsapp"
                 intent="stay"

@@ -29,7 +29,7 @@ import {
   ArticleTopics,
   RelatedArticles,
 } from "@/components/journal";
-import { breadcrumbSchema } from "@/lib/structured-data";
+import { accommodationOffersSchema, breadcrumbSchema } from "@/lib/structured-data";
 import archives from "@/lib/archives.json";
 import faqs from "@/lib/faqs.json";
 import posts from "@/lib/posts.json";
@@ -308,6 +308,12 @@ export default async function Page({
         <>
           <StaySection full />
           <AccommodationComparison />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(accommodationOffersSchema()).replace(/</g, "\\u003c"),
+            }}
+          />
           <BookingFaqs />
           <Contact />
         </>

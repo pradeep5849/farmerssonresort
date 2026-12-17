@@ -9,10 +9,23 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
     ["bamboo-cabins", "₹1,700 / person / day"],
     ["bamboo-dormitory", "₹1,700 / person / day"],
     ["army-tents", "₹1,700 / person / day"],
-    ["alpine-tents", "₹1,575 / person / day"],
+    ["alpine-tents", "₹1,500 / person / day"],
     ["pepper-trail-room", "₹2,000 / person / day"],
   ];
+  const data = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) =>
+    nodes.map((node) => JSON.parse(node.textContent || "{}")),
+  );
+  const tariffs = data.find((node) => node.name === "Farmers Son Resort accommodation tariffs");
+  expect(tariffs.itemListElement).toHaveLength(prices.length);
   for (const [id, price] of prices) {
+    const offer = tariffs.itemListElement.find((row: { item: { url: string } }) =>
+      row.item.url.endsWith(`#${id}`),
+    ).item;
+    expect(offer.priceSpecification).toMatchObject({
+      priceCurrency: "INR",
+      price: Number(price.match(/[0-9,]+/)![0].replace(",", "")),
+      unitText: "per person per day",
+    });
     const card = page.locator(`#${id}`);
     await expect(card.locator(".stay-price")).toHaveText(price);
     const name = await card.locator("h3").innerText();
@@ -32,7 +45,9 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
     const booking = card.getByRole("link", { name: "Book Now", exact: true });
     const href = await booking.getAttribute("href");
     expect(href).toContain("https://wa.me/918971998888");
-    expect(new URL(href!).searchParams.get("text")).toContain(name);
+    const message = new URL(href!).searchParams.get("text");
+    expect(message).toContain(name);
+    expect(message).toContain(price);
     if (id !== "alpine-tents") {
       await expect(card).not.toContainText(/GST|meals|activities included/i);
     }
