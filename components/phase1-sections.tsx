@@ -85,7 +85,7 @@ export function AccommodationComparison() {
       >
         <table>
           <caption>
-            All six stay categories · starting prices are per person per day
+            All stay categories · starting prices are per person per day
           </caption>
           <thead>
             <tr>

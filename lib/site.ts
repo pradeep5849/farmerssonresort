@@ -102,7 +102,7 @@ export const stays = [
     "price": 2500,
     "unit": "person/day",
     "occupancy": "Up to 13 guests",
-    "bathroom": "Multiple bathrooms",
+    "bathroom": "Multiple attached toilets",
     "amenities": [
       "Queen-size double beds",
       "Dormitory-style arrangement",
@@ -164,7 +164,7 @@ export const stays = [
     id: "bamboo-dormitory",
     name: "Bamboo Dormitory – 5 Sharing",
     enquiryOption: "Bamboo dormitory",
-    image: "bamboo-dormitory-beds",
+    image: "army-tent-beds",
     detail: "",
     price: 1700,
     unit: "person/day",

@@ -244,7 +244,7 @@ export function StaySection({ full = false }: { full?: boolean }) {
                     name={({
                       "pinewood-cottages": "pinewood-cottage-bedroom",
                       "bamboo-cabins": "bamboo-cabin-bedroom",
-                      "army-tents": "army-tent-beds",
+                      "army-tents": "bamboo-dormitory-beds",
                     } as Record<string, string>)[s.id] || s.image}
                     className="stay-detail-photo"
                   />
