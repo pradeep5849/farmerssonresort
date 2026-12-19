@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Photo, Heading } from "@/components/sections";
 import { business, whatsapp, stays, stayPrice } from "@/lib/site";
 import BookingLink from "./booking-link";
@@ -33,15 +32,11 @@ export function QuickActions() {
             title: "Group booking",
             detail: "Talk to the team about an outing together.",
             href: "/group-packages/",
-            image: "resort-dining-hall",
+            image: "1003554309",
           },
         ].map((v) => (
           <article key={v.href}>
-            {v.href === "/group-packages/" ? (
-              <Image src="/images/1003554309.jpg" alt="Farmers Son Resort covered dining hall with wooden tables and chairs" width={2304} height={4096} sizes="(max-width: 700px) 90vw, 30vw" />
-            ) : (
-              <Photo name={v.image} />
-            )}
+            <Photo name={v.image} sizes="(max-width: 700px) 90vw, 30vw" />
             <div>
               <h3>{v.title}</h3>
               <p>{v.detail}</p>
@@ -274,7 +269,7 @@ export function GroupPackages() {
     <>
       <section className="section-pad">
         <div className="editorial-pair">
-          <Photo name="resort-dining-hall" priority />
+          <Photo name="resort-dining-hall" priority unoptimized />
           <div>
             <span className="eyebrow">GOOD COMPANY, GOOD MEMORIES</span>
             <h2>
