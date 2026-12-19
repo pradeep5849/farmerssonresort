@@ -598,7 +598,7 @@ export function Contact() {
     </section>
   );
 }
-export function Footer() {
+export function Footer({ analytics }: { analytics?: React.ReactNode }) {
   return (
     <>
       <footer className="footer">
@@ -621,6 +621,7 @@ export function Footer() {
               <Link href="/faq-page/">FAQs</Link>
               <Link href="/site-map/">All pages & topics</Link>
               <Link href="/privacy/">Privacy</Link>
+              {analytics}
             </nav>
             <nav
               className="footer-socials"
