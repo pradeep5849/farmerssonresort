@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Photo, Heading } from "@/components/sections";
 import { business, whatsapp, stays, stayPrice } from "@/lib/site";
 import BookingLink from "./booking-link";
@@ -36,7 +37,11 @@ export function QuickActions() {
           },
         ].map((v) => (
           <article key={v.href}>
-            <Photo name={v.image} />
+            {v.href === "/group-packages/" ? (
+              <Image src="/images/1003554309.jpg" alt="Farmers Son Resort covered dining hall with wooden tables and chairs" width={2304} height={4096} sizes="(max-width: 700px) 90vw, 30vw" />
+            ) : (
+              <Photo name={v.image} />
+            )}
             <div>
               <h3>{v.title}</h3>
               <p>{v.detail}</p>
