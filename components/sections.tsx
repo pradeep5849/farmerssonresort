@@ -456,44 +456,19 @@ export function Experiences({ full = false }: { full?: boolean }) {
 export function Reviews() {
   return (
     <section className="reviews section-pad">
-      <Heading
-        label="WORDS FROM OUR GUESTS"
-        description="Hear from guests who have stayed with us. Read more guest experiences on TripAdvisor."
-      >
+      <Heading label="WORDS FROM OUR GUESTS">
         Small moments.
         <br />
         <em>Lasting memories.</em>
       </Heading>
-      <div className="reviews-grid">
-        <figure>
-          <blockquote>
-            “Well maintained room and playing area service boy is good with
-            customers.”
-          </blockquote>
-          <figcaption>Sridhar Reddy</figcaption>
-        </figure>
-        <figure>
-          <blockquote>
-            “Budgeted stay and swimming pool is very neat and clean....
-            Surrounded by coffee plantation kids play zone is neat and clean”
-          </blockquote>
-          <figcaption>Indira H</figcaption>
-        </figure>
-        <figure>
-          <blockquote>
-            “Perfect Budget Stay in Sakleshpur with Swimming Pool.”
-          </blockquote>
-          <figcaption>Gangadhara HG</figcaption>
-        </figure>
+      <div className="action-row">
+        <a href="https://www.google.com/maps/search/?api=1&query=Farmers+Son+Resort+and+Adventurous+Sports+Sakleshpur" target="_blank" rel="noopener noreferrer" className="underlined-link">
+          More Reviews on Google ↗
+        </a>
+        <a href={business.reviews} target="_blank" rel="noopener noreferrer" className="underlined-link">
+          Read Reviews on TripAdvisor ↗
+        </a>
       </div>
-      <a
-        href={business.reviews}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underlined-link"
-      >
-        Read reviews on TripAdvisor ↗
-      </a>
     </section>
   );
 }
