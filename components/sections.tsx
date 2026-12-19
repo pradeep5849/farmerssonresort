@@ -216,7 +216,7 @@ export function StaySection({ full = false }: { full?: boolean }) {
         {stays.map((s) => (
           <article
             id={s.id}
-            className={"stay-card" + (!s.image ? " stay-card-no-photo" : "")}
+            className={"stay-card" + (!s.image && !stayPosters[s.id] ? " stay-card-no-photo" : "")}
             key={s.id}
           >
             <StayCardPhoto stay={s} full={full} />
@@ -239,14 +239,21 @@ export function StaySection({ full = false }: { full?: boolean }) {
               )}
               <details className="stay-interior">
                 <summary>See Room Interior Photos</summary>
-                <Photo
-                  name={({
-                    "pinewood-cottages": "pinewood-cottage-bedroom",
-                    "bamboo-cabins": "bamboo-cabin-bedroom",
-                    "army-tents": "army-tent-beds",
-                  } as Record<string, string>)[s.id] || s.image}
-                  className="stay-detail-photo"
-                />
+                {s.image ? (
+                  <Photo
+                    name={({
+                      "pinewood-cottages": "pinewood-cottage-bedroom",
+                      "bamboo-cabins": "bamboo-cabin-bedroom",
+                      "army-tents": "army-tent-beds",
+                    } as Record<string, string>)[s.id] || s.image}
+                    className="stay-detail-photo"
+                  />
+                ) : stayPosters[s.id] ? (
+                  <>
+                    <Image {...stayPosters[s.id]!} alt={stayPosters[s.id]!.alt} sizes="(max-width: 850px) 88vw, 450px" />
+                    <p className="fine-print">Room photos shown in the accommodation poster.</p>
+                  </>
+                ) : null}
               </details>
               <div className="stay-card-social">
                 <p>See more real photos and videos before booking.</p>
