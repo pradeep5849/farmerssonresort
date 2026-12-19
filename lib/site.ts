@@ -164,7 +164,7 @@ export const stays = [
     id: "bamboo-dormitory",
     name: "Bamboo Dormitory – 5 Sharing",
     enquiryOption: "Bamboo dormitory",
-    image: "bamboo-dormitory-beds",
+    image: "army-tent-beds",
     detail: "",
     price: 1700,
     unit: "person/day",
