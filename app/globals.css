@@ -2445,3 +2445,77 @@ tbody tr:nth-child(even) {
   object-fit: contain;
   transform: none;
 }
+
+/* Compact accommodation cards: shared homepage and accommodation layout. */
+.stay-grid .stay-card-copy {
+  padding: clamp(12px, 2vw, 24px);
+}
+.stay-card .stay-card-copy h3 {
+  margin: 0 0 8px;
+  padding: 10px 6px;
+  border-radius: 5px;
+  background: var(--forest);
+  color: #fff;
+  text-align: center;
+  font-size: clamp(17px, 2vw, 23px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.stay-card .stay-price {
+  display: block;
+  margin: 8px 0 14px;
+  padding: 0;
+  background: transparent;
+  color: var(--forest);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.stay-card .stay-amenities {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 10px;
+  margin: 0 0 12px;
+}
+.stay-card .stay-amenities li {
+  gap: 6px;
+  padding: 9px 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.stay-amenities svg {
+  width: 18px;
+  height: 18px;
+}
+.stay-interior {
+  margin: 8px 0;
+}
+.stay-card-social {
+  margin-top: 10px;
+  padding-top: 10px;
+  text-align: center;
+}
+.stay-card-social p {
+  margin: 0;
+}
+.stay-card-social > div {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+.stay-card-social a {
+  gap: 5px;
+}
+.stay-card .stay-book {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 8px;
+}
+@media (max-width: 450px) {
+  .stay-card .stay-card-copy h3 {
+    font-size: 17px;
+  }
+  .stay-card .stay-price {
+    font-size: 12px;
+  }
+}
