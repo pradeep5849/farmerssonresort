@@ -213,7 +213,7 @@ export function StaySection({ full = false }: { full?: boolean }) {
         of <em>the outdoors.</em>
       </Heading>
       <div className={"stay-grid" + (full ? " stay-grid-full" : "")}>
-        {(full ? stays : stays.slice(0, 3)).map((s, i) => (
+        {(full ? stays : stays.slice(0, 3)).map((s) => (
           <article
             id={s.id}
             className={"stay-card" + (!s.image ? " stay-card-no-photo" : "")}
@@ -221,7 +221,6 @@ export function StaySection({ full = false }: { full?: boolean }) {
           >
             <StayCardPhoto stay={s} full={full} />
             <div className="stay-card-copy">
-              <span className="eyebrow">STAY / 0{i + 1}</span>
               <h3>{s.name}</h3>
               <p className="stay-price">{stayPrice(s)}</p>
               {s.detail && <p>{s.detail}</p>}
@@ -244,7 +243,7 @@ export function StaySection({ full = false }: { full?: boolean }) {
                     } as Record<string, string>
                   )[s.id] && (
                     <details className="stay-interior">
-                      <summary>See inside</summary>
+                      <summary>See Room Interior Photos</summary>
                       <Photo
                         name={
                           (
@@ -261,17 +260,6 @@ export function StaySection({ full = false }: { full?: boolean }) {
                   )}
                 </>
               )}
-              <BookingLink
-                className="btn btn-gold stay-book"
-                href={whatsapp(
-                  `Hello Farmers Son Resort, I would like to enquire about ${s.name}. ${stayPrice(s)}. Please confirm the final tariff for our dates and occupancy.`,
-                )}
-                kind="whatsapp"
-                intent="stay"
-                placement={`stay_${s.id}`}
-              >
-                Book Now <ArrowRight size={16} />
-              </BookingLink>
               <div className="stay-card-social">
                 <p>See more real photos and videos before booking.</p>
                 <div>
@@ -291,6 +279,17 @@ export function StaySection({ full = false }: { full?: boolean }) {
                   </a>
                 </div>
               </div>
+              <BookingLink
+                className="btn btn-gold stay-book"
+                href={whatsapp(
+                  `Hello Farmers Son Resort, I would like to enquire about ${s.name}. ${stayPrice(s)}. Please confirm the final tariff for our dates and occupancy.`,
+                )}
+                kind="whatsapp"
+                intent="stay"
+                placement={`stay_${s.id}`}
+              >
+                Book Now <ArrowRight size={16} />
+              </BookingLink>
             </div>
           </article>
         ))}
