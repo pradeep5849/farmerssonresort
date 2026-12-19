@@ -62,7 +62,7 @@ export function Photo({
       height={m.height}
       sizes={sizes}
       priority={priority}
-      unoptimized={unoptimized}
+      unoptimized={unoptimized || name === "resort-dining-hall"}
       fetchPriority={priority ? "high" : undefined}
       className={className}
     />
