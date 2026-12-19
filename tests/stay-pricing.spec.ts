@@ -119,7 +119,7 @@ test("stay social links use the resort accounts and original inside photos remai
     "https://youtube.com/@farmerssonresortadventurou2065",
   );
   const inside = page.locator("#pinewood-cottages .stay-interior");
-  await inside.getByText("See inside", { exact: true }).click();
+  await inside.getByText("See Room Interior Photos", { exact: true }).click();
   await expect(inside.getByRole("img")).toBeVisible();
   await expect
     .poll(() =>
