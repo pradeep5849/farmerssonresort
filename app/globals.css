@@ -907,15 +907,14 @@ tbody tr:nth-child(even) {
   min-height: 44px;
 }
 .privacy-choice {
-  position: fixed;
-  bottom: 4px;
-  right: 4px;
-  background: var(--ivory);
-  color: var(--forest);
-  border: 1px solid #89967c;
-  padding: 8px;
-  font-size: 10px;
-  z-index: 30;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
 }
 .not-found {
   text-align: center;
@@ -1305,9 +1304,6 @@ tbody tr:nth-child(even) {
     left: 12px;
     right: 12px;
     max-width: none;
-  }
-  .privacy-choice {
-    bottom: 65px;
   }
   .article-body p,
   .article-body li {
