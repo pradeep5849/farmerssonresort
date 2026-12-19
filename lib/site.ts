@@ -102,7 +102,7 @@ export const stays = [
     "price": 2500,
     "unit": "person/day",
     "occupancy": "Up to 13 guests",
-    "bathroom": "Multiple bathrooms",
+    "bathroom": "Multiple attached toilets",
     "amenities": [
       "Queen-size double beds",
       "Dormitory-style arrangement",
