@@ -5,9 +5,12 @@ test("owner-supplied stay prices agree across cards, comparison and tariffs", as
 }) => {
   await page.goto("/accommodation/");
   const note =
-    "Prices vary depending on occupancy, travel dates and availability. Contact us for the final tariff.";
+    "Children below 12 years: 50% tariff for all stays. Prices vary depending on occupancy, travel dates and availability. Contact us for the final tariff.";
   await expect(page.getByText(note, { exact: true })).toBeVisible();
   const prices = [
+    ["farmers-heritage-rooms", "Starting from ₹2,500/person/day"],
+    ["arabica-room-103", "Starting from ₹2,500/person/day"],
+    ["coffee-estate-room-106", "Starting from ₹2,500/person/day"],
     ["pinewood-cottages", "Starting from ₹2,200/person/day"],
     ["bamboo-cabins", "Starting from ₹1,700/person/day"],
     ["bamboo-dormitory", "Starting from ₹1,700/person/day"],
@@ -130,7 +133,7 @@ test("stay social links use the resort accounts and original inside photos remai
     .toBeGreaterThan(0);
 });
 
-test("all four accommodation posters keep their full aspect ratio on mobile and desktop", async ({
+test("all seven accommodation posters keep their full aspect ratio on mobile and desktop", async ({
   page,
 }) => {
   const expected = [
@@ -150,6 +153,9 @@ test("all four accommodation posters keep their full aspect ratio on mobile and 
       1292,
     ],
     ["army-tents", "army-tent-stay", "Army Tent Stay", 1218, 1292],
+    ["farmers-heritage-rooms", "IMG-20261217-WA0046.jpg", "Farmers Heritage Rooms", 1122, 1402],
+    ["arabica-room-103", "file_00000000b7248208963c57414dfd6e3f.png", "Arabica Room 103", 1121, 1403],
+    ["coffee-estate-room-106", "IMG-20261217-WA0040.jpg", "Coffee Estate Room 106", 1200, 1400],
   ] as const;
   await page.goto("/accommodation/");
   for (const viewport of [
@@ -162,7 +168,7 @@ test("all four accommodation posters keep their full aspect ratio on mobile and 
       const img = link.getByRole("img", { name: new RegExp(alt) });
       await expect(link).toHaveAttribute(
         "href",
-        `/images/stay-cards/${filename}.webp`,
+        `/images/stay-cards/${filename.includes(".") ? filename : `${filename}.webp`}`,
       );
       await img.scrollIntoViewIfNeeded();
       await expect
@@ -178,7 +184,7 @@ test("all four accommodation posters keep their full aspect ratio on mobile and 
       await expect(img).toHaveCSS("object-fit", "contain");
       await expect(img).toHaveCSS("transform", "none");
       const original = await page.request.get(await link.getAttribute("href") || "");
-      expect(original.headers()["content-type"]).toContain("image/webp");
+      expect(original.headers()["content-type"]).toContain(filename.endsWith(".jpg") ? "image/jpeg" : filename.endsWith(".png") ? "image/png" : "image/webp");
     }
   }
   await page.locator("#pinewood-cottages > .stay-card-poster").click();
@@ -188,7 +194,10 @@ test("all four accommodation posters keep their full aspect ratio on mobile and 
     return document.contentType === "image/webp" && image?.naturalWidth === 1199;
   })).toBe(true);
   await page.goto("/");
-  await expect(page.locator(".stay-card-poster")).toHaveCount(3);
+  await expect(page.locator(".stay-card-poster")).toHaveCount(7);
+  await expect(page.locator(".stay-card")).toHaveCount(9);
+  await expect(page.locator(".stay-interior")).toHaveCount(9);
+  await expect(page.locator(".stay-amenities")).toHaveCount(0);
   await expect(
     page.locator("#pinewood-cottages > .stay-card-poster"),
   ).toHaveAttribute("href", "/accommodation/#pinewood-cottages");
