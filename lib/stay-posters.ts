@@ -30,4 +30,7 @@ export const stayPosters: Partial<Record<string, StayPoster>> = {
     width: 1218,
     height: 1292,
   },
+  "farmers-heritage-rooms": { src: "/images/stay-cards/IMG-20261217-WA0046.jpg", alt: "Farmers Heritage Rooms, four sharing", width: 1122, height: 1402 },
+  "arabica-room-103": { src: "/images/stay-cards/file_00000000b7248208963c57414dfd6e3f.png", alt: "Arabica Room 103, nine sharing", width: 1121, height: 1403 },
+  "coffee-estate-room-106": { src: "/images/stay-cards/IMG-20261217-WA0040.jpg", alt: "Coffee Estate Room 106, thirteen sharing", width: 1200, height: 1400 },
 };

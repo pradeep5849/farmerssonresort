@@ -57,6 +57,85 @@ export const stays = [
     extra: "",
   },
   {
+    "id": "farmers-heritage-rooms",
+    "name": "Farmers Heritage Rooms – 4 Sharing",
+    "enquiryOption": "Farmers Heritage Rooms – 4 Sharing",
+    "image": "",
+    "detail": "",
+    "price": 2500,
+    "unit": "person/day",
+    "occupancy": "4 guests",
+    "bathroom": "Attached restroom",
+    "amenities": [
+      "Rooms 101 & 102: 1,250 sq. ft., 1 king + 1 queen bed",
+      "Rooms 104 & 105: 750 sq. ft., 2 queen beds",
+      "Attached restroom",
+      "Geyser with hot water",
+      "Comfortable seating area"
+    ],
+    "extra": ""
+  },
+  {
+    "id": "arabica-room-103",
+    "name": "Arabica Room 103 – 9 Sharing",
+    "enquiryOption": "Arabica Room 103 – 9 Sharing",
+    "image": "",
+    "detail": "",
+    "price": 2500,
+    "unit": "person/day",
+    "occupancy": "Up to 9 guests",
+    "bathroom": "",
+    "amenities": [
+      "Queen-size double beds",
+      "Dormitory-style arrangement",
+      "Up to 9 guests",
+      "Spacious shared accommodation"
+    ],
+    "extra": ""
+  },
+  {
+    "id": "coffee-estate-room-106",
+    "name": "Coffee Estate Room 106 – 13 Sharing",
+    "enquiryOption": "Coffee Estate Room 106 – 13 Sharing",
+    "image": "",
+    "detail": "",
+    "price": 2500,
+    "unit": "person/day",
+    "occupancy": "Up to 13 guests",
+    "bathroom": "Multiple bathrooms",
+    "amenities": [
+      "Queen-size double beds",
+      "Dormitory-style arrangement",
+      "Up to 13 guests",
+      "Multiple bathrooms"
+    ],
+    "extra": ""
+  },
+  {
+    id: "pepper-trail-room",
+    name: "Pepper Trail Room – 2 Sharing",
+    enquiryOption: "Pepper Trail Room – 2 Sharing",
+    image: "pepper-trail-room",
+    detail:
+      "A cosy and comfortable room surrounded by the serene beauty of the coffee plantation, perfect for a relaxing stay for 2 guests.",
+    price: 2200,
+    unit: "person/day",
+    occupancy: "Double occupancy · 2 guests",
+    bathroom: "Attached modern bathroom with geyser and hot water",
+    amenities: [
+      "Comfortable double bed",
+      "Plantation views through windows",
+      "Wooden seating & table",
+      "Dressing mirror with shelf",
+      "Attached modern bathroom with geyser & hot water",
+      "Peaceful, naturally refreshing surroundings",
+      "Private sit-out with chairs",
+      "Warm, homely interiors with wooden ceiling",
+    ],
+    extra:
+      "Ideal for couples, friends or anyone looking for a peaceful plantation getaway.",
+  },
+  {
     id: "bamboo-cabins",
     name: "Bamboo Cabin Room",
     enquiryOption: "Bamboo cabins",
@@ -147,30 +226,7 @@ export const stays = [
     ],
     extra: "",
   },
-  {
-    id: "pepper-trail-room",
-    name: "Pepper Trail Room – 2 Sharing",
-    enquiryOption: "Pepper Trail Room – 2 Sharing",
-    image: "pepper-trail-room",
-    detail:
-      "A cosy and comfortable room surrounded by the serene beauty of the coffee plantation, perfect for a relaxing stay for 2 guests.",
-    price: 2200,
-    unit: "person/day",
-    occupancy: "Double occupancy · 2 guests",
-    bathroom: "Attached modern bathroom with geyser and hot water",
-    amenities: [
-      "Comfortable double bed",
-      "Plantation views through windows",
-      "Wooden seating & table",
-      "Dressing mirror with shelf",
-      "Attached modern bathroom with geyser & hot water",
-      "Peaceful, naturally refreshing surroundings",
-      "Private sit-out with chairs",
-      "Warm, homely interiors with wooden ceiling",
-    ],
-    extra:
-      "Ideal for couples, friends or anyone looking for a peaceful plantation getaway.",
-  },
+
 ];
 export function formatRupees(amount: number) {
   return `₹${amount.toLocaleString("en-IN")}`;
@@ -181,7 +237,7 @@ export function stayPrice(stay: (typeof stays)[number]) {
     : `Starting from ${formatRupees(stay.price)}/${stay.unit}`;
 }
 export const stayTariffNote =
-  "Prices vary depending on occupancy, travel dates and availability. Contact us for the final tariff.";
+  "Children below 12 years: 50% tariff for all stays. Prices vary depending on occupancy, travel dates and availability. Contact us for the final tariff.";
 export const paidActivities = [
   ["Paintball", "₹300 per person"],
   ["ATV bike", "₹250 for 2 slabs*"],
