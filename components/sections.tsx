@@ -79,7 +79,7 @@ export function PageIntro({
 }) {
   return (
     <section className="page-intro">
-      <span className="eyebrow">{label}</span>
+      <span className="eyebrow">{label.replace(/^\d+\s*\/\s*/, "")}</span>
       <h1>{title}</h1>
       <p>{description}</p>
     </section>
@@ -108,7 +108,7 @@ export function Story() {
   return (
     <section id="about" className="intro section-pad">
       <div className="intro-side">
-        <div className="eyebrow">01 / ROOTED IN MALNAD</div>
+        <div className="eyebrow">ROOTED IN MALNAD</div>
         <Leaf size={65} strokeWidth={0.7} />
       </div>
       <div className="intro-copy">
@@ -205,7 +205,7 @@ export function StaySection({ full = false }: { full?: boolean }) {
   return (
     <section id="stays" className="stay-section section-pad">
       <Heading
-        label="02 / FIND YOUR STAY"
+        label="FIND YOUR STAY"
         description="Wood, bamboo or canvas. Choose a simple stay with its own character, and let the team help with the details."
       >
         Your own corner
@@ -213,7 +213,7 @@ export function StaySection({ full = false }: { full?: boolean }) {
         of <em>the outdoors.</em>
       </Heading>
       <div className={"stay-grid" + (full ? " stay-grid-full" : "")}>
-        {(full ? stays : stays.slice(0, 3)).map((s) => (
+        {stays.map((s) => (
           <article
             id={s.id}
             className={"stay-card" + (!s.image ? " stay-card-no-photo" : "")}
@@ -223,7 +223,7 @@ export function StaySection({ full = false }: { full?: boolean }) {
             <div className="stay-card-copy">
               <h3>{s.name}</h3>
               <p className="stay-price">{stayPrice(s)}</p>
-              {s.detail && <p>{s.detail}</p>}
+              {full && s.detail && <p>{s.detail}</p>}
               {full && (
                 <>
                   <ul className="stay-amenities">
@@ -235,31 +235,19 @@ export function StaySection({ full = false }: { full?: boolean }) {
                     ))}
                   </ul>
                   {s.extra && <p className="fine-print">{s.extra}</p>}
-                  {(
-                    {
-                      "pinewood-cottages": "pinewood-cottage-bedroom",
-                      "bamboo-cabins": "bamboo-cabin-bedroom",
-                      "army-tents": "army-tent-beds",
-                    } as Record<string, string>
-                  )[s.id] && (
-                    <details className="stay-interior">
-                      <summary>See Room Interior Photos</summary>
-                      <Photo
-                        name={
-                          (
-                            {
-                              "pinewood-cottages": "pinewood-cottage-bedroom",
-                              "bamboo-cabins": "bamboo-cabin-bedroom",
-                              "army-tents": "army-tent-beds",
-                            } as Record<string, string>
-                          )[s.id]
-                        }
-                        className="stay-detail-photo"
-                      />
-                    </details>
-                  )}
                 </>
               )}
+              <details className="stay-interior">
+                <summary>See Room Interior Photos</summary>
+                <Photo
+                  name={({
+                    "pinewood-cottages": "pinewood-cottage-bedroom",
+                    "bamboo-cabins": "bamboo-cabin-bedroom",
+                    "army-tents": "army-tent-beds",
+                  } as Record<string, string>)[s.id] || s.image}
+                  className="stay-detail-photo"
+                />
+              </details>
               <div className="stay-card-social">
                 <p>See more real photos and videos before booking.</p>
                 <div>
@@ -328,7 +316,7 @@ export function StaySection({ full = false }: { full?: boolean }) {
       )}
       {!full && (
         <Link href="/accommodation/" className="section-link">
-          Explore all six stay options <ArrowRight size={17} />
+          Explore all stay options <ArrowRight size={17} />
         </Link>
       )}
     </section>
@@ -338,7 +326,7 @@ export function Experiences({ full = false }: { full?: boolean }) {
   return (
     <section id="experiences" className="experience-section section-pad">
       <Heading
-        label="03 / DAYS WELL SPENT"
+        label="DAYS WELL SPENT"
         description="A little adventure, plenty of play and time to slow down. Ask which activities are running on your dates."
       >
         Make room for
@@ -346,11 +334,11 @@ export function Experiences({ full = false }: { full?: boolean }) {
         <em>a little more fun.</em>
       </Heading>
       <div className="experience-grid">
-        {activityGroups.map((g, i) => (
+        {activityGroups.map((g) => (
           <article className="experience-card" key={g.name}>
             <Photo name={g.image} />
             <div className="experience-copy">
-              <span className="eyebrow">0{i + 1} / EXPERIENCE</span>
+              <span className="eyebrow">EXPERIENCE</span>
               <h3>{g.name}</h3>
               <ul>
                 {g.items.map((a) => (
