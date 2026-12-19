@@ -75,8 +75,7 @@ export default function RootLayout({
         </a>
         <Header />
         <main id="main-content">{children}</main>
-        <Footer />
-        <Analytics launchEnabled={indexingEnabled} />
+        <Footer analytics={<Analytics launchEnabled={indexingEnabled} />} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

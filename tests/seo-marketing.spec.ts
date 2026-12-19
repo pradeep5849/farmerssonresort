@@ -72,7 +72,7 @@ test("non-gallery pages avoid the gallery catalogue while gallery HTML and contr
   const raw = await (await request.get("/gallery-pinterest/")).text();
   expect(raw).toContain("Netted passage and garden walkway at the resort");
   await page.goto("/gallery-pinterest/");
-  await expect(page.locator(".gallery-count")).toContainText("38 photographs");
+  await expect(page.locator(".gallery-count")).toContainText("39 photographs");
   await page
     .getByRole("button", {
       name: "Enlarge: Netted passage and garden walkway at the resort",

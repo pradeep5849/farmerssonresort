@@ -73,7 +73,7 @@ test("about recognition uses local logos and explicit historical years", async (
   }
   await expect(recognition.getByRole("img")).toHaveCount(3);
   await page.goto("/gallery-pinterest/");
-  await expect(page.locator(".gallery-count")).toContainText("38 photographs");
+  await expect(page.locator(".gallery-count")).toContainText("39 photographs");
   await page
     .getByRole("button", {
       name: "Enlarge: Netted passage and garden walkway at the resort",
