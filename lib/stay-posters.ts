@@ -13,13 +13,13 @@ export const stayPosters: Partial<Record<string, StayPoster>> = {
     height: 1312,
   },
   "bamboo-cabins": {
-    src: "/images/stay-cards/bamboo-cabin-room.avif",
+    src: "/images/file_00000000c63882118c4eb6e39a27c2d0.png",
     alt: "Bamboo Cabin Room at Farmers Son Resort, with its starting tariff, queen-size bed and separate private restroom",
     width: 1199,
     height: 1312,
   },
   "bamboo-dormitory": {
-    src: "/images/stay-cards/bamboo-dormitory-five-sharing.avif",
+    src: "/images/file_0000000092a4821197325df4cea3a4f4.png",
     alt: "Five-sharing Bamboo Dormitory at Farmers Son Resort, with its starting tariff, five beds and private external restroom",
     width: 1218,
     height: 1292,
