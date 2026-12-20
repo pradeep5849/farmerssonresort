@@ -1,14 +1,14 @@
 import { test, expect } from "@playwright/test";
 
-test("search titles improve intent without replacing visible headings or prices", async ({
+test("camping title and heading agree with the stay choices and preserve quoted prices", async ({
   page,
 }) => {
   await page.goto("/accommodation/");
   await expect(page).toHaveTitle(
-    "Cottages & Camping in Sakleshpur | Farmers Son Resort",
+    "Camping in Sakleshpur, Cottages & Cabins | Farmers Son Resort",
   );
   await expect(page.locator("h1")).toHaveText(
-    "Stay a little closer to nature.",
+    "Cottages and camping in Sakleshpur.",
   );
   await expect(page.locator("#pinewood-cottages .stay-price")).toHaveText(
     "Starting from ₹2,200/person/day",
@@ -28,6 +28,14 @@ test("search titles improve intent without replacing visible headings or prices"
     ),
   ).toBeTruthy();
   expect(business.aggregateRating).toBeUndefined();
+  const offers = schema.find((s) => s["@id"]?.endsWith("#stay-offers"));
+  expect(offers["@type"]).toBe("ItemList");
+  expect(offers.numberOfItems).toBeGreaterThan(0);
+  expect(offers.itemListElement).toHaveLength(offers.numberOfItems);
+  for (const id of ["alpine-tents", "army-tents", "pinewood-cottages"]) {
+    await expect(page.locator(`main a[href="#${id}"]`).first()).toBeAttached();
+    await expect(page.locator(`main #${id}`)).toHaveCount(1);
+  }
 });
 
 test("journal breadcrumbs match visible navigation and lead readers to booking pages", async ({
