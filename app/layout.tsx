@@ -65,7 +65,7 @@ const schema = {
       "Heddurga Road, near Gundan Bellur, Palya Circle, Kittaganamane",
     addressLocality: "Sakleshpur",
     addressRegion: "Karnataka",
-    postalCode: "573134",
+    postalCode: "573214",
     addressCountry: "IN",
   },
   image: `${publicAssetOrigin}/images/pinewood-cottages-exterior.webp`,

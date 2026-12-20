@@ -255,14 +255,14 @@
     "path": "/tag/hassan-tourist-places/",
     "basePath": "/tag/hassan-tourist-places/",
     "title": "Hassan Tourist Places",
-    "description": "Explore articles from the Farmers Son Resort travel journal.",
+    "description": "Plan a trip through Hassan district near Sakleshpur with guides to Shettihalli, Belur, Yagachi Dam and Manjarabad Fort.",
     "kind": "tag",
     "page": 1,
     "pages": 1,
     "postSlugs": [
-      "floating-church-shettihalli-hassan-sakleshpur"
+      "floating-church-shettihalli-hassan-sakleshpur", "belur-sri-chennakeshava-temple", "yagachi-dam", "manjarabad-fort"
     ],
-    "total": 1
+    "total": 4
   },
   {
     "path": "/tag/hidden-gems-in-karnataka/",

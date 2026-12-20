@@ -9,6 +9,7 @@ const config: NextConfig = {
   async redirects() {
     return [
       ...[
+        ["/hassantourism", "/tag/hassan-tourist-places/"],
         ["/aboutus", "/about-us/"],
         ["/blog", "/blogs/"],
       ].map(([source, destination]) => ({
@@ -23,6 +24,7 @@ const config: NextConfig = {
         destination: "https://farmerssonresort.com/:path*",
         permanent: true,
       },
+      { source: "/hassantourism", destination: "/tag/hassan-tourist-places/", permanent: true },
       ...legacyRedirects.map(({ source, destination, permanent }) => ({
         source,
         destination,
