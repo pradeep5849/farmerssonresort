@@ -1,7 +1,18 @@
 "use client";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useState, useRef, useEffect, useCallback } from "react";
 import media from "@/lib/media.json";
+const tileSizes = "(max-width: 600px) 88vw, (max-width: 850px) 43vw, 29vw";
+// The third tile is the desktop LCP in the initial three-column gallery.
+// Match the Image candidates so narrower layouts avoid the extra request.
+const desktopTile = media[2];
+const { props: desktopPhoto } = getImageProps({
+  src: desktopTile.src,
+  width: desktopTile.width,
+  height: desktopTile.height,
+  alt: "",
+  sizes: tileSizes,
+});
 const categories = ["All", ...new Set(media.map((x) => x.category))];
 export default function Gallery() {
   const [category, setCategory] = useState("All");
@@ -27,6 +38,16 @@ export default function Gallery() {
   }
   return (
     <>
+      {category === "All" && (
+        <link
+          rel="preload"
+          as="image"
+          media="(min-width: 851px)"
+          imageSrcSet={desktopPhoto.srcSet}
+          imageSizes={tileSizes}
+          fetchPriority="high"
+        />
+      )}
       <div
         className="gallery-filters"
         role="group"
@@ -64,7 +85,7 @@ export default function Gallery() {
               aria-hidden="true"
               width={m.width}
               height={m.height}
-              sizes="(max-width: 600px) 88vw, (max-width: 850px) 43vw, 29vw"
+              sizes={tileSizes}
             />
             <span>{m.alt}</span>
           </button>

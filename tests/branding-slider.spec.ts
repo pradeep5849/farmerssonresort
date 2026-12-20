@@ -70,7 +70,7 @@ test("mobile homepage downloads the responsive pool image once", async ({ page }
   const heroRequests: string[] = [];
   page.on("request", (request) => {
     const url = new URL(request.url());
-    if (url.pathname.startsWith("/images/hero/pool-v1-") ||
+    if (url.pathname.startsWith("/hero-media/") || url.pathname.startsWith("/images/hero/pool-v1-") ||
       url.searchParams.get("url") === "/images/hero/pool.webp") {
       heroRequests.push(url.pathname);
     }
@@ -79,7 +79,7 @@ test("mobile homepage downloads the responsive pool image once", async ({ page }
   const photo = page.locator(".hero-slide.is-active img");
   await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0);
-  expect(heroRequests).toEqual(["/images/hero/pool-v1-480.avif"]);
+  expect(heroRequests).toEqual(["/hero-media/pool-v1-480/"]);
   await page.getByRole("link", { name: "Book a stay", exact: true }).click();
   await expect(page).toHaveURL(/\/contact-us\/$/);
 });
@@ -144,4 +144,15 @@ test("mobile menu remains readable with the original logo header", async ({
     .include(".site-header")
     .analyze();
   expect(results.violations.map((v) => v.id)).toEqual([]);
+});
+
+test("responsive hero assets keep AVIF type and versioned cache policy", async ({ request }) => {
+  for (const width of [480, 720, 768, 960]) {
+    const response = await request.get(`/hero-media/pool-v1-${width}/`);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe("image/avif");
+    expect(response.headers()["cache-control"]).toContain("max-age=31536000");
+    expect((await response.body()).subarray(4, 12).toString()).toBe("ftypavif");
+  }
+  expect((await request.get("/hero-media/unknown/")).status()).toBe(404);
 });

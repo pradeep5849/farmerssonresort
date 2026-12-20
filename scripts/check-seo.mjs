@@ -246,6 +246,13 @@ try {
     indexable ? null : "noindex, nofollow",
   );
   const homeMarkup = await home.text();
+  const lodging = [...homeMarkup.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => JSON.parse(match[1]))
+    .filter((entity) => entity["@type"] === "LodgingBusiness");
+  assert.equal(lodging.length, 1);
+  assert.equal(lodging[0].checkinTime, "12:00:00+05:30");
+  assert.equal(lodging[0].checkoutTime, "10:00:00+05:30");
+  assert.equal(new Set(lodging[0].contactPoint.map((entry) => entry.telephone)).size, 2);
   assert.match(homeMarkup, /rel="canonical" href="https:\/\/farmerssonresort\.com\/"/);
   assert.ok(homeMarkup.includes(`name="robots" content="${indexable ? "index, follow" : "noindex, nofollow"}"`));
   assert.ok(homeMarkup.includes('"@id":"https://farmerssonresort.com/#resort"'));
