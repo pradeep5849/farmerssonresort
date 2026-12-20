@@ -80,6 +80,8 @@ test("mobile homepage downloads the responsive pool image once", async ({ page }
   await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0);
   expect(heroRequests).toEqual(["/images/hero/pool-v1-480.avif"]);
+  await page.getByRole("link", { name: "Book a stay", exact: true }).click();
+  await expect(page).toHaveURL(/\/contact-us\/$/);
 });
 test("autoplay advances and pause freezes the selected slide", async ({
   page,

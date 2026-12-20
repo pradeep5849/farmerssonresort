@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import slides from "@/lib/home-slides.json";
 const mobileHeroMedia = "(max-width: 600px)";
-const mobilePoolSrcSet = [480, 720, 960]
+const mobilePoolSrcSet = [480, 720, 768, 960]
   .map((width) => `/images/hero/pool-v1-${width}.avif ${width}w`)
   .join(", ");
 const { props: poolImage } = getImageProps({
