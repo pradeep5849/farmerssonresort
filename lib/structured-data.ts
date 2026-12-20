@@ -17,6 +17,9 @@ export function accommodationOffersSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    "@id": siteUrl + "/accommodation/#stay-offers",
+    url: siteUrl + "/accommodation/",
+    numberOfItems: stays.length,
     name: "Farmers Son Resort accommodation tariffs",
     itemListElement: stays.map((stay, index) => ({
       "@type": "ListItem",
