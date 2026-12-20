@@ -28,6 +28,14 @@ const schema = {
   telephone: business.phone,
   logo: publicAssetOrigin + brand.src,
   email: business.email,
+  contactPoint: [business.phone, business.alternatePhone].map((telephone) => ({
+    "@type": "ContactPoint",
+    telephone,
+    email: business.email,
+  })),
+  checkinTime: "12:00:00+05:30",
+  checkoutTime: "10:00:00+05:30",
+  mainEntityOfPage: siteUrl + "/",
   sameAs: [
     "https://www.facebook.com/farmerssonresort",
     "https://www.instagram.com/farmerssoncamping/",
