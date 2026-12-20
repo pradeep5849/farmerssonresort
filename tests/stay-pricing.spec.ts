@@ -144,10 +144,10 @@ test("all seven accommodation posters keep their full aspect ratio on mobile and
       1199,
       1312,
     ],
-    ["bamboo-cabins", "bamboo-cabin-room", "Bamboo Cabin Room", 1199, 1312],
+    ["bamboo-cabins", "/images/file_00000000c63882118c4eb6e39a27c2d0.png", "Bamboo Cabin Room", 1199, 1312],
     [
       "bamboo-dormitory",
-      "bamboo-dormitory-five-sharing",
+      "/images/file_0000000092a4821197325df4cea3a4f4.png",
       "Five-sharing Bamboo Dormitory",
       1218,
       1292,
@@ -168,7 +168,7 @@ test("all seven accommodation posters keep their full aspect ratio on mobile and
       const img = link.getByRole("img", { name: new RegExp(alt) });
       await expect(link).toHaveAttribute(
         "href",
-        `/images/stay-cards/${filename.includes(".") ? filename : `${filename}.webp`}`,
+        filename.startsWith("/") ? filename : `/images/stay-cards/${filename.includes(".") ? filename : `${filename}.webp`}`,
       );
       await img.scrollIntoViewIfNeeded();
       await expect
