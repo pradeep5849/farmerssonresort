@@ -41,8 +41,7 @@ export default function Home() {
             <br />A lot like <em>home.</em>
           </h1>
           <p>
-            Rustic stays, playful days and the warmth of Malnad. Your next
-            escape is closer than you think.
+            A family weekend in Sakleshpur, with cottage stays, camping and outdoor adventures.
           </p>
           <div className="hero-actions">
             <Link href="/contact-us/" prefetch={false} className="btn btn-gold">
@@ -67,6 +66,19 @@ export default function Home() {
       </div>
       <QuickActions />
       <Story />
+      <section className="section-pad">
+        <h2>Plan a family adventure in Sakleshpur</h2>
+        <p>
+          For a weekend away from Bangalore, start with where everyone will sleep.
+          Compare <Link className="underlined-link" href="/accommodation/">cottages, cabins and tents</Link>,
+          then pick one activity to plan around. Try archery or the rope course,
+          or leave time for a <Link className="underlined-link" href="/facilities-experiences/#swimming">swim</Link>.
+        </p>
+        <p>
+          Visiting with children? Check age limits and supervised sessions for your dates
+          when you ask about <Link className="underlined-link" href="/activity-tariffs/">adventure activities and prices</Link>.
+        </p>
+      </section>
       <StaySection />
       <Experiences />
       <section className="visual-band">
@@ -74,9 +86,9 @@ export default function Home() {
         <div>
           <span className="eyebrow light">THE SIMPLE PLEASURES</span>
           <h2>
-            Less rushing.
+            Family weekends
             <br />
-            <em>More living.</em>
+            <em>from Bangalore.</em>
           </h2>
           <Link href="/gallery-pinterest/" className="text-link">
             Step inside the resort <ArrowRight size={17} />

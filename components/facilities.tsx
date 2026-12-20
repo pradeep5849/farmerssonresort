@@ -40,6 +40,12 @@ export function Facilities() {
               Cool off in the resort’s 25 × 50 ft swimming pool, with changing
               rooms, showers and restrooms nearby.
             </p>
+            <p>
+              Coming for a swim? Before you pack, confirm pool hours, swimwear rules
+              and slide availability for your date. Ask about access with your{" "}
+              <Link className="underlined-link" href="/day-outing/">day outing</Link> or{" "}
+              <Link className="underlined-link" href="/accommodation/">overnight stay</Link>.
+            </p>
             <ul className="facility-facts">
               <li>
                 <Waves aria-hidden="true" />

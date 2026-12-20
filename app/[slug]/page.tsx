@@ -41,10 +41,10 @@ const pages: Record<
   | undefined
 > = {
   "facilities-experiences": {
-    searchTitle: "Pool & Resort Facilities in Sakleshpur",
-    title: "Make more of your time here.",
+    searchTitle: "Resort with Swimming Pool in Sakleshpur",
+    title: "Swimming pool and resort facilities.",
     description:
-      "Explore the swimming pool, dining spaces, private drive-in cinema, bike rentals and backwater picnics at Farmers Son Resort, Sakleshpur.",
+      "Plan a swim at Farmers Son Resort in Sakleshpur. Explore the pool, water slide and changing rooms, then check access for a day outing or overnight stay.",
     label: "FACILITIES & EXPERIENCES",
   },
   "day-outing": {
@@ -70,14 +70,14 @@ const pages: Record<
   },
   accommodation: {
     searchTitle: "Cottages & Camping in Sakleshpur",
-    title: "Stay a little closer to nature.",
+    title: "Cottages and camping in Sakleshpur.",
     description:
       "Explore pinewood cottages, bamboo cabins, dormitory stays, army tents, alpine camping and the double-occupancy Pepper Trail Room in Sakleshpur.",
-    label: "SIX WAYS TO STAY",
+    label: "CHOOSE YOUR STAY",
   },
   "activity-tariffs": {
     searchTitle: "Activities & Resort Tariffs in Sakleshpur",
-    title: "Days made for a little adventure.",
+    title: "Activities and resort tariffs.",
     description:
       "Discover swimming, games, outdoor activities and stay and day-visit prices at Farmers Son Resort.",
     label: "ACTIVITIES & TARIFFS",
@@ -312,6 +312,22 @@ export default async function Page({
         <>
           <StaySection full />
           <AccommodationComparison />
+          <section className="section-pad">
+            <h2>Which tent should you choose?</h2>
+            <p>
+              Camping as a pair? The <Link className="underlined-link" href="#alpine-tents">alpine tent</Link> sleeps
+              two, with a separate restroom in the camping compound. For a group
+              that wants individual cot beds, compare the three and seven sharing
+              options in the <Link className="underlined-link" href="#army-tents">army tents</Link>.
+              Their restrooms are outside the tents.
+            </p>
+            <p>
+              If an attached bathroom matters to your family, look at the{" "}
+              <Link className="underlined-link" href="#pinewood-cottages">Pinewood Cottage</Link> instead.
+              Check the <Link className="underlined-link" href="/activity-tariffs/">activity tariffs</Link> before
+              choosing your dates.
+            </p>
+          </section>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
@@ -325,6 +341,21 @@ export default async function Page({
       {slug === "activity-tariffs" && (
         <>
           <Experiences full />
+          <section className="section-pad">
+            <h2>How much should you budget for your group?</h2>
+            <p>
+              For a <Link className="underlined-link" href="/day-outing/">day outing</Link>, ask for
+              the total for your visit, including meals and tax. Staying overnight?
+              The <Link className="underlined-link" href="/accommodation/">starting stay rates</Link> are
+              per person per day. A tent for two does not mean one rate covers both guests.
+            </p>
+            <p>
+              Share your dates, number of adults and children’s ages. Ask which
+              activities are included, whether you need to reserve a time for
+              archery and when you can use the{" "}
+              <Link className="underlined-link" href="/facilities-experiences/#swimming">swimming pool</Link>.
+            </p>
+          </section>
           <Contact />
         </>
       )}
