@@ -510,8 +510,7 @@ export function Location({ showVideo = false }: { showVideo?: boolean }) {
             <em>to Sakleshpur.</em>
           </h2>
           <p>
-            Our Kittaganamane setting is about 3 km off NH 75. Use the resort
-            map pin for the final approach.
+            From Bengaluru, the drive to Farmers Son Resort is about 180 km, depending on your starting point. Our Kittaganamane location near the Alur–Sakleshpur boundary is about 3 km off NH 75. Use the resort map pin for the final approach.
           </p>
           <address>
             <MapPin size={19} />
@@ -526,8 +525,9 @@ export function Location({ showVideo = false }: { showVideo?: boolean }) {
             Get driving directions ↗
           </a>
           <p className="fine-print">
-            Make time to explore Manjarabad Fort, Belur, Shettihalli Rosary
-            Church or Bisle Ghat. Ask the team about current access and travel
+            Planning a stop along the way? Explore our{" "}
+            <Link href="/tag/hassan-tourist-places/" className="underlined-link">Hassan district travel guides</Link>{" "}
+            for Manjarabad Fort, Belur and Shettihalli Rosary Church. Ask the team about current access and travel
             conditions.
           </p>
           <Link href="/blogs/" className="text-link dark">
