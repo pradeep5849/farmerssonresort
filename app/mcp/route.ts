@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/site";
 
 const versions = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const capabilities = { tools: { listChanged: false } };
-const serverInfo = { name: "farmers-son-resort", version: "1.0.0" };
+const serverInfo = { name: "farmers-son-resort", title: "Farmers Son Resort visitor guide", version: "1.0.0" };
 const headers = { "Cache-Control": "no-store" };
 
 export function GET() {
