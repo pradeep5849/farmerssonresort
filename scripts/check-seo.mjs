@@ -257,6 +257,31 @@ try {
   assert.ok(homeMarkup.includes(`name="robots" content="${indexable ? "index, follow" : "noindex, nofollow"}"`));
   assert.ok(homeMarkup.includes('"@id":"https://farmerssonresort.com/#resort"'));
   assert.ok(homeMarkup.includes('"url":"https://farmerssonresort.com"'));
+  const md = await fetch(origin + "/", {headers: {Accept: "text/markdown"}});
+  assert.match(md.headers.get("content-type") || "", /text\/markdown/);
+  const guide = await md.text();
+  assert.ok(guide.includes("Farmers Son Resort") && guide.includes("573214"));
+  assert.equal(await (await request("/guide.md")).text(), guide);
+  assert.match((await request("/")).headers.get("content-type") || "", /text\/html/);
+  const card = await (await request("/.well-known/mcp/server-card.json")).json();
+  const endpoint = new URL(card.transport.endpoint);
+  assert.equal(endpoint.origin, "https://farmerssonresort.com");
+  const rpc = async (method, params = {}) => {
+    const res = await fetch(origin + endpoint.pathname, {
+      method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json, text/event-stream"},
+      body: JSON.stringify({jsonrpc: "2.0", id: 1, method, params}),
+    });
+    assert.equal(res.status, 200);
+    return res.json();
+  };
+  assert.deepEqual((await rpc("initialize", {protocolVersion: card.protocolVersion, capabilities: {}, clientInfo: {name: "ci", version: "1"}})).result.serverInfo, card.serverInfo);
+  const { tools } = (await rpc("tools/list")).result;
+  assert.equal(tools.length, 3);
+  for (const tool of tools) {
+    const answer = await rpc("tools/call", {name: tool.name, arguments: {}});
+    assert.ok(guide.includes(answer.result.content[0].text));
+  }
+  assert.equal((await rpc("tools/call", {name: "unknown"})).error.code, -32602);
   const robots = await (await request("/robots.txt")).text();
   assert.ok(robots.includes(indexable ? "Allow: /" : "Disallow: /"));
   assert.equal(robots.includes("Sitemap: https://farmerssonresort.com/sitemap.xml"), indexable);
