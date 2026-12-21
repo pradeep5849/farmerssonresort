@@ -3,7 +3,7 @@ import VisitorTools from "@/components/visitor-tools";
 import Header from "@/components/header";
 import { Footer } from "@/components/sections";
 import Analytics from "@/components/analytics";
-import { siteUrl, indexingEnabled, business } from "@/lib/site";
+import { siteUrl, indexingEnabled } from "@/lib/site";
 import { schema } from "@/lib/resort-schema";
 import { searchMetadata } from "@/lib/search-metadata";
 import "./globals.css";
