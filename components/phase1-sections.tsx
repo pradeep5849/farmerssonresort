@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Photo, Heading } from "@/components/sections";
 import { business, whatsapp, stays, stayPrice } from "@/lib/site";
@@ -116,12 +117,20 @@ export function AccommodationComparison() {
     </section>
   );
 }
+const dayPool = "/hero-media/pool-v1-480/ 480w, /hero-media/pool-v1-720/ 720w, /hero-media/pool-v1-960/ 960w";
 export function DayOuting() {
   return (
     <>
       <section className="section-pad">
         <div className="editorial-pair">
-          <Photo name="pool-slide-and-gardens" priority />
+          <link rel="preload" as="image" type="image/avif" media="(max-width: 700px)"
+            imageSrcSet={dayPool} imageSizes="90vw" fetchPriority="high" />
+          <picture className="day-pool">
+            <source type="image/avif" media="(max-width: 700px)" srcSet={dayPool} sizes="90vw" />
+            <Image src="/images/hero/pool.webp" width={1440} height={1440}
+              alt="Swimming pool and changing rooms at Farmers Son Resort"
+              loading="eager" fetchPriority="high" sizes="(max-width: 700px) 90vw, 45vw" />
+          </picture>
           <div>
             <span className="eyebrow">A BREAK WITHOUT THE OVERNIGHT BAG</span>
             <h2>
