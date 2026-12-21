@@ -1,19 +1,14 @@
 "use client";
 import { useState, useEffect } from "react";
 import Script from "next/script";
-// Existing public tag destinations recovered from the WordPress site.
-// An explicit empty environment value disables its corresponding default.
-const measurementIds = (process.env.NEXT_PUBLIC_GA4_ID ??
-  "G-21G0CQWB3N,G-9VM6WEBNRL,G-DJMMRPX0XE")
-  .split(",")
-  .map((value) => value.trim())
-  .filter((value) => /^G-[A-Z0-9]+$/.test(value));
+// Use one GA4 stream. An explicit empty override disables Analytics.
+const measurementId = (process.env.NEXT_PUBLIC_GA4_ID ?? "G-9VM6WEBNRL").trim();
 const configuredAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "AW-959457746";
 const label = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL ?? "";
 const emailAdsId = /^AW-\d+\/[\w-]+$/.test(label) ? label.split("/")[0] : undefined;
 const destinations = [
   ...new Set([
-    ...measurementIds,
+    ...(/^G-[A-Z0-9]+$/.test(measurementId) ? [measurementId] : []),
     ...[configuredAdsId, emailAdsId].filter((value) => value && /^AW-\d+$/.test(value)),
   ]),
 ];
