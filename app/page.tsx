@@ -13,7 +13,7 @@ import {
 } from "@/components/sections";
 import { QuickActions } from "@/components/phase1-sections";
 import BookingLink from "@/components/booking-link";
-import { business, siteUrl, whatsapp } from "@/lib/site";
+import { business, siteUrl, stays, whatsapp } from "@/lib/site";
 export default function Home() {
   return (
     <>
@@ -26,7 +26,27 @@ export default function Home() {
             "@id": `${siteUrl}/#website`,
             url: `${siteUrl}/`,
             name: business.name,
-            publisher: { "@id": `${siteUrl}/#resort` },
+            publisher: {
+              "@id": siteUrl + "/#resort",
+              "@type": "Organization",
+              name: business.name,
+              url: siteUrl,
+              telephone: business.phone,
+              email: business.email,
+              sameAs: [business.reviews, "https://www.google.com/maps?cid=3326350008580026833"],
+              makesOffer: stays.map(stay => ({
+                "@type": "Offer",
+                url: siteUrl + "/accommodation/",
+                itemOffered: { "@type": "Service", name: stay.name },
+                priceSpecification: {
+                  "@type": "UnitPriceSpecification",
+                  priceCurrency: "INR",
+                  price: stay.price,
+                  unitText: stay.unit,
+                  description: "Indicative per-person daily rate. Confirm occupancy, dates and final price directly.",
+                },
+              })),
+            },
           }).replace(/</g, "\\u003c"),
         }}
       />
@@ -77,6 +97,20 @@ export default function Home() {
         <p>
           Visiting with children? Check age limits and supervised sessions for your dates
           when you ask about <Link className="underlined-link" href="/activity-tariffs/">adventure activities and prices</Link>.
+        </p>
+      </section>
+      <section className="section-pad" aria-labelledby="visit-options">
+        <h2 id="visit-options">Day visit or overnight stay?</h2>
+        <p>
+          A <Link className="underlined-link" href="/day-outing/">day outing</Link> runs from {business.dayVisitHours}.
+          For an overnight stay, check in at {business.stayCheckIn} and check out at {business.stayCheckOut} the following morning.
+        </p>
+        <p>
+          Comparing a tent with a cottage? The published rates are per person per day.
+          Multiply the rate by the number of adults before comparing options.
+          For a family quote, share your dates, children’s ages and preferred room with the{" "}
+          <Link className="underlined-link" href="/contact-us/">resort team</Link>.
+          Check the <Link className="underlined-link" href="/activity-tariffs/">separate activity charges</Link> before setting your budget.
         </p>
       </section>
       <StaySection />

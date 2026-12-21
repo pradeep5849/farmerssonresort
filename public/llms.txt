@@ -2,6 +2,9 @@
 
 > Resort and camping destination in Sakleshpur, Karnataka, India. Use the official pages below for current information and direct enquiries.
 
+## Visitor guide
+
+- [Official Markdown guide](https://farmerssonresort.com/guide.md): Stay rates per person, hours, directions and selected activity charges. Confirm final rates and availability with the resort.
 - [Farmers Son Resort](https://farmerssonresort.com/): Overview and resort photos.
 - [Accommodation](https://farmerssonresort.com/accommodation/): Current stay options and comparisons.
 - [Activities and tariffs](https://farmerssonresort.com/activity-tariffs/): Activities, published prices and their units.
@@ -10,3 +13,12 @@
 - [Facilities and experiences](https://farmerssonresort.com/facilities-experiences/): Facilities and resort activities.
 - [Contact and directions](https://farmerssonresort.com/contact-us/): Direct enquiry, postal address and directions.
 - [Booking and travel FAQs](https://farmerssonresort.com/faq-page/): Booking information and common visitor questions.
+
+## Identity and policies
+
+- [About the resort](https://farmerssonresort.com/about-us/): Resort story.
+- [Privacy](https://farmerssonresort.com/privacy/): Visitor privacy information.
+
+## Tools
+
+- [MCP Server Card](https://farmerssonresort.com/.well-known/mcp/server-card.json): Read-only visitor information. No reservations or customer data.

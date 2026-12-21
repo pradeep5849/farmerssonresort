@@ -1,0 +1,26 @@
+{
+  "name": "farmers-son-resort",
+  "version": "1.0",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "farmers-son-resort",
+    "title": "Farmers Son Resort visitor guide",
+    "version": "1.0.0"
+  },
+  "description": "Read-only stay comparisons, directions and activities. No availability, customer data or bookings.",
+  "documentationUrl": "https://farmerssonresort.com/guide.md",
+  "url": "https://farmerssonresort.com/mcp/",
+  "endpoint": "https://farmerssonresort.com/mcp/",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://farmerssonresort.com/mcp/"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false
+  }
+}

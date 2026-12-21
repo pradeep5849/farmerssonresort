@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import VisitorTools from "@/components/visitor-tools";
 import Header from "@/components/header";
 import { Footer } from "@/components/sections";
 import Analytics from "@/components/analytics";
@@ -25,6 +26,9 @@ const schema = {
   "@id": siteUrl + "/#resort",
   name: business.name,
   url: siteUrl,
+  alternateName: "Farmers Son Resort & Adventurous Sports",
+  geo: { "@type": "GeoCoordinates", latitude: 12.9718539, longitude: 75.9273688 },
+  hasMap: "https://www.google.com/maps?cid=3326350008580026833",
   telephone: business.phone,
   logo: publicAssetOrigin + brand.src,
   email: business.email,
@@ -41,6 +45,7 @@ const schema = {
     "https://www.instagram.com/farmerssoncamping/",
     "https://youtube.com/@farmerssonresortadventurou2065",
     business.reviews,
+    "https://www.google.com/maps?cid=3326350008580026833",
   ],
   amenityFeature: [
     {
@@ -82,6 +87,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Header />
+        {indexingEnabled && <VisitorTools />}
         <main id="main-content">{children}</main>
         <Footer analytics={<Analytics launchEnabled={indexingEnabled} />} />
         <script
