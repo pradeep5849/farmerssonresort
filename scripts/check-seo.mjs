@@ -283,6 +283,13 @@ try {
   }
   assert.equal((await rpc("tools/call", {name: "unknown"})).error.code, -32602);
   const robots = await (await request("/robots.txt")).text();
+  assert.equal(robots.includes("Content-Signal: search=yes, ai-input=yes, ai-train=no"), indexable);
+  const publisher = [...homeMarkup.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => JSON.parse(match[1]))
+    .find((entity) => entity["@type"] === "Organization");
+  assert.equal(publisher["@id"], lodging[0]["@id"]);
+  assert.deepEqual(publisher.address, lodging[0].address);
+  assert.ok(publisher.makesOffer.length > 0);
   assert.ok(robots.includes(indexable ? "Allow: /" : "Disallow: /"));
   assert.equal(robots.includes("Sitemap: https://farmerssonresort.com/sitemap.xml"), indexable);
   const sitemap = await (await request("/sitemap.xml")).text();
