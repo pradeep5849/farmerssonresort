@@ -1,3 +1,4 @@
+import { schema } from "@/lib/resort-schema";
 import HeroCarousel from "@/components/hero-carousel";
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
@@ -26,15 +27,40 @@ export default function Home() {
             "@id": `${siteUrl}/#website`,
             url: `${siteUrl}/`,
             name: business.name,
-            publisher: {
-              "@id": siteUrl + "/#resort",
-              "@type": "Organization",
-              name: business.name,
-              url: siteUrl,
-              telephone: business.phone,
-              email: business.email,
-              sameAs: [business.reviews, "https://www.google.com/maps?cid=3326350008580026833"],
-              makesOffer: stays.map(stay => ({
+            publisher: { "@id": schema["@id"] },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": siteUrl + "/#home",
+            url: siteUrl + "/",
+            name: business.name,
+            isPartOf: { "@id": siteUrl + "/#website" },
+            mainEntity: { "@id": schema["@id"] },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@id": schema["@id"],
+            "@type": "Organization",
+            name: schema.name,
+            url: schema.url,
+            telephone: schema.telephone,
+            logo: schema.logo,
+            image: schema.image,
+            email: schema.email,
+            address: schema.address,
+            sameAs: schema.sameAs,
+            makesOffer: stays.map(stay => ({
                 "@type": "Offer",
                 url: siteUrl + "/accommodation/",
                 itemOffered: { "@type": "Service", name: stay.name },
@@ -46,7 +72,6 @@ export default function Home() {
                   description: "Indicative per-person daily rate. Confirm occupancy, dates and final price directly.",
                 },
               })),
-            },
           }).replace(/</g, "\\u003c"),
         }}
       />
