@@ -147,7 +147,7 @@ test("mobile menu remains readable with the original logo header", async ({
 });
 
 test("responsive hero assets keep AVIF type and versioned cache policy", async ({ request }) => {
-  for (const width of [480, 720, 768, 960]) {
+  for (const width of [480, 720, 768, 828, 960]) {
     const response = await request.get(`/hero-media/pool-v1-${width}/`);
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toBe("image/avif");
@@ -155,4 +155,31 @@ test("responsive hero assets keep AVIF type and versioned cache policy", async (
     expect((await response.body()).subarray(4, 12).toString()).toBe("ftypavif");
   }
   expect((await request.get("/hero-media/unknown/")).status()).toBe(404);
+});
+
+test("2x phone preloads one correctly sized pool AVIF", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+  });
+  try {
+    const pool: string[] = [];
+    page.on("request", (req) => {
+      const url = new URL(req.url());
+      if (url.pathname.startsWith("/hero-media/pool-") ||
+          url.searchParams.get("url") === "/images/hero/pool.webp") {
+        pool.push(url.pathname);
+      }
+    });
+    await page.goto("/");
+    const hero = page.locator(".hero-slide.is-active img");
+    await hero.evaluate((img: HTMLImageElement) => img.decode());
+    expect(pool).toEqual(["/hero-media/pool-v1-828/"]);
+    const source = page.locator(".hero-slides picture source").first();
+    const preload = page.locator('link[rel="preload"][imagesrcset*="pool-v1-828"]').first();
+    await expect(preload).toHaveAttribute("imagesrcset", (await source.getAttribute("srcset"))!);
+  } finally {
+    await page.close();
+  }
 });
