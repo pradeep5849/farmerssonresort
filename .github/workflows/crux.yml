@@ -1,0 +1,120 @@
+name: TECH-08 field vitals
+on:
+  workflow_dispatch:
+  push:
+    branches: [audit/tech08-crux]
+    paths: [.github/workflows/crux.yml]
+permissions: {}
+jobs:
+  field:
+    if: github.repository == 'pradeep5849/farmerssonresort' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/audit/tech08-crux')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read Google field records and probe PSI quota
+        env:
+          CRUX_API_KEY: ${{ secrets.CRUX_API_KEY }}
+        run: |
+          python3 -I - <<'PY'
+          import os, json, urllib.request as http, urllib.error, math, datetime, sys
+
+          class NoRedirect(http.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          client = http.build_opener(NoRedirect())
+          secret = os.environ.pop('CRUX_API_KEY', '')
+          if not secret:
+              sys.exit('Missing CRUX_API_KEY')
+          root = 'https://farmerssonresort.com'
+          paths = [None, '/', '/accommodation/', '/activity-tariffs/', '/facilities-experiences/',
+                   '/day-outing/', '/group-packages/', '/contact-us/']
+          metrics = ['largest_contentful_paint', 'interaction_to_next_paint', 'cumulative_layout_shift']
+          failed = False
+
+          def query(url, payload=None):
+              data = json.dumps(payload).encode() if payload else None
+              try:
+                  req = http.Request(url, data, {'X-Goog-Api-Key': secret, 'Content-Type': 'application/json'})
+                  with client.open(req, timeout=110) as response:
+                      return '200', json.load(response)
+              except urllib.error.HTTPError as e:
+                  try:
+                      err = json.load(e)['error']
+                      if e.code == 404 and err.get('status') == 'NOT_FOUND' and 'data' in err.get('message','').lower():
+                          return 'NO_RECORD', {}
+                      if e.code == 429 or err.get('status') == 'RESOURCE_EXHAUSTED':
+                          return 'QUOTA', {}
+                      for detail in err.get('details', []):
+                          reason = detail.get('reason')
+                          if reason in ('SERVICE_DISABLED','API_KEY_SERVICE_BLOCKED','API_KEY_INVALID','API_KEY_IP_ADDRESS_BLOCKED','API_KEY_HTTP_REFERRER_BLOCKED'):
+                              return reason, {}
+                  except Exception:
+                      pass
+                  return 'HTTP_' + str(e.code), {}
+              except Exception:
+                  return 'REQUEST_ERROR', {}
+
+          def date(d):
+              return datetime.date(d['year'],d['month'],d['day']).isoformat()
+
+          def number(x):
+              if x is None:
+                  return None
+              val = float(x)
+              return val if math.isfinite(val) and val >= 0 else None
+
+          def emit(row):
+              print('FIELD ' + json.dumps(row), flush=True)
+
+          def check(device, path, history):
+              scope = {'origin':root} if path is None else {'url':root+path}
+              kind = 'history' if history else 'current'
+              base = [kind,device,path or 'origin']
+              method = 'queryHistoryRecord' if history else 'queryRecord'
+              status, obj = query('https://chromeuxreport.googleapis.com/v1/records:'+method,
+                                  dict(scope,formFactor=device,metrics=metrics))
+              if status != '200':
+                  emit(base+[status])
+                  return status
+              try:
+                  rec = obj['record']
+                  key = rec['key']
+                  if any(key.get(k)!=v for k,v in scope.items()) or key.get('formFactor')!=device:
+                      raise ValueError()
+                  periods = rec['collectionPeriods'] if history else [rec['collectionPeriod']]
+                  if not periods:
+                      raise ValueError()
+                  rows = []
+                  for i,period in enumerate(periods):
+                      vals = []
+                      for name in metrics:
+                          m = rec['metrics'].get(name,{})
+                          x = m.get('percentilesTimeseries',{}).get('p75s',[None]*len(periods))[i] if history else m.get('percentiles',{}).get('p75')
+                          vals.append(number(x))
+                      state = 'INCOMPLETE' if None in vals else ('PASS' if all(x<=y for x,y in zip(vals,[2500,200,.1])) else 'FAIL')
+                      rows.append(base+[state,date(period['firstDate']),date(period['lastDate'])]+vals)
+                  for row in rows:
+                      emit(row)
+                  return '200'
+              except Exception:
+                  emit(base+['INVALID_RESPONSE'])
+                  return 'INVALID_RESPONSE'
+
+          for history in [False, True]:
+              for path in paths:
+                  for device in ['PHONE','DESKTOP']:
+                      result = check(device,path,history)
+                      if result not in ('200','NO_RECORD'):
+                          failed = True
+                          break
+                  else:
+                      continue
+                  break
+          status, psi = query('https://pagespeedonline.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Ffarmerssonresort.com%2F&strategy=mobile')
+          if status=='200' and not psi.get('lighthouseResult'):
+              status='INVALID_RESPONSE'
+          emit(['PSI','PHONE','/',status])
+          if failed or status!='200':
+              sys.exit('Review sanitized API statuses. Missing data is not a passing score.')
+          PY
