@@ -4,7 +4,7 @@ import { join } from "node:path";
 // The hosting layer serves public AVIF files as text/plain. Keep the original
 // optimized bytes and versioned URL, but let Next own the response headers.
 const assets = new Map<string, string>(
-  [480, 720, 768, 960].map((width) => [
+  [480, 720, 768, 828, 960].map((width) => [
     `pool-v1-${width}`,
     join(process.cwd(), "public", "images", "hero", `pool-v1-${width}.avif`),
   ] as const),

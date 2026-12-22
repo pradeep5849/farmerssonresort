@@ -202,3 +202,18 @@ test("all seven accommodation posters keep their full aspect ratio on mobile and
     page.locator("#pinewood-cottages > .stay-card-poster"),
   ).toHaveAttribute("href", "/accommodation/#pinewood-cottages");
 });
+
+test("tariff cards reflow at 320 CSS pixels without page scrolling sideways", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/activity-tariffs/");
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const cards = page.locator(".tariff-grid article");
+  await expect(cards.first()).toBeVisible();
+  expect(await cards.evaluateAll(nodes => nodes.every(node =>
+    node.getBoundingClientRect().right <= document.documentElement.clientWidth &&
+    node.scrollWidth <= node.clientWidth
+  ))).toBe(true);
+  expect(await page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth
+  )).toBe(0);
+});
