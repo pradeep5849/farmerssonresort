@@ -316,6 +316,12 @@ try {
   await batch([...Object.keys(verifiedMetadata), ...archives.map(a => a.path).filter(path => path !== "/blogs/")], async path => {
     const source = await (await request(path)).text();
     assert.equal(source.includes("max-image-preview:large"), indexable, path);
+    const headings = [...source.matchAll(/<h([1-6])\b/g)].map(m => Number(m[1]));
+    assert.equal(headings.filter(level => level === 1).length, 1, path);
+    assert.ok(headings.every((level, i) => level <= (headings[i - 1] ?? 0) + 1), path);
+    const description = source.match(/name="description" content="([^"]*)"/)?.[1] ?? "";
+    const length = description.replace(/&(?:amp|quot|lt|gt|#x27);/g, "_").length;
+    assert.ok(length >= 70 && length <= 160, "Description length: " + path);
     if (["/privacy/", "/site-map/"].includes(path)) return;
     const cover = source.match(/property="og:image" content="([^"]+)"/)?.[1];
     assert.ok(cover, path);
@@ -347,7 +353,7 @@ try {
     '/videos/resort-welcome.mp4"'));
   assert.ok(homeMarkup.includes('"@type":"WebSite"'));
   const curated = archives.filter(a => a.curated);
-  assert.equal(curated.length, 7);
+  assert.equal(curated.length, 8);
   for (const a of curated) {
     const body = await (await request(a.path)).text();
     assert.ok(body.includes("<h1>" + a.title + "</h1>"), a.path);

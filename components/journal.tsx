@@ -7,6 +7,7 @@ type Inline = { text: string; href?: string };
 type Block = {
   type: string;
   nodes?: Inline[];
+  compact?: boolean;
   id?: string;
   src?: string;
   alt?: string;
@@ -38,7 +39,7 @@ export function RichArticle({ blocks }: { blocks: Block[] }) {
       elements.push(<ul key={start}>{items}</ul>);
     } else if (b.type === "h2")
       elements.push(
-        <h2 key={i} id={b.id}>
+        <h2 key={i} id={b.id} className={b.compact ? "compact-heading" : undefined}>
           {inline(b.nodes)}
         </h2>,
       );
