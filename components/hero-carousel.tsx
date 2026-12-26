@@ -1,4 +1,5 @@
 "use client";
+import { preload } from "react-dom";
 import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
@@ -18,6 +19,14 @@ const { props: poolImage } = getImageProps({
   className: "hero-photo",
 });
 export default function HeroCarousel({ children }: { children: ReactNode }) {
+  preload("/hero-media/pool-v1-828/", {
+    as: "image",
+    type: "image/avif",
+    media: mobileHeroMedia,
+    imageSrcSet: mobilePoolSrcSet,
+    imageSizes: "100vw",
+    fetchPriority: "high",
+  });
   const [index, setIndex] = useState(0);
   const [ready, setReady] = useState([0]);
   const [primaryLoaded, setPrimaryLoaded] = useState(false);
@@ -98,8 +107,6 @@ export default function HeroCarousel({ children }: { children: ReactNode }) {
           move(index + (dx < 0 ? 1 : -1));
       }}
     >
-      <link rel="preload" as="image" type="image/avif" media={mobileHeroMedia}
-        imageSrcSet={mobilePoolSrcSet} imageSizes="100vw" fetchPriority="high" />
       <link rel="preload" as="image" media="(width > 600px)" href={poolImage.src}
         imageSrcSet={poolImage.srcSet} imageSizes={poolImage.sizes} fetchPriority="high" />
       <div className="hero-slides">

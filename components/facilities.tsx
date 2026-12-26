@@ -1,3 +1,4 @@
+import { PoolPhoto } from "./phase1-sections";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -28,7 +29,7 @@ export function Facilities() {
       </nav>
       <section id="swimming" className="section-pad facility-section">
         <div className="editorial-pair">
-          <Photo name="resort-swimming-pool" priority unoptimized />
+          <PoolPhoto />
           <div>
             <span className="eyebrow">01 / MAKE A SPLASH</span>
             <h2>

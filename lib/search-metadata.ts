@@ -21,12 +21,16 @@ const pageImages: Record<string, string> = {
   "/gallery-pinterest/": "pinewood-cottages-exterior",
   "/contact-us/": "resort-garden-walkway",
   "/faq-page/": "garden-heart-installation",
-  "/facilities-experiences/": "resort-swimming-pool",
-  "/group-packages/": "resort-dining-hall",
+
 };
 
 export function primaryPhoto(path: string): SocialImage | undefined {
-  if (path === "/day-outing/") return {
+  if (path === "/group-packages/") return {
+    src: "/images/group-dining-hall.webp",
+    alt: "Covered group dining hall with wooden tables and chairs",
+    width: 1296, height: 2304,
+  };
+  if (path === "/day-outing/" || path === "/facilities-experiences/") return {
     src: "/images/hero/pool.webp",
     alt: "Swimming pool and changing rooms at Farmers Son Resort in Sakleshpur",
     width: 1440, height: 1440,

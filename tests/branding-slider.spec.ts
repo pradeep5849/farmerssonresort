@@ -177,7 +177,7 @@ test("2x phone preloads one correctly sized pool AVIF", async ({ browser, baseUR
     await hero.evaluate((img: HTMLImageElement) => img.decode());
     expect(pool).toEqual(["/hero-media/pool-v1-828/"]);
     const source = page.locator(".hero-slides picture source").first();
-    const preload = page.locator('link[rel="preload"][imagesrcset*="pool-v1-828"]').first();
+    const preload = page.locator('head link[rel="preload"][imagesrcset*="pool-v1-828"]').first();
     await expect(preload).toHaveAttribute("imagesrcset", (await source.getAttribute("srcset"))!);
   } finally {
     await page.close();

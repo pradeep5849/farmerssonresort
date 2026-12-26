@@ -7,6 +7,8 @@ out
 .DS_Store
 
 *.tsbuildinfo
+/public/images/group-dining-hall.webp
+/public/images/1003554309.webp
 
 playwright-report/
 test-results/
