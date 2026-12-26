@@ -10,7 +10,7 @@ export default function Brand({ priority = false }: { priority?: boolean }) {
         width={brand.width}
         height={brand.height}
         loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "auto" : "low"}
+        fetchPriority="low"
         unoptimized
       />
     </Link>
