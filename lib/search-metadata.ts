@@ -16,7 +16,7 @@ const defaultImage = media.find((image) => image.src === "/images/pinewood-cotta
 const pageImages: Record<string, string> = {
   "/": "pool-slide-and-gardens",
   "/about-us/": "bamboo-cabins-exterior",
-  "/accommodation/": "pinewood-cottage-bedroom",
+  "/accommodation/": "pinewood-cottages-exterior",
   "/activity-tariffs/": "giant-chess-board",
   "/gallery-pinterest/": "pinewood-cottages-exterior",
   "/contact-us/": "resort-garden-walkway",

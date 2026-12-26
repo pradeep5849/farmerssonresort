@@ -338,6 +338,9 @@ export default async function Page({
           <StaySection full />
           <AccommodationComparison />
           <section className="section-pad">
+            <div className="guide-photo">
+              <Photo name="pinewood-cottages-exterior" sizes="(max-width: 700px) 90vw, 660px" />
+            </div>
             <p>When comparing homestays in Sakleshpur, check sleeping arrangements first.
               At <Link href="/" className="underlined-link">Farmers Son Resort</Link>, alpine tents sleep two and army tents offer shared accommodation.</p>
             <h2>Which tent should you choose?</h2>
@@ -424,7 +427,7 @@ export default async function Page({
           <BookingFaqs />
           <section className="section-pad">
             <h2>Travelling to Sakleshpur</h2>
-            <div className="faq-photo">
+            <div className="guide-photo">
               <Photo name="garden-heart-installation" sizes="(max-width: 700px) 90vw, 660px" />
             </div>
             <div className="faq-list">

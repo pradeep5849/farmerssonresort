@@ -2535,11 +2535,11 @@ tbody tr:nth-child(even) {
   object-fit: cover;
 }
 
-.faq-photo {
+.guide-photo {
   max-width: 660px;
   margin: 1.5rem auto;
 }
-.faq-photo img {
+.guide-photo img {
   display: block;
   width: 100%;
   height: auto;

@@ -134,3 +134,17 @@ test("approved homepage copy and resort identity", async ({ page }) => {
     postalCode: "573214",
   });
 });
+
+test("mobile stay and gallery previews are visible without opening a disclosure", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ["/accommodation/", "/gallery-pinterest/"]) {
+    await page.goto(path);
+    const cover = await page.locator('meta[property="og:image"]').getAttribute("content");
+    const filename = new URL(cover!).pathname.split("/").pop();
+    const photo = page.locator(`main img[src*="${filename}"]`).first();
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toBeVisible();
+    await expect(photo).toHaveAttribute("alt", /\S/);
+    await expect.poll(() => photo.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+});

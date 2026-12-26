@@ -81,7 +81,7 @@ export default function Gallery() {
               src={m.src}
               loading={i === 0 ? "eager" : "lazy"}
               fetchPriority={i === 0 ? "high" : "auto"}
-              alt=""
+              alt={m.alt}
               aria-hidden="true"
               width={m.width}
               height={m.height}
