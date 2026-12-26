@@ -9,6 +9,14 @@ const assets = new Map<string, string>(
     join(process.cwd(), "public", "images", "hero", `pool-v1-${width}.avif`),
   ] as const),
 );
+// Prebuild the five immutable responses, retaining the explicit AVIF MIME type.
+export function generateStaticParams() {
+  return Array.from(assets.keys(), asset => ({ asset }));
+}
+
+export const dynamicParams = false;
+export const dynamic = "force-static";
+
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ asset: string }> },

@@ -346,8 +346,15 @@ try {
     (indexable ? "https://farmerssonresort.com" : "https://farmerssonresort.in") +
     '/videos/resort-welcome.mp4"'));
   assert.ok(homeMarkup.includes('"@type":"WebSite"'));
-  const archive = await (await request("/category/camping-story/")).text();
-  assert.ok(archive.includes('content="Camping story: 3 entries in the Farmers Son Resort travel journal.'));
+  const curated = archives.filter(a => a.curated);
+  assert.equal(curated.length, 7);
+  for (const a of curated) {
+    const body = await (await request(a.path)).text();
+    assert.ok(body.includes("<h1>" + a.title + "</h1>"), a.path);
+    assert.ok(body.includes('name="description" content="' + a.description + '"'), a.path);
+    assert.equal(new Set(a.postSlugs).size, a.total);
+    for (const slug of a.postSlugs) assert.ok(body.includes('href="/' + slug + '/"'), slug);
+  }
   const rss = await (await request("/feed/")).text();
   assert.equal(
     (rss.match(/<item>/g) || []).length,

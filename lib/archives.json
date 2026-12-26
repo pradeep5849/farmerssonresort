@@ -45,47 +45,56 @@
   {
     "path": "/category/camping-story/",
     "basePath": "/category/camping-story/",
-    "title": "Camping story",
-    "description": "Explore articles from the Farmers Son Resort travel journal.",
+    "title": "Historic Sites Near Sakleshpur",
+    "description": "Explore the ruins of Shettihalli Church, the hilltop walls of Manjarabad Fort and the carved monuments of Shravanabelagola.",
     "kind": "category",
     "page": 1,
     "pages": 1,
     "postSlugs": [
+      "shettihalli-rosary-church",
+      "halebidu-hoysaleswara-temple",
       "floating-church-shettihalli-hassan-sakleshpur",
       "manjarabad-fort-sakleshpur",
       "shravanabelagola-temple-detour-bangalore-sakleshpur"
     ],
-    "total": 3
+    "total": 5,
+    "curated": true
   },
   {
     "path": "/category/digital-nomad/",
     "basePath": "/category/digital-nomad/",
-    "title": "Digital Nomad",
-    "description": "Explore articles from the Farmers Son Resort travel journal.",
+    "title": "Hassan District Road Trips",
+    "description": "Plan a road trip through Hassan district with stops at Shravanabelagola, Manjarabad Fort and Shettihalli Church.",
     "kind": "category",
     "page": 1,
     "pages": 1,
     "postSlugs": [
+      "shravanabelagola-temple-detour-bangalore-sakleshpur",
+      "gorur-dam",
+      "yagachi-dam",
       "floating-church-shettihalli-hassan-sakleshpur",
-      "manjarabad-fort-sakleshpur",
-      "shravanabelagola-temple-detour-bangalore-sakleshpur"
+      "manjarabad-fort-sakleshpur"
     ],
-    "total": 3
+    "total": 5,
+    "curated": true
   },
   {
     "path": "/category/equipment/",
     "basePath": "/category/equipment/",
-    "title": "Equipment",
-    "description": "Explore articles from the Farmers Son Resort travel journal.",
+    "title": "Hill Forts and Temple Architecture",
+    "description": "Compare the star-shaped fort at Manjarabad with the temple carvings at Belur and Halebidu. Explore more heritage stops around Hassan.",
     "kind": "category",
     "page": 1,
     "pages": 1,
     "postSlugs": [
-      "floating-church-shettihalli-hassan-sakleshpur",
       "manjarabad-fort-sakleshpur",
+      "belur-sri-chennakeshava-temple",
+      "halebidu-hoysaleswara-temple",
+      "floating-church-shettihalli-hassan-sakleshpur",
       "shravanabelagola-temple-detour-bangalore-sakleshpur"
     ],
-    "total": 3
+    "total": 5,
+    "curated": true
   },
   {
     "path": "/category/blog/shettihalli-floating-church-hassan-sakleshpur-tourism/",
@@ -163,15 +172,17 @@
   {
     "path": "/tag/camp-experience/",
     "basePath": "/tag/camp-experience/",
-    "title": "camp experience",
-    "description": "Explore articles from the Farmers Son Resort travel journal.",
+    "title": "Bisle Forest and Valley Views",
+    "description": "See how the forested slopes of Bisle Ghat look from the valley viewpoint and learn about the surrounding wildlife.",
     "kind": "tag",
     "page": 1,
     "pages": 1,
     "postSlugs": [
-      "cozy-beach-campfire"
+      "cozy-beach-campfire",
+      "bisle-ghat-viewpoint"
     ],
-    "total": 1
+    "total": 2,
+    "curated": true
   },
   {
     "path": "/tag/church-submerged-in-water/",
@@ -202,15 +213,17 @@
   {
     "path": "/tag/digital-nomad/",
     "basePath": "/tag/digital-nomad/",
-    "title": "Digital Nomad",
-    "description": "Explore articles from the Farmers Son Resort travel journal.",
+    "title": "Scenic Drives Through Bisle Ghat",
+    "description": "Follow the mountain road from Sakleshpur towards Bisle Ghat and discover the forest scenery along the route.",
     "kind": "tag",
     "page": 1,
     "pages": 1,
     "postSlugs": [
+      "resort-in-sakleshpur-travel-guide",
       "cozy-beach-campfire"
     ],
-    "total": 1
+    "total": 2,
+    "curated": true
   },
   {
     "path": "/tag/floating-church-karnataka/",
@@ -260,7 +273,10 @@
     "page": 1,
     "pages": 1,
     "postSlugs": [
-      "floating-church-shettihalli-hassan-sakleshpur", "belur-sri-chennakeshava-temple", "yagachi-dam", "manjarabad-fort"
+      "floating-church-shettihalli-hassan-sakleshpur",
+      "belur-sri-chennakeshava-temple",
+      "yagachi-dam",
+      "manjarabad-fort"
     ],
     "total": 4
   },
@@ -517,15 +533,17 @@
   {
     "path": "/tag/resorts-in-sakleshpur/",
     "basePath": "/tag/resorts-in-sakleshpur/",
-    "title": "Resorts in Sakleshpur",
-    "description": "Explore articles from the Farmers Son Resort travel journal.",
+    "title": "Sightseeing from Sakleshpur",
+    "description": "Planning a day out from Sakleshpur? Start with the Manjarabad Fort visitor guide and compare nearby places for your weekend itinerary.",
     "kind": "tag",
     "page": 1,
     "pages": 1,
     "postSlugs": [
-      "manjarabad-fort-sakleshpur-travel-guide-2026"
+      "manjarabad-fort-sakleshpur-travel-guide-2026",
+      "top-tourist-places-near-sakleshpur-weekend-getaway"
     ],
-    "total": 1
+    "total": 2,
+    "curated": true
   },
   {
     "path": "/tag/sacred-places-in-south-india/",
@@ -751,15 +769,17 @@
   {
     "path": "/tag/vista-dome-train-route/",
     "basePath": "/tag/vista-dome-train-route/",
-    "title": "Vista Dome Train Route",
-    "description": "Explore articles from the Farmers Son Resort travel journal.",
+    "title": "Manjarabad Fort Hill Views",
+    "description": "Explore the hilltop setting of Manjarabad Fort, its star-shaped walls and the views across the Western Ghats in mist.",
     "kind": "tag",
     "page": 1,
     "pages": 1,
     "postSlugs": [
-      "manjarabad-fort-sakleshpur"
+      "manjarabad-fort-sakleshpur",
+      "misty-manjarabad-fort"
     ],
-    "total": 1
+    "total": 2,
+    "curated": true
   },
   {
     "path": "/tag/weekend-getaways-from-bangalore/",

@@ -25,9 +25,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const a = await getArchive(params);
   if (!a) return {};
-  const label = a.title === "Digital Nomad"
-    ? a.kind === "tag" ? "Digital Nomad topic" : "Digital Nomad articles"
-    : a.title;
+  const label = a.title;
   const pageLabel = a.page > 1 ? ` (page ${a.page})` : "";
   const topic = `${label}${pageLabel}`;
   const description = `${topic}: ${a.total} ${a.total === 1 ? "entry" : "entries"} in the Farmers Son Resort travel journal.`;
@@ -36,7 +34,7 @@ export async function generateMetadata({
   return searchMetadata(
     a.path,
     `${label}${a.page > 1 ? ` · Page ${a.page}` : ""} | Farmers Son Resort`,
-    withExample.length <= 160 ? withExample : description,
+    a.curated ? a.description : withExample.length <= 160 ? withExample : description,
     posts.find(p => p.slug === a.postSlugs[0])?.image,
   );
 }

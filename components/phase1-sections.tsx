@@ -41,7 +41,7 @@ export function QuickActions() {
             <div>
               <h3>{v.title}</h3>
               <p>{v.detail}</p>
-              <Link className="underlined-link" href={v.href}>
+              <Link prefetch={false} className="underlined-link" href={v.href}>
                 {v.title} →
               </Link>
             </div>
@@ -278,7 +278,9 @@ export function GroupPackages() {
     <>
       <section className="section-pad">
         <div className="editorial-pair">
-          <Photo name="resort-dining-hall" priority unoptimized />
+          <Image src="/images/group-dining-hall.webp" width={1296} height={2304}
+            alt="Covered group dining hall with wooden tables and chairs"
+            sizes="(max-width: 700px) 90vw, 45vw" priority />
           <div>
             <span className="eyebrow">GOOD COMPANY, GOOD MEMORIES</span>
             <h2>

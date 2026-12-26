@@ -28,7 +28,9 @@ export function Facilities() {
       </nav>
       <section id="swimming" className="section-pad facility-section">
         <div className="editorial-pair">
-          <Photo name="resort-swimming-pool" priority unoptimized />
+          <Image src="/images/hero/pool.webp" width={1440} height={1440}
+            alt="Swimming pool and changing rooms at Farmers Son Resort in Sakleshpur"
+            sizes="(max-width: 700px) 90vw, 45vw" priority />
           <div>
             <span className="eyebrow">01 / MAKE A SPLASH</span>
             <h2>

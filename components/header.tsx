@@ -32,7 +32,7 @@ export default function Header() {
       <Brand priority />
       <nav className="desktop-nav" aria-label="Main navigation">
         {navigation.map(([n, u]) => (
-          <Link href={u} key={u}>
+          <Link prefetch={false} href={u} key={u}>
             {n}
           </Link>
         ))}
@@ -75,7 +75,7 @@ export default function Header() {
         </summary>
         <nav aria-label="Mobile navigation">
           {navigation.map(([n, u]) => (
-            <Link href={u} key={u} onClick={closeMenu}>
+            <Link prefetch={false} href={u} key={u} onClick={closeMenu}>
               {n}
             </Link>
           ))}
