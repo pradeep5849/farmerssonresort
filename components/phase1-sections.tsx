@@ -128,7 +128,7 @@ export function DayOuting() {
           <picture className="day-pool">
             <source type="image/avif" media="(max-width: 700px)" srcSet={dayPool} sizes="90vw" />
             <Image src="/images/hero/pool.webp" width={1440} height={1440}
-              alt="Swimming pool and changing rooms at Farmers Son Resort"
+              alt="Swimming pool and changing rooms at Farmers Son Resort in Sakleshpur"
               loading="eager" fetchPriority="high" sizes="(max-width: 700px) 90vw, 45vw" />
           </picture>
           <div>

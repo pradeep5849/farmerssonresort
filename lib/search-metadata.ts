@@ -19,7 +19,7 @@ const pageImages: Record<string, string> = {
 };
 const pool = {
   src: "/images/hero/pool.webp",
-  alt: "Swimming pool and changing rooms at Farmers Son Resort",
+  alt: "Swimming pool and changing rooms at Farmers Son Resort in Sakleshpur",
   width: 1440,
   height: 1440,
 };
@@ -48,7 +48,7 @@ export function searchMetadata(
     description,
     alternates: { canonical: path, types: { "application/rss+xml": "/feed/" } },
     openGraph: {
-      title,
+      title: path === "/" ? "Farmers Son Resort Sakleshpur | Cottages, Camping & Swimming" : title,
       description,
       url: path,
       type: "website",

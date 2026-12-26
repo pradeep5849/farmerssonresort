@@ -538,7 +538,7 @@ export function Location({ showVideo = false }: { showVideo?: boolean }) {
     </section>
   );
 }
-export function Contact() {
+export function Contact({ showHomeLink = false }: { showHomeLink?: boolean }) {
   return (
     <section id="contact" className="contact-section section-pad">
       <div className="contact-copy">
@@ -549,6 +549,7 @@ export function Contact() {
           <em>Stay for the feeling.</em>
         </h2>
         <p>
+          {showHomeLink && <>Planning a visit to <Link className="underlined-link" href="/">Farmers Son Resort</Link>? </>}
           Tell us your dates, group size and the kind of break you have in mind.
           Our team will help you choose a stay and confirm the details.
         </p>

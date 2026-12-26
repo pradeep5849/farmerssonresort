@@ -29,7 +29,7 @@ export const guideTools = [
 export const inputSchema = { type: "object", properties: {}, additionalProperties: false };
 export const markdown = [
   "# Farmers Son Resort, Sakleshpur",
-  "Official visitor guide. Rates are indicative. Contact the resort for availability and a final quote.",
+  "Farmers Son Resort offers cottages, cabins and tent camping in Sakleshpur, Karnataka. Check the accommodation and tariff pages for sleeping arrangements, meals and activities. Rates are indicative. Contact the resort for availability and a final quote.",
   "## Overnight stays and camping", stayInfo,
   "## Day visits and directions", visitInfo,
   "## Pool and activities", activityInfo,

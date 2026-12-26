@@ -91,7 +91,7 @@ const pages: Record<
   },
   "contact-us": {
     searchTitle: "Contact & Directions in Sakleshpur",
-    title: "Let’s plan your getaway.",
+    title: "Contact and directions.",
     description:
       "Contact Farmers Son Resort directly for availability, current prices, group bookings and directions to our Sakleshpur property.",
     label: "CONTACT & LOCATION",
@@ -159,6 +159,14 @@ export async function generateMetadata({
     image,
   );
 }
+const stayLinks: Record<string, string> = {
+  "resort-in-sakleshpur-travel-guide": "Explore a stay in Sakleshpur",
+  "top-tourist-places-near-sakleshpur-weekend-getaway": "Explore Farmers Son Resort",
+  "yagachi-dam": "Find a place to stay near Sakleshpur",
+  "gorur-dam": "Plan a Sakleshpur stay",
+  "shravanabelagola-temple-detour-bangalore-sakleshpur": "Explore Farmers Son Resort in Sakleshpur"
+};
+
 export default async function Page({
   params,
 }: {
@@ -221,9 +229,13 @@ export default async function Page({
             <span className="eyebrow">EXPLORE, THEN UNWIND</span>
             <h2>A place to stay while you explore Sakleshpur.</h2>
             <p>
-              Make Farmers Son Resort your base for a local getaway. Compare our
+              {stayLinks[slug] ? (
+                <>Planning a trip? <Link className="underlined-link" href="/">{stayLinks[slug]}</Link>.</>
+              ) : "Make Farmers Son Resort your base for a local getaway."} Compare our
               stays or plan a day outing with your family, friends or group.
             </p>
+            {slug === "belur-sri-chennakeshava-temple" && <p>Also near Belur: <Link className="underlined-link" href="/yagachi-dam/">Yagachi River and Dam</Link>.</p>}
+            {slug === "shettihalli-rosary-church" && <p>Explore another stop near Hassan: <Link className="underlined-link" href="/gorur-dam/">Gorur Dam and the Hemavathi Reservoir</Link>.</p>}
             <div className="action-row">
               <Link href="/accommodation/" className="btn btn-gold">
                 Explore stays →
@@ -277,7 +289,7 @@ export default async function Page({
                   <em>the outdoors.</em>
                 </h2>
                 <p>
-                  Farmers Son Resort & Adventurous Sports welcomes families,
+                  <Link href="/" className="underlined-link">Farmers Son Resort</Link> & Adventurous Sports welcomes families,
                   friends, bikers and groups to Kittaganamane, near Sakleshpur
                   and Hassan. Coffee plantations and greenery set the scene for
                   an easy break.
@@ -313,6 +325,8 @@ export default async function Page({
           <StaySection full />
           <AccommodationComparison />
           <section className="section-pad">
+            <p>When comparing homestays in Sakleshpur, check sleeping arrangements first.
+              At <Link href="/" className="underlined-link">Farmers Son Resort</Link>, alpine tents sleep two and army tents offer shared accommodation.</p>
             <h2>Which tent should you choose?</h2>
             <p>
               Camping as a pair? The <Link className="underlined-link" href="#alpine-tents">alpine tent</Link> sleeps
@@ -344,9 +358,10 @@ export default async function Page({
           <section className="section-pad">
             <h2>How much should you budget for your group?</h2>
             <p>
+              Comparing resorts and homestays? Check whether prices are per guest or per stay.
               For a <Link className="underlined-link" href="/day-outing/">day outing</Link>, ask for
               the total for your visit, including meals and tax. Staying overnight?
-              The <Link className="underlined-link" href="/accommodation/">starting stay rates</Link> are
+              At <Link className="underlined-link" href="/">Farmers Son Resort</Link>, <Link className="underlined-link" href="/accommodation/">starting stay rates</Link> are
               per person per day. A tent for two does not mean one rate covers both guests.
             </p>
             <p>
@@ -369,7 +384,7 @@ export default async function Page({
       )}
       {slug === "contact-us" && (
         <>
-          <Contact />
+          <Contact showHomeLink />
           {process.env.NEXT_PUBLIC_ENQUIRY_TURNSTILE_SITE_KEY && (
             <EmailEnquiryForms siteKey={process.env.NEXT_PUBLIC_ENQUIRY_TURNSTILE_SITE_KEY} />
           )}
@@ -400,7 +415,10 @@ export default async function Page({
               {faqs.map((f) => (
                 <details key={f.question}>
                   <summary>{f.question}</summary>
-                  <p>{f.answer}</p>
+                  <p>{f.answer}
+                    {f.question.startsWith("Are Sakleshpur and") && <Link href="/contact-us/"> Get directions.</Link>}
+                    {f.question.startsWith("What should I check before choosing") && <> Compare <Link href="/accommodation/">stays</Link> and <Link href="/activity-tariffs/">tariffs</Link>.</>}
+                  </p>
                 </details>
               ))}
             </div>

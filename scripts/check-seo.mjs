@@ -125,6 +125,13 @@ try {
       assert.equal((await target(path)).response.status, 200, `Historical destination: ${path}`);
   });
   assert.equal(gapDecisions.seoPairs.length, 38);
+  assert.equal(Object.keys(verifiedMetadata).length, 36, "Commercial, utility and journal pages");
+  for (const field of ["title", "description"]) {
+    assert.equal(new Set(Object.values(verifiedMetadata).map(pair => pair[field])).size, 36, field);
+  }
+  for (const archive of archives) {
+    if (archive.path !== "/blogs/") assert.ok(!verifiedMetadata[archive.path], archive.path);
+  }
   await batch(Object.entries(verifiedMetadata), async ([path, pair]) => {
     const html = await (await request(path)).text();
     const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");

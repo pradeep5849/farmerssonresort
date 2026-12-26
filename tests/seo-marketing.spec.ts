@@ -5,7 +5,7 @@ test("camping title and heading agree with the stay choices and preserve quoted 
 }) => {
   await page.goto("/accommodation/");
   await expect(page).toHaveTitle(
-    "Camping in Sakleshpur, Cottages & Cabins | Farmers Son Resort",
+    "Camping in Sakleshpur | Tents, Cottages & Cabins",
   );
   await expect(page.locator("h1")).toHaveText(
     "Cottages and camping in Sakleshpur.",
@@ -116,4 +116,14 @@ test("owner-confirmed booking times and daily rate basis are visible", async ({
   await expect(page.locator("main")).not.toContainText(
     "times, meals and refreshments are not clearly specified",
   );
+});
+
+test("approved homepage copy and resort identity", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("Resort in Sakleshpur | Homestay in Sakleshpur | Family Resort in Sakleshpur | Farmers Son Resort");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", "Book a budget resort in Sakleshpur with a swimming pool, camping, cottages and adventure activities. Enjoy family stays and homestay experiences in Sakleshpur.");
+  await expect(page.locator("h1")).toHaveText("Farmers Son Resort Sakleshpur");
+  await expect(page.locator(".hero-content > p")).toHaveText("Looking for a resort in Sakleshpur or a homestay experience surrounded by nature? Farmers Son Resort Sakleshpur offers budget-friendly family stays, cottages, camping, a swimming pool and adventure activities.");
+  await expect(page.getByRole("heading", { name: "Resort and Homestay Experiences in Sakleshpur" })).toBeVisible();
+  await expect(page.locator('script[type="application/ld+json"]').first()).toContainText("573214");
 });
