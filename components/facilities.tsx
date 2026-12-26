@@ -1,3 +1,4 @@
+import { PoolPhoto } from "./phase1-sections";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -28,9 +29,7 @@ export function Facilities() {
       </nav>
       <section id="swimming" className="section-pad facility-section">
         <div className="editorial-pair">
-          <Image src="/images/hero/pool.webp" width={1440} height={1440}
-            alt="Swimming pool and changing rooms at Farmers Son Resort in Sakleshpur"
-            sizes="(max-width: 700px) 90vw, 45vw" priority />
+          <PoolPhoto />
           <div>
             <span className="eyebrow">01 / MAKE A SPLASH</span>
             <h2>

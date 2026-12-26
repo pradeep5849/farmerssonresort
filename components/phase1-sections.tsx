@@ -118,19 +118,27 @@ export function AccommodationComparison() {
   );
 }
 const dayPool = "/hero-media/pool-v1-480/ 480w, /hero-media/pool-v1-720/ 720w, /hero-media/pool-v1-960/ 960w";
-export function DayOuting() {
+// Serve the original WebP directly on desktop and prebuilt mobile AVIFs on phones.
+export function PoolPhoto() {
   return (
     <>
-      <section className="section-pad">
-        <div className="editorial-pair">
           <link rel="preload" as="image" type="image/avif" media="(max-width: 700px)"
             imageSrcSet={dayPool} imageSizes="90vw" fetchPriority="high" />
           <picture className="day-pool">
             <source type="image/avif" media="(max-width: 700px)" srcSet={dayPool} sizes="90vw" />
             <Image src="/images/hero/pool.webp" width={1440} height={1440}
               alt="Swimming pool and changing rooms at Farmers Son Resort in Sakleshpur"
-              loading="eager" fetchPriority="high" sizes="(max-width: 700px) 90vw, 45vw" />
+              loading="eager" fetchPriority="high" unoptimized />
           </picture>
+    </>
+  );
+}
+export function DayOuting() {
+  return (
+    <>
+      <section className="section-pad">
+        <div className="editorial-pair">
+          <PoolPhoto />
           <div>
             <span className="eyebrow">A BREAK WITHOUT THE OVERNIGHT BAG</span>
             <h2>
@@ -280,7 +288,7 @@ export function GroupPackages() {
         <div className="editorial-pair">
           <Image src="/images/group-dining-hall.webp" width={1296} height={2304}
             alt="Covered group dining hall with wooden tables and chairs"
-            sizes="(max-width: 700px) 90vw, 45vw" priority />
+            unoptimized priority />
           <div>
             <span className="eyebrow">GOOD COMPANY, GOOD MEMORIES</span>
             <h2>
