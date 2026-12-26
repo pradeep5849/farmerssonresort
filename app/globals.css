@@ -860,10 +860,11 @@ tbody tr:nth-child(even) {
   line-height: 1.95;
   color: var(--muted);
 }
-.article-body h2 {
+.article-body h2:not(.compact-heading) {
   font-size: 34px;
   margin-top: 40px;
 }
+.article-body h2.compact-heading,
 .article-body h3 {
   font-size: 27px;
 }

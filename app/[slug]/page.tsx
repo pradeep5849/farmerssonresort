@@ -219,7 +219,7 @@ export default async function Page({
           <ArticleTopics post={p} />
           {p.image &&
             !p.content.some(
-              (b) => b.type === "image" && b.src === p.image?.src,
+              (b) => b.type === "image" && "src" in b && b.src === p.image?.src,
             ) && <RichArticle blocks={[{ type: "image", ...p.image }]} />}
           <RichArticle blocks={p.content} />
           <p className="fine-print">

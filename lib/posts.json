@@ -1046,13 +1046,14 @@
         ]
       },
       {
-        "type": "h3",
+        "type": "h2",
         "nodes": [
           {
             "text": "Day 1: Bangalore → Sakleshpur (via Heritage & Lakes)"
           }
         ],
-        "id": "day-1-bangalore-sakleshpur-via-heritage-lakes"
+        "id": "day-1-bangalore-sakleshpur-via-heritage-lakes",
+        "compact": true
       },
       {
         "type": "p",
@@ -1143,13 +1144,14 @@
         ]
       },
       {
-        "type": "h3",
+        "type": "h2",
         "nodes": [
           {
             "text": "Day 2: Temples, Hills & Water Adventures"
           }
         ],
-        "id": "day-2-temples-hills-water-adventures"
+        "id": "day-2-temples-hills-water-adventures",
+        "compact": true
       },
       {
         "type": "p",
@@ -1252,13 +1254,14 @@
         ]
       },
       {
-        "type": "h3",
+        "type": "h2",
         "nodes": [
           {
             "text": "Day 3: Hanbal Region – Treks, Forts & Waterfalls"
           }
         ],
-        "id": "day-3-hanbal-region-treks-forts-waterfalls"
+        "id": "day-3-hanbal-region-treks-forts-waterfalls",
+        "compact": true
       },
       {
         "type": "p",
@@ -1365,13 +1368,14 @@
         ]
       },
       {
-        "type": "h3",
+        "type": "h2",
         "nodes": [
           {
             "text": "Day 4: Bisle Ghat Adventure Day"
           }
         ],
-        "id": "day-4-bisle-ghat-adventure-day"
+        "id": "day-4-bisle-ghat-adventure-day",
+        "compact": true
       },
       {
         "type": "p",
@@ -1453,13 +1457,14 @@
         ]
       },
       {
-        "type": "h3",
+        "type": "h2",
         "nodes": [
           {
             "text": "Day 5: Return Journey to Bangalore"
           }
         ],
-        "id": "day-5-return-journey-to-bangalore"
+        "id": "day-5-return-journey-to-bangalore",
+        "compact": true
       },
       {
         "type": "p",
@@ -1566,13 +1571,14 @@
         ]
       },
       {
-        "type": "h3",
+        "type": "h2",
         "nodes": [
           {
             "text": "Important Travel Guidelines for Sakleshpur Visitors"
           }
         ],
-        "id": "important-travel-guidelines-for-sakleshpur-visitors"
+        "id": "important-travel-guidelines-for-sakleshpur-visitors",
+        "compact": true
       },
       {
         "type": "p",
@@ -1615,13 +1621,14 @@
         ]
       },
       {
-        "type": "h3",
+        "type": "h2",
         "nodes": [
           {
             "text": "Why Farmers Son Resort is the Best Resort in Sakleshpur & Hassan"
           }
         ],
-        "id": "why-farmers-son-resort-is-the-best-resort-in-sakleshpur-hassan"
+        "id": "why-farmers-son-resort-is-the-best-resort-in-sakleshpur-hassan",
+        "compact": true
       },
       {
         "type": "p",
@@ -2978,13 +2985,14 @@
     "author": 1,
     "content": [
       {
-        "type": "h3",
+        "type": "h2",
         "nodes": [
           {
             "text": "Highly gracious, pleasant and inspiring"
           }
         ],
-        "id": "highly-gracious-pleasant-and-inspiring"
+        "id": "highly-gracious-pleasant-and-inspiring",
+        "compact": true
       },
       {
         "type": "p",
