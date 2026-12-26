@@ -125,6 +125,13 @@ try {
       assert.equal((await target(path)).response.status, 200, `Historical destination: ${path}`);
   });
   assert.equal(gapDecisions.seoPairs.length, 38);
+  assert.equal(Object.keys(verifiedMetadata).length, 36, "Commercial, utility and journal pages");
+  for (const field of ["title", "description"]) {
+    assert.equal(new Set(Object.values(verifiedMetadata).map(pair => pair[field])).size, 36, field);
+  }
+  for (const archive of archives) {
+    if (archive.path !== "/blogs/") assert.ok(!verifiedMetadata[archive.path], archive.path);
+  }
   await batch(Object.entries(verifiedMetadata), async ([path, pair]) => {
     const html = await (await request(path)).text();
     const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
@@ -304,6 +311,26 @@ try {
     indexable ? 107 : 0,
     "Only canonical pages in sitemap; none in previews",
   );
+  assert.equal((sitemap.match(/<image:loc>/g) || []).length, indexable ? 32 : 0);
+  const covers = new Set();
+  await batch([...Object.keys(verifiedMetadata), ...archives.map(a => a.path).filter(path => path !== "/blogs/")], async path => {
+    const source = await (await request(path)).text();
+    assert.equal(source.includes("max-image-preview:large"), indexable, path);
+    if (["/privacy/", "/site-map/"].includes(path)) return;
+    const cover = source.match(/property="og:image" content="([^"]+)"/)?.[1];
+    assert.ok(cover, path);
+    const asset = new URL(cover).pathname;
+    const visible = source.match(/<(?:img|video)\b[^>]*>/g) || [];
+    assert.ok(visible.some(tag => tag.includes(asset) || tag.includes(encodeURIComponent(asset))), path);
+    assert.ok(source.match(/<script type="application\/ld\+json">.*?<\/script>/gs)?.some(tag => tag.includes(cover)), path);
+    covers.add(asset);
+  });
+  await batch([...covers], async asset => {
+    const result = await request(asset);
+    assert.equal(result.status, 200, asset);
+    assert.match(result.headers.get("content-type"), /^image\//);
+    await result.arrayBuffer();
+  });
   const video = await fetch(origin + "/videos/resort-welcome.mp4", {
     headers: { Range: "bytes=0-1023" },
   });

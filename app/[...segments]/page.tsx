@@ -1,4 +1,4 @@
-import { searchMetadata } from "@/lib/search-metadata";
+import { primaryImageOfPage, searchMetadata } from "@/lib/search-metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -37,6 +37,7 @@ export async function generateMetadata({
     a.path,
     `${label}${a.page > 1 ? ` · Page ${a.page}` : ""} | Farmers Son Resort`,
     withExample.length <= 160 ? withExample : description,
+    posts.find(p => p.slug === a.postSlugs[0])?.image,
   );
 }
 export default async function Archive({
@@ -46,10 +47,12 @@ export default async function Archive({
 }) {
   const a = await getArchive(params);
   if (!a) notFound();
+  const cover = posts.find(p => p.slug === a.postSlugs[0])?.image;
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: a.title,
+    ...(cover ? { primaryImageOfPage: primaryImageOfPage(cover) } : {}),
     url: siteUrl + a.path,
     mainEntity: {
       "@type": "ItemList",

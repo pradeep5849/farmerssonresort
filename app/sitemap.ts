@@ -1,3 +1,4 @@
+import { primaryPhoto } from "@/lib/search-metadata";
 import type { MetadataRoute } from "next";
 import posts from "@/lib/posts.json";
 import archives from "@/lib/archives.json";
@@ -20,9 +21,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/group-packages/",
     "/facilities-experiences/",
   ];
-  const entries: MetadataRoute.Sitemap = core.map((path) => ({
-    url: siteUrl + path,
-  }));
+  const entries: MetadataRoute.Sitemap = core.map((path) => {
+    const photo = primaryPhoto(path);
+    return { url: siteUrl + path, ...(photo ? { images: [siteUrl + photo.src] } : {}) };
+  });
   for (const p of posts)
     entries.push({
       url: `${siteUrl}/${p.slug}/`,

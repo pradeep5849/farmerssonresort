@@ -1,3 +1,4 @@
+import { primaryPhoto, primaryImageOfPage } from "@/lib/search-metadata";
 import { schema } from "@/lib/resort-schema";
 import HeroCarousel from "@/components/hero-carousel";
 import Link from "next/link";
@@ -41,6 +42,7 @@ export default function Home() {
             url: siteUrl + "/",
             name: business.name,
             isPartOf: { "@id": siteUrl + "/#website" },
+            primaryImageOfPage: primaryImageOfPage(primaryPhoto("/")!),
             mainEntity: { "@id": schema["@id"] },
           }).replace(/</g, "\\u003c"),
         }}
@@ -78,15 +80,15 @@ export default function Home() {
       <HeroCarousel>
         <div className="hero-shade" />
         <div className="hero-content">
-          <div className="eyebrow light">
-            <span className="line" /> SAKLESHPUR · KARNATAKA
-          </div>
-          <h1 id="hero-title">
+          <h1 id="hero-title" className="eyebrow light">
+            <span className="line" /> Farmers Son Resort Sakleshpur
+          </h1>
+          <div className="hero-slogan">
             A little wild.
             <br />A lot like <em>home.</em>
-          </h1>
+          </div>
           <p>
-            A family weekend in Sakleshpur, with cottage stays, camping and outdoor adventures.
+            Looking for a resort in Sakleshpur or a homestay experience surrounded by nature? Farmers Son Resort Sakleshpur offers budget-friendly family stays, cottages, camping, a swimming pool and adventure activities.
           </p>
           <div className="hero-actions">
             <Link href="/contact-us/" prefetch={false} className="btn btn-gold">
@@ -112,11 +114,11 @@ export default function Home() {
       <QuickActions />
       <Story />
       <section className="section-pad">
-        <h2>Plan a family adventure in Sakleshpur</h2>
+        <h2>Resort and Homestay Experiences in Sakleshpur</h2>
         <p>
           For a weekend away from Bangalore, start with where everyone will sleep.
           Compare <Link className="underlined-link" href="/accommodation/">cottages, cabins and tents</Link>,
-          then pick one activity to plan around. Try archery or the rope course,
+          check beds and bathrooms, then confirm which meals and activities your rate includes. Try archery or the rope course,
           or leave time for a <Link className="underlined-link" href="/facilities-experiences/#swimming">swim</Link>.
         </p>
         <p>

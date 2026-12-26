@@ -13,7 +13,11 @@ export const metadata: Metadata = {
   ...(indexingEnabled && process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
     : {}),
-  robots: { index: indexingEnabled, follow: indexingEnabled },
+  robots: {
+    index: indexingEnabled,
+    follow: indexingEnabled,
+    ...(indexingEnabled ? { googleBot: { index: true, follow: true, "max-image-preview": "large" as const } } : {}),
+  },
   ...searchMetadata(
     "/",
     "Farmers Son Resort in Sakleshpur | Stays & Adventure",
