@@ -1,3 +1,4 @@
+import { primaryPhoto, primaryImageOfPage } from "@/lib/search-metadata";
 import { schema } from "@/lib/resort-schema";
 import HeroCarousel from "@/components/hero-carousel";
 import Link from "next/link";
@@ -41,6 +42,7 @@ export default function Home() {
             url: siteUrl + "/",
             name: business.name,
             isPartOf: { "@id": siteUrl + "/#website" },
+            primaryImageOfPage: primaryImageOfPage(primaryPhoto("/")!),
             mainEntity: { "@id": schema["@id"] },
           }).replace(/</g, "\\u003c"),
         }}

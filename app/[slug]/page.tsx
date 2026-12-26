@@ -1,5 +1,5 @@
 import EmailEnquiryForms from "@/components/email-enquiry-forms";
-import { publicAssetOrigin, searchMetadata } from "@/lib/search-metadata";
+import { primaryPhoto, primaryImageOfPage, publicAssetOrigin, searchMetadata } from "@/lib/search-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -138,6 +138,10 @@ export function generateStaticParams() {
     slug,
   }));
 }
+const journalCover = posts.find(post =>
+  post.slug === archives.find(a => a.path === "/blogs/")?.postSlugs[0]
+)?.image;
+
 export async function generateMetadata({
   params,
 }: {
@@ -151,7 +155,7 @@ export async function generateMetadata({
     : `${p.searchTitle || p.title} | Farmers Son Resort`;
   const image = slug === "video"
     ? { src: video.poster, alt: "A frame from the Farmers Son Resort welcome video", width: 540, height: 960 }
-    : "image" in p ? p.image : undefined;
+    : "image" in p ? p.image : slug === "blogs" ? journalCover : undefined;
   return searchMetadata(
     `/${slug}/`,
     fallbackTitle,
@@ -267,8 +271,17 @@ export default async function Page({
       </>
     );
   }
+  const cover = slug === "blogs" ? journalCover : primaryPhoto(`/${slug}/`);
   return (
     <>
+      {cover && <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": slug === "blogs" ? "CollectionPage" : "WebPage",
+          url: siteUrl + "/" + slug + "/",
+          primaryImageOfPage: primaryImageOfPage(cover),
+        }).replace(/</g, "\\u003c"),
+      }} />}
       <PageIntro {...page} />
       {slug === "facilities-experiences" && <Facilities />}
       {slug === "day-outing" && <DayOuting />}
@@ -411,6 +424,9 @@ export default async function Page({
           <BookingFaqs />
           <section className="section-pad">
             <h2>Travelling to Sakleshpur</h2>
+            <div className="faq-photo">
+              <Photo name="garden-heart-installation" sizes="(max-width: 700px) 90vw, 660px" />
+            </div>
             <div className="faq-list">
               {faqs.map((f) => (
                 <details key={f.question}>

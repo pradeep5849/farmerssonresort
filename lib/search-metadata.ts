@@ -12,17 +12,38 @@ type SocialImage = {
 
 const pairs: Record<string, { title: string; description: string }> = verifiedPairs;
 const defaultImage = media.find((image) => image.src === "/images/pinewood-cottages-exterior.webp")!;
+// Keep each preferred photo aligned with a visible element on the same page.
 const pageImages: Record<string, string> = {
-  "/": "/images/hero/pool.webp",
-  "/gallery-pinterest/": "/images/hero/pool.webp",
-  "/activity-tariffs/": "/images/hero/pool.webp",
+  "/": "pool-slide-and-gardens",
+  "/about-us/": "bamboo-cabins-exterior",
+  "/accommodation/": "pinewood-cottage-bedroom",
+  "/activity-tariffs/": "giant-chess-board",
+  "/gallery-pinterest/": "pinewood-cottages-exterior",
+  "/contact-us/": "resort-garden-walkway",
+  "/faq-page/": "garden-heart-installation",
+  "/facilities-experiences/": "resort-swimming-pool",
+  "/group-packages/": "resort-dining-hall",
 };
-const pool = {
-  src: "/images/hero/pool.webp",
-  alt: "Swimming pool and changing rooms at Farmers Son Resort in Sakleshpur",
-  width: 1440,
-  height: 1440,
-};
+
+export function primaryPhoto(path: string): SocialImage | undefined {
+  if (path === "/day-outing/") return {
+    src: "/images/hero/pool.webp",
+    alt: "Swimming pool and changing rooms at Farmers Son Resort in Sakleshpur",
+    width: 1440, height: 1440,
+  };
+  return media.find(item => item.src === `/images/${pageImages[path]}.webp`);
+}
+
+export function primaryImageOfPage(photo: SocialImage) {
+  return {
+    "@type": "ImageObject",
+    url: publicAssetOrigin + photo.src,
+    contentUrl: publicAssetOrigin + photo.src,
+    width: photo.width,
+    height: photo.height,
+    caption: photo.alt,
+  };
+}
 
 export const publicAssetOrigin = indexingEnabled ? siteUrl : "https://farmerssonresort.in";
 
@@ -36,7 +57,7 @@ export function searchMetadata(
     title: fallbackTitle,
     description: fallbackDescription,
   };
-  const photo = image ?? (pageImages[path] ? pool : defaultImage);
+  const photo = image ?? primaryPhoto(path) ?? defaultImage;
   const shareImage = {
     url: new URL(photo.src, publicAssetOrigin).href,
     alt: photo.alt,
