@@ -125,5 +125,12 @@ test("approved homepage copy and resort identity", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText("Farmers Son Resort Sakleshpur");
   await expect(page.locator(".hero-content > p")).toHaveText("Looking for a resort in Sakleshpur or a homestay experience surrounded by nature? Farmers Son Resort Sakleshpur offers budget-friendly family stays, cottages, camping, a swimming pool and adventure activities.");
   await expect(page.getByRole("heading", { name: "Resort and Homestay Experiences in Sakleshpur" })).toBeVisible();
-  await expect(page.locator('script[type="application/ld+json"]').first()).toContainText("573214");
+  const entities = await page.locator('script[type="application/ld+json"]').evaluateAll(
+    nodes => nodes.map(node => JSON.parse(node.textContent || "{}")),
+  );
+  expect(entities.find(entity => entity["@type"] === "LodgingBusiness")?.address).toMatchObject({
+    streetAddress: "Heddurga Road, near Gundan Bellur, Palya Circle, Kittaganamane",
+    addressLocality: "Sakleshpur",
+    postalCode: "573214",
+  });
 });
