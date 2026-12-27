@@ -168,7 +168,7 @@ export default function Home() {
         <div className="gallery-preview">
           <Photo name="pool-water-slide" />
           <Photo name="pinewood-cottage-bedroom" />
-          <Photo name="resort-dining-hall" />
+          <Photo name="outdoor-climbing-play-area" />
         </div>
         <Link href="/gallery-pinterest/" className="section-link">
           Explore the full gallery <ArrowRight size={17} />

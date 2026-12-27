@@ -421,7 +421,7 @@ export function Experiences({ full = false }: { full?: boolean }) {
             group requirements.
           </p>
           <div className="editorial-pair">
-            <Photo name="resort-dining-hall" />
+            <Photo name="1003554309" />
             <div>
               <span className="eyebrow">AFTER A DAY OUTSIDE</span>
               <h3>

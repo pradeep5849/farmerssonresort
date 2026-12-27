@@ -27,7 +27,7 @@ export function QuickActions() {
             title: "Day outing enquiry",
             detail: "Outdoor play and pool time, without an overnight stay.",
             href: "/day-outing/",
-            image: "pool-slide-and-gardens",
+            image: "outdoor-climbing-play-area",
           },
           {
             title: "Group booking",

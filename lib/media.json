@@ -464,5 +464,17 @@
     "originalHeight": 2560,
     "sourceSha256": "c8bdb8953a72ef3b3433cf42b83bff405204a891404331b6e5c04ebbcf6f871a",
     "bytes": 533204
+  },
+  {
+    "src": "/images/outdoor-climbing-play-area.webp",
+    "alt": "Outdoor climbing wall, play tower and garden lawn at Farmers Son Resort",
+    "category": "Activities",
+    "width": 1300,
+    "height": 1300,
+    "source": "IMG-20261217-WA0009.jpg",
+    "originalWidth": 1300,
+    "originalHeight": 1300,
+    "sourceSha256": "dbb4da7002b8cadc2f461ce4b95ea56cdcd132fcf76174511863945c190eb72b",
+    "bytes": 563404
   }
 ]
