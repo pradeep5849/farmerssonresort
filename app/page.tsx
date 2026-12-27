@@ -166,7 +166,7 @@ export default function Home() {
           <em>kind of weekend.</em>
         </Heading>
         <div className="gallery-preview">
-          <Photo name="pool-water-slide" />
+          <Photo name="resort-swimming-pool" />
           <Photo name="pinewood-cottage-bedroom" />
           <Photo name="outdoor-climbing-play-area" />
         </div>
