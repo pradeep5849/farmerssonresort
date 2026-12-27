@@ -142,6 +142,8 @@ const journalCover = posts.find(post =>
   post.slug === archives.find(a => a.path === "/blogs/")?.postSlugs[0]
 )?.image;
 
+const videoCover = { src: video.poster, alt: "A frame from the Farmers Son Resort welcome video", width: 540, height: 960 };
+
 export async function generateMetadata({
   params,
 }: {
@@ -154,7 +156,7 @@ export async function generateMetadata({
     ? p.seoTitle
     : `${p.searchTitle || p.title} | Farmers Son Resort`;
   const image = slug === "video"
-    ? { src: video.poster, alt: "A frame from the Farmers Son Resort welcome video", width: 540, height: 960 }
+    ? videoCover
     : "image" in p ? p.image : slug === "blogs" ? journalCover : undefined;
   return searchMetadata(
     `/${slug}/`,
@@ -271,7 +273,7 @@ export default async function Page({
       </>
     );
   }
-  const cover = slug === "blogs" ? journalCover : primaryPhoto(`/${slug}/`);
+  const cover = slug === "video" ? videoCover : slug === "blogs" ? journalCover : primaryPhoto(`/${slug}/`);
   return (
     <>
       {cover && <script type="application/ld+json" dangerouslySetInnerHTML={{
