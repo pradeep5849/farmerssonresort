@@ -347,10 +347,10 @@ try {
   const videoMarkup = videoPage.match(/<video\b[^>]*>/)?.[0] ?? "";
   assert.ok(videoMarkup.includes("controls"), "Video retains playback controls");
   assert.doesNotMatch(videoMarkup, /\bautoplay\b/i);
-  assert.ok(videoPage.includes('"@type":"VideoObject"'));
-  assert.ok(videoPage.includes('"contentUrl":"' +
-    (indexable ? "https://farmerssonresort.com" : "https://farmerssonresort.in") +
-    '/videos/resort-welcome.mp4"'));
+  assert.doesNotMatch(videoPage, /"@type"\s*:\s*"VideoObject"/);
+  assert.ok(videoPage.includes('"@type":"LodgingBusiness"'));
+  assert.ok(videoMarkup.includes('poster="/videos/resort-welcome-poster.webp"'));
+  assert.ok(videoPage.includes('<source src="/videos/resort-welcome.mp4" type="video/mp4"'));
   assert.ok(homeMarkup.includes('"@type":"WebSite"'));
   const curated = archives.filter(a => a.curated);
   assert.equal(curated.length, 8);

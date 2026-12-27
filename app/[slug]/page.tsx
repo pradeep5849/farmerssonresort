@@ -523,22 +523,7 @@ export default async function Page({
       )}
       {slug === "video" && (
         <section className="section-pad">
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "VideoObject",
-                "@id": `${siteUrl}/video/#film`,
-                name: "Farmers Son Resort welcome video",
-                description: "A short walk around the gardens, play areas and swimming pools at Farmers Son Resort.",
-                thumbnailUrl: publicAssetOrigin + video.poster,
-                contentUrl: publicAssetOrigin + video.src,
-                duration: `PT${Math.round(video.durationSeconds)}S`,
-                mainEntityOfPage: `${siteUrl}/video/`,
-              }).replace(/</g, "\\u003c"),
-            }}
-          />
+          {/* Omit VideoObject until the original publication date is documented. */}
           <div className="media-video">
             <ResortVideo />
             <p>Resort welcome video. Playback starts only when you choose.</p>
