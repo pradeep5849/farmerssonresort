@@ -27,13 +27,13 @@
     "src": "/images/pinewood-cottages-exterior.webp",
     "alt": "Pinewood cottages with covered verandas and garden paths",
     "category": "Accommodation",
-    "width": 1440,
-    "height": 1440,
-    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4487.jpg",
-    "originalWidth": 3648,
-    "originalHeight": 3648,
-    "sourceSha256": "91bf2de481a0058784728cca2ece81cf202690ab236a1c6f1b10e914150d55f6",
-    "bytes": 433340
+    "width": 900,
+    "height": 900,
+    "source": "IMG-20261217-WA0010(1).jpg",
+    "originalWidth": 900,
+    "originalHeight": 1600,
+    "sourceSha256": "728823fcd2249fb0e3c5df6a1c41bbc8b596824069ab82d53727f6564aac70ae",
+    "bytes": 308010
   },
   {
     "src": "/images/pinewood-cottage-bedroom.webp",
@@ -193,13 +193,13 @@
     "src": "/images/giant-chess-board.webp",
     "alt": "Giant chess pieces on the outdoor chess board",
     "category": "Activities",
-    "width": 1440,
-    "height": 1440,
-    "source": "https://farmerssonresort.com/wp-content/uploads/2025/05/130A4504.jpg",
-    "originalWidth": 3648,
-    "originalHeight": 3648,
-    "sourceSha256": "a91dfe7dc3cbc4fe5a7b0a8adacba6d21a10dd5ab68e285149714a18c5fe5d02",
-    "bytes": 114364
+    "width": 900,
+    "height": 900,
+    "source": "IMG-20261217-WA0013.jpg",
+    "originalWidth": 900,
+    "originalHeight": 1600,
+    "sourceSha256": "5b6443ccc009f1d09316ef99c6a4d5f8598571e89c3c1741a44ffce00d9e3247",
+    "bytes": 256296
   },
   {
     "src": "/images/outdoor-ludo-game.webp",
@@ -239,7 +239,7 @@
   },
   {
     "src": "/images/childrens-play-area.webp",
-    "alt": "Children’s play equipment among the resort trees",
+    "alt": "Children\u2019s play equipment among the resort trees",
     "category": "Activities",
     "width": 1440,
     "height": 1440,
