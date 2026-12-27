@@ -36,5 +36,5 @@ test("the welcome film has loadable English captions", async ({ page }) => {
   await expect(film.locator('track[kind="captions"][srclang="en"]')).toHaveCount(1);
   await film.evaluate((el: HTMLVideoElement) => { el.textTracks[0].mode = "hidden"; });
   await expect.poll(() => film.evaluate((el: HTMLVideoElement) =>
-    el.textTracks[0].cues?.length ?? 0)).toBeGreaterThan(20);
+    el.textTracks[0].cues?.length ?? 0)).toBe(28);
 });
