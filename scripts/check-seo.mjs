@@ -347,7 +347,16 @@ try {
   const videoMarkup = videoPage.match(/<video\b[^>]*>/)?.[0] ?? "";
   assert.ok(videoMarkup.includes("controls"), "Video retains playback controls");
   assert.doesNotMatch(videoMarkup, /\bautoplay\b/i);
-  assert.doesNotMatch(videoPage, /"@type"\s*:\s*"VideoObject"/);
+  const films = [...videoPage.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+    .flatMap(([, json]) => JSON.parse(json))
+    .filter(item => item["@type"] === "VideoObject");
+  assert.equal(films.length, 1);
+  const film = films[0];
+  const filmOrigin = indexable ? "https://farmerssonresort.com" : "https://farmerssonresort.in";
+  assert.equal(film.uploadDate, "2025-04-01");
+  assert.equal(film.contentUrl, filmOrigin + "/videos/resort-welcome.mp4");
+  assert.equal(film.thumbnailUrl, filmOrigin + "/videos/resort-welcome-poster.webp");
+  assert.ok(film.name && film.description && film.duration);
   assert.ok(videoPage.includes('"@type":"LodgingBusiness"'));
   assert.ok(videoMarkup.includes('poster="/videos/resort-welcome-poster.webp"'));
   assert.ok(videoPage.includes('<source src="/videos/resort-welcome.mp4" type="video/mp4"'));
