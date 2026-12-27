@@ -14,6 +14,7 @@ export default function ResortVideo({ lazy = false }: { lazy?: boolean }) {
         aria-describedby="resort-video-description"
       >
         <source src={video.src} type="video/mp4" />
+        <track kind="captions" src="/videos/resort-welcome.en.vtt" srcLang="en" label="English" />
         Your browser does not support embedded video playback.
       </video>
       <p id="resort-video-description">

@@ -3,7 +3,12 @@ type EventWindow = Window & { gtag?: (...args: unknown[]) => void };
 
 function analytics() {
   try {
+    try {
     if (window.localStorage.getItem("fsr-analytics-consent") !== "granted") return;
+  } catch {
+    // A storage restriction must never prevent an enquiry.
+    return;
+  }
     return (window as EventWindow).gtag;
   } catch {
     return;

@@ -26,7 +26,26 @@ export default function Analytics({ launchEnabled }: { launchEnabled: boolean })
     } catch {
       setConsent("denied");
     }
+    function syncChoice(event: StorageEvent) {
+      if (event.key !== null && event.key !== "fsr-analytics-consent") return;
+      try {
+        if (event.storageArea !== window.localStorage) return;
+        setConsent(localStorage.getItem("fsr-analytics-consent"));
+      } catch {
+        setConsent("denied");
+      }
+    }
+    window.addEventListener("storage", syncChoice);
+    return () => window.removeEventListener("storage", syncChoice);
   }, []);
+  // A different tab can withdraw consent while this tab has a loaded tag.
+  // Update it in place so unfinished enquiries are not lost on a forced reload.
+  useEffect(() => {
+    const tag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+    if (!primaryHost || !launchEnabled || !tag) return;
+    const choice = consent === "granted" ? "granted" : "denied";
+    tag("consent", "update", { analytics_storage: choice, ad_storage: choice });
+  }, [consent, primaryHost, launchEnabled]);
   if (!tagId || !launchEnabled || !primaryHost) return null;
   function choose(value: string) {
     try {
