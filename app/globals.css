@@ -1923,8 +1923,8 @@ tbody tr:nth-child(even) {
 }
 .hero-carousel .hero-shade {
   background:
-    linear-gradient(90deg, #0c251fbd, transparent 70%),
-    linear-gradient(0deg, #0c251ff2, transparent 22%);
+    linear-gradient(90deg, #071710c2 min(85%, max(56%, 590px)), transparent 100%),
+    linear-gradient(0deg, #0c251ff2, #0c251fc9 88px, transparent 24%);
 }
 @media (max-width: 600px) {
   .site-header .original-brand {
