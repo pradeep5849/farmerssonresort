@@ -120,7 +120,7 @@ export function Facilities() {
               Ask about dining <ArrowRight size={17} />
             </BookingLink>
           </div>
-          <Photo name="resort-dining-hall" />
+          <Photo name="1003554309" />
         </div>
       </section>
       <section id="cinema" className="section-pad facility-cinema">
