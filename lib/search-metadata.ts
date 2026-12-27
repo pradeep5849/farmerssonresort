@@ -12,6 +12,12 @@ type SocialImage = {
 
 const pairs: Record<string, { title: string; description: string }> = verifiedPairs;
 const defaultImage = media.find((image) => image.src === "/images/pinewood-cottages-exterior.webp")!;
+const homeSocialImage: SocialImage = {
+  src: "/images/social/home-pinewood-cottages-1200x630.jpg",
+  alt: "Pinewood cottages with covered verandas and garden paths at Farmers Son Resort in Sakleshpur",
+  width: 1200,
+  height: 630,
+};
 // Keep each preferred photo aligned with a visible element on the same page.
 const pageImages: Record<string, string> = {
   "/": "pool-slide-and-gardens",
@@ -61,7 +67,7 @@ export function searchMetadata(
     title: fallbackTitle,
     description: fallbackDescription,
   };
-  const photo = image ?? primaryPhoto(path) ?? defaultImage;
+  const photo = path === "/" && !image ? homeSocialImage : (image ?? primaryPhoto(path) ?? defaultImage);
   const shareImage = {
     url: new URL(photo.src, publicAssetOrigin).href,
     alt: photo.alt,

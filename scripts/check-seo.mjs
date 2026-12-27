@@ -326,9 +326,22 @@ try {
     const cover = source.match(/property="og:image" content="([^"]+)"/)?.[1];
     assert.ok(cover, path);
     const asset = new URL(cover).pathname;
-    const visible = source.match(/<(?:img|video)\b[^>]*>/g) || [];
-    assert.ok(visible.some(tag => tag.includes(asset) || tag.includes(encodeURIComponent(asset))), path);
-    assert.ok(source.match(/<script type="application\/ld\+json">.*?<\/script>/gs)?.some(tag => tag.includes(cover)), path);
+    if (path === "/") {
+      assert.equal(asset, "/images/social/home-pinewood-cottages-1200x630.jpg");
+      assert.ok(source.includes('property="og:image:width" content="1200"'));
+      assert.ok(source.includes('property="og:image:height" content="630"'));
+      assert.ok(source.includes(`name="twitter:image" content="${cover}"`));
+      assert.ok(source.includes('name="twitter:card" content="summary_large_image"'));
+      const visible = source.match(/<(?:img|video)\b[^>]*>/g) || [];
+      assert.ok(visible.some(tag => tag.includes("pinewood-cottages-exterior.webp")), path);
+      const schemas = source.match(/<script type="application\/ld\+json">.*?<\/script>/gs) || [];
+      assert.ok(schemas.some(tag => tag.includes("/images/pool-slide-and-gardens.webp")), path);
+      assert.ok(schemas.some(tag => tag.includes("/images/pinewood-cottages-exterior.webp")), path);
+    } else {
+      const visible = source.match(/<(?:img|video)\b[^>]*>/g) || [];
+      assert.ok(visible.some(tag => tag.includes(asset) || tag.includes(encodeURIComponent(asset))), path);
+      assert.ok(source.match(/<script type="application\/ld\+json">.*?<\/script>/gs)?.some(tag => tag.includes(cover)), path);
+    }
     covers.add(asset);
   });
   await batch([...covers], async asset => {
