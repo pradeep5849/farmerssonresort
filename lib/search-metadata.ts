@@ -13,7 +13,7 @@ type SocialImage = {
 const pairs: Record<string, { title: string; description: string }> = verifiedPairs;
 const defaultImage = media.find((image) => image.src === "/images/pinewood-cottages-exterior.webp")!;
 const homeSocialImage: SocialImage = {
-  src: "/images/social/home-pinewood-cottages-v2-1200x630.jpg",
+  src: "/images/social/home-pinewood-cottages-v3-1200x630.jpg",
   alt: "Pinewood cottages with covered verandas and garden paths at Farmers Son Resort in Sakleshpur",
   width: 1200,
   height: 630,
@@ -68,8 +68,10 @@ export function searchMetadata(
     description: fallbackDescription,
   };
   const photo = path === "/" && !image ? homeSocialImage : (image ?? primaryPhoto(path) ?? defaultImage);
+  const imageUrl = new URL(photo.src, publicAssetOrigin).href;
   const shareImage = {
-    url: new URL(photo.src, publicAssetOrigin).href,
+    url: imageUrl,
+    ...(photo.src.endsWith(".jpg") ? { secureUrl: imageUrl, type: "image/jpeg" } : {}),
     alt: photo.alt,
     width: photo.width,
     height: photo.height,
