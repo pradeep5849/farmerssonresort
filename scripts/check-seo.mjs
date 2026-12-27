@@ -327,7 +327,9 @@ try {
     assert.ok(cover, path);
     const asset = new URL(cover).pathname;
     if (path === "/") {
-      assert.equal(asset, "/images/social/home-pinewood-cottages-v2-1200x630.jpg");
+      assert.equal(asset, "/images/social/home-pinewood-cottages-v3-1200x630.jpg");
+      assert.ok(source.includes('property="og:image:type" content="image/jpeg"'));
+      assert.ok(source.includes(`property="og:image:secure_url" content="${cover}"`));
       assert.ok(source.includes('property="og:image:width" content="1200"'));
       assert.ok(source.includes('property="og:image:height" content="630"'));
       assert.ok(source.includes(`name="twitter:image" content="${cover}"`));
