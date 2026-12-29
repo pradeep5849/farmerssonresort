@@ -1,13 +1,14 @@
-name: Sakleshpur Hotels single comparison
+name: Sakleshpur Hotels four queries
 on:
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: none
 concurrency:
   group: hotels-20270115
   cancel-in-progress: false
 jobs:
   measure:
-    if: github.ref == 'refs/heads/main' && github.run_number == 1 && github.run_attempt == 1
+    if: github.ref == 'refs/heads/research/hotels-four-dec29' && github.run_number == 3 && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -40,10 +41,10 @@ jobs:
               if datetime.datetime.now(datetime.timezone.utc).date()>=datetime.date(2027,1,15): raise SystemExit("Expired dates")
               unit=D("0.004")*6
               start=balance()
-              if unit*4>D("0.10") or start<D("0.10"): raise SystemExit("Budget check failed")
+              if unit>D("0.024") or start<D("0.096"): raise SystemExit("Budget check failed")
               ledger={"before":str(start),"costs":[]}
               total=D(0)
-              for i,q in enumerate(["Tent stay in Sakleshpur","Homestay in Sakleshpur","Resort near Sakleshpur","Resort in Sakleshpura"],1):
+              for i,q in enumerate(["Sakleshpur resorts","Resorts in Sakleshpur","Sakleshpur resorts with pool","Resort in Sakleshpur"],1):
                   if total+unit>D("0.10"): raise SystemExit("Cost limit")
                   task=dict(keyword=q,location_code=2356,language_code="en",depth=100,check_in="2027-01-15",check_out="2027-01-16",currency="USD",adults=2,sort_by="relevance",device="desktop",os="windows")
                   raw,data=call("business_data/google/hotel_searches/live",task)
@@ -58,10 +59,44 @@ jobs:
               (out/"ledger.json").write_text(json.dumps(ledger))
           try: collect()
           except Exception: raise SystemExit("Stopped safely. Check billing before any further action.") from None
+      - name: Encrypt results for the private workspace
+        if: always()
+        run: |
+          set -eu
+          test -f results/ledger.json || exit 0
+          cat > recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEBTCCAm2gAwIBAgIUDNcCM4Ap0O8aIaBjaqFu0pVktbMwDQYJKoZIhvcNAQEL
+          BQAwEjEQMA4GA1UEAwwHUmVzdWx0czAeFw0yNjEyMjkxNTAyMDhaFw0yNzAxMDUx
+          NTAyMDhaMBIxEDAOBgNVBAMMB1Jlc3VsdHMwggGiMA0GCSqGSIb3DQEBAQUAA4IB
+          jwAwggGKAoIBgQDlrsuKRmE5kts8MiygqpTiQAv9GAgMKr25k+B4WSEErl6W9yYt
+          aCkRSOgjxOLq+ypwzf2C8H8CQTYIcC7nEnckFmaTh2iLRFqVhywrsM8kc0Pot76I
+          r+JRspcGjvKBTewf+752sUjFshhjN6sj2Y64lfSCIvaPNER1GWU2UkC34v/UUID5
+          ZN+CHWPAolv5N/yl6/qX5cDHM4aRY/KKArBIAY59CJX6Dzjl5Zhtj5fbVb1Emw58
+          gb9VS5J26bCdd8SwnYZyMvRwbQaekuygsZ/Z7WReBXe30h8kJc/SeSowsWb4UiTi
+          r/dY9I3X/YHpvoXEKqm6d0Odm70hiPaK6xPC1T8Kd2DUCAVb8xrmhJgvF9sAoUyf
+          9TkmEQ310B0imVH3j1bxixVY6CtnTsu1ahIUoJSoHsj7sZj4BSyGaFtPYwB9pmG+
+          mQJKKy+5ZuWUKHJYOWQ0fKp2LXWaGTdxgaLZgK4MTi4hp/8EfWhs/RjNe9uIoX5j
+          +CIjZl9e8i0a67ECAwEAAaNTMFEwHQYDVR0OBBYEFGZ92BjHGCzLTskd9CjtHVC3
+          Qtj8MB8GA1UdIwQYMBaAFGZ92BjHGCzLTskd9CjtHVC3Qtj8MA8GA1UdEwEB/wQF
+          MAMBAf8wDQYJKoZIhvcNAQELBQADggGBAKhNn8/Tnfflo4L1vVDh1l5UjOts2fmb
+          jVNXnMXpOtBY4/LEbN2hBchie2fX4XWJms7cdRAYyBaFlKNdaAa7OGN9dP2z7kmX
+          dYQQ/IzMtO/SlMI75MGe7B3/KKdC3B+mKln0QCbhXsL8pgBrEkNWVPwfPMZiubx7
+          odzJYO9r89XhEqsobE1/WgpeiIAYCpMRSXnJ4P8q07g3e8gt5oM0A80sEijPmSGL
+          q9BbaZIA7FnRkGnVp2WsHIuJQi2PbppR6imCVeH5oWipdrxToV+tXSYi3eU284ia
+          dulr+DgJFpZr2pQs1KBHNTEDDxTk3WGsz/1i0NL6UEsHf7snRJgK//QDbKpl2zwo
+          neHNFumLR1vukIY56jMWbHeNU/x19APhvuo9CN3MA0lJVYQnjADj7y6SpO0ktVEJ
+          fVawheTNZwCkbsVnqxtNF43UC9H8ZgcH9an3qv4l2HtW5bSbNBMjt/MTyPRqabAp
+          Ui4pQMNJ95kxOSp4iOM98DNUcIqxHv/lwg==
+          -----END CERTIFICATE-----
+          PEM
+          tar czf data.tgz results
+          openssl cms -encrypt -binary -aes-256-cbc -outform DER -in data.tgz -out temp.cms recipient.pem
+          mv temp.cms hotels.cms
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: hotels-20270115
-          path: results/*.json
+          path: hotels.cms
           retention-days: 14
           if-no-files-found: warn
