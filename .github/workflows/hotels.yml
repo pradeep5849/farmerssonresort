@@ -1,13 +1,14 @@
 name: Sakleshpur Hotels single comparison
 on:
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: none
 concurrency:
   group: hotels-20270115
   cancel-in-progress: false
 jobs:
   measure:
-    if: github.ref == 'refs/heads/main' && github.run_number == 1 && github.run_attempt == 1
+    if: github.ref == 'refs/heads/research/blr-pack-dec29' && github.run_number == 4 && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -38,15 +39,15 @@ jobs:
               return D(call("appendix/user_data")[1]["tasks"][0]["result"][0]["money"]["balance"])
           def collect():
               if datetime.datetime.now(datetime.timezone.utc).date()>=datetime.date(2027,1,15): raise SystemExit("Expired dates")
-              unit=D("0.004")*6
+              unit=D("0.004")
               start=balance()
-              if unit*4>D("0.10") or start<D("0.10"): raise SystemExit("Budget check failed")
+              if unit>D("0.004") or start<D("0.004"): raise SystemExit("Budget check failed")
               ledger={"before":str(start),"costs":[]}
               total=D(0)
-              for i,q in enumerate(["Tent stay in Sakleshpur","Homestay in Sakleshpur","Resort near Sakleshpur","Resort in Sakleshpura"],1):
-                  if total+unit>D("0.10"): raise SystemExit("Cost limit")
-                  task=dict(keyword=q,location_code=2356,language_code="en",depth=100,check_in="2027-01-15",check_out="2027-01-16",currency="USD",adults=2,sort_by="relevance",device="desktop",os="windows")
-                  raw,data=call("business_data/google/hotel_searches/live",task)
+              for i,q in enumerate(["Resort in Sakleshpur"],1):
+                  if total+unit>D("0.004"): raise SystemExit("Cost limit")
+                  task=dict(keyword=q,location_code=1007768,language_code="en",depth=10,device="mobile",os="android")
+                  raw,data=call("serp/google/organic/live/advanced",task)
                   if any(s in raw.decode() or s in json.dumps(data,default=str,ensure_ascii=False) for s in [login,password,token]): raise SystemExit("Output suppressed")
                   (out/f"{i}.json").write_bytes(raw)
                   cost=D(data["cost"])
@@ -58,10 +59,44 @@ jobs:
               (out/"ledger.json").write_text(json.dumps(ledger))
           try: collect()
           except Exception: raise SystemExit("Stopped safely. Check billing before any further action.") from None
+      - name: Encrypt results for the private workspace
+        if: always()
+        run: |
+          set -eu
+          test -f results/ledger.json || exit 0
+          cat > recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEBTCCAm2gAwIBAgIUXzF/W5INWCyyjqvFI4k+HDYiHbIwDQYJKoZIhvcNAQEL
+          BQAwEjEQMA4GA1UEAwwHUmVzdWx0czAeFw0yNjEyMjkxNTQ0NDRaFw0yNzAxMDUx
+          NTQ0NDRaMBIxEDAOBgNVBAMMB1Jlc3VsdHMwggGiMA0GCSqGSIb3DQEBAQUAA4IB
+          jwAwggGKAoIBgQC65Ix0r1xu+L/N1G2s2Dg5zUChtfvV6v63GW7Rmbl3PRCFXRl1
+          W6ZqeSQ8yvdw+qah1H8PieEbXlWWHT7JCf1BrRnud2iTJkev72XeawaKtaV4oyXs
+          E/Yedh07HbSBU+R82ArY7g4GOh/T4z/nExicDASMCQ9fF0EG6o/koWRsLBAmQkwm
+          YMyQd+lQn42AW/lh9xnqJara6WTjsAZlZ3BCarNjzt8zVvmTIp54AbmNNqPrY3n7
+          KcVFiXR+hPyJ4+nDgjlZwGai3sFb8klRnFabUP2lqtY22heztXZe0oKEkvzg2az6
+          d/yzAZtKNK6Y2sn5Ija6IJifnBOJZG2DkEu950pd2lLXNV85HmZ18v/zu8GZoA9P
+          0HTPUuxS98pZO5svYR75Hcc4SKljueJB8UqtqGsUadMYsjpW9ZTP9ib2zPHaTok0
+          fIp/hwC/TNenImBp0sw/m36q0A6DfJ/lN02W9LPjoHInJqPPY/K+5uKUkEHk82SN
+          MUlctKE0kQT+5I8CAwEAAaNTMFEwHQYDVR0OBBYEFNatcC47WXc5wVry5M5Ay0bS
+          +kBuMB8GA1UdIwQYMBaAFNatcC47WXc5wVry5M5Ay0bS+kBuMA8GA1UdEwEB/wQF
+          MAMBAf8wDQYJKoZIhvcNAQELBQADggGBAGoVwHqkd2ydhD0Qa1IaPsWnF+qf7sTM
+          1sunBOr1ebeL+haSSaX2OHQuQF2fYmlHtATuLxA7ZAU/7tfT0MqSeib3CZEjxy02
+          ck7X5eJUdq4ymTiKOgxNSvZWpoigp5gsOFaOHEL4eYxp0d2GRFQfrV3oZE5fJ+mD
+          gqQyLZsidZBFoI3lxrnwnEeX1JnglIxXFnMLqNSVEBpWPiuvJ53YTUk2WauC45mY
+          +B0MHNQjsPFhDiGOtjew4FdZteePHOzfqWYrdZqZerOVvbkXvwD3oraqsgYVs6qY
+          aDLwybljCxHXJPttyCopUJ9V6i4dG9pbhmK51oY0EtaCAl7gC1NfA+EIR0F4IDIx
+          UdFv3V/TbaOSgL2Zv+1/Z8IdIDW0j4Dta5+aBYOmmkwxqIotQPqJl0ttqveKXLqC
+          fta/RvHE4NVD5o418MrV1AXlKWY1JsBAJKqeUX2dV4pX0UH3fP0vfnC7NkGZPc6D
+          ifn+VZpjpxFV8u/H8C/EyC0XgltEmM0ppw==
+          -----END CERTIFICATE-----
+          PEM
+          tar czf data.tgz results
+          openssl cms -encrypt -binary -aes-256-cbc -outform DER -in data.tgz -out temp.cms recipient.pem
+          mv temp.cms hotels.cms
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: hotels-20270115
-          path: results/*.json
+          path: hotels.cms
           retention-days: 14
           if-no-files-found: warn
