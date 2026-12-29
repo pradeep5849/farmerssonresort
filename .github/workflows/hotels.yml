@@ -1,0 +1,67 @@
+name: Sakleshpur Hotels single comparison
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: hotels-20270115
+  cancel-in-progress: false
+jobs:
+  measure:
+    if: github.ref == 'refs/heads/main' && github.run_number == 1 && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check balance and collect once
+        env:
+          LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+        shell: python
+        run: |
+          import os, json, base64, http.client, datetime, pathlib
+          from decimal import Decimal as D
+          login,password=os.environ["LOGIN"],os.environ["PASSWORD"]
+          if not login or not password: raise SystemExit("Missing credentials")
+          token=base64.b64encode((login+":"+password).encode()).decode()
+          out=pathlib.Path("results")
+          out.mkdir()
+          def call(path,task=None):
+              con=http.client.HTTPSConnection("api.dataforseo.com",timeout=100)
+              con.request("POST" if task else "GET","/v3/"+path,json.dumps([task]) if task else None,{"Authorization":"Basic "+token,"Content-Type":"application/json"})
+              r=con.getresponse()
+              raw=r.read()
+              con.close()
+              if r.status!=200: raise SystemExit("HTTP "+str(r.status))
+              data=json.loads(raw,parse_float=D)
+              if data["status_code"]!=20000 or data["tasks"][0]["status_code"]!=20000: raise SystemExit("Provider rejected request")
+              return raw,data
+          def balance():
+              return D(call("appendix/user_data")[1]["tasks"][0]["result"][0]["money"]["balance"])
+          def collect():
+              if datetime.datetime.now(datetime.timezone.utc).date()>=datetime.date(2027,1,15): raise SystemExit("Expired dates")
+              unit=D("0.004")*6
+              start=balance()
+              if unit*4>D("0.10") or start<D("0.10"): raise SystemExit("Budget check failed")
+              ledger={"before":str(start),"costs":[]}
+              total=D(0)
+              for i,q in enumerate(["Tent stay in Sakleshpur","Homestay in Sakleshpur","Resort near Sakleshpur","Resort in Sakleshpura"],1):
+                  if total+unit>D("0.10"): raise SystemExit("Cost limit")
+                  task=dict(keyword=q,location_code=2356,language_code="en",depth=100,check_in="2027-01-15",check_out="2027-01-16",currency="USD",adults=2,sort_by="relevance",device="desktop",os="windows")
+                  raw,data=call("business_data/google/hotel_searches/live",task)
+                  if any(s in raw.decode() or s in json.dumps(data,default=str,ensure_ascii=False) for s in [login,password,token]): raise SystemExit("Output suppressed")
+                  (out/f"{i}.json").write_bytes(raw)
+                  cost=D(data["cost"])
+                  total+=cost
+                  ledger["costs"].append(str(cost))
+                  (out/"ledger.json").write_text(json.dumps(ledger))
+                  if cost>unit or not data["tasks"][0]["result"]: raise SystemExit("Unexpected billing or empty result")
+              ledger["after"]=str(balance())
+              (out/"ledger.json").write_text(json.dumps(ledger))
+          try: collect()
+          except Exception: raise SystemExit("Stopped safely. Check billing before any further action.") from None
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hotels-20270115
+          path: results/*.json
+          retention-days: 14
+          if-no-files-found: warn
