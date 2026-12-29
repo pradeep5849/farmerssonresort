@@ -129,9 +129,9 @@ test("approved homepage copy and resort identity", async ({ page }) => {
     nodes => nodes.map(node => JSON.parse(node.textContent || "{}")),
   );
   expect(entities.find(entity => entity["@type"] === "LodgingBusiness")?.address).toMatchObject({
-    streetAddress: "Heddurga Road, near Gundan Bellur, Palya Circle, Kittaganamane",
+    streetAddress: "Kittaganamane",
     addressLocality: "Sakleshpur",
-    postalCode: "573214",
+    postalCode: "573134",
   });
 });
 

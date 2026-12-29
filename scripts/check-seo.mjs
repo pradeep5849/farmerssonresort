@@ -267,7 +267,7 @@ try {
   const md = await fetch(origin + "/", {headers: {Accept: "text/markdown"}});
   assert.match(md.headers.get("content-type") || "", /text\/markdown/);
   const guide = await md.text();
-  assert.ok(guide.includes("Farmers Son Resort") && guide.includes("573214"));
+  assert.ok(guide.includes("Farmers Son Resort") && guide.includes("Kittaganamane, Sakleshpur, Karnataka 573134"));
   assert.equal(await (await request("/guide.md")).text(), guide);
   assert.match((await request("/")).headers.get("content-type") || "", /text\/html/);
   const card = await (await request("/.well-known/mcp/server-card.json")).json();
