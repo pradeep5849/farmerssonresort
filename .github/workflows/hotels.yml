@@ -1,16 +1,26 @@
 name: Sakleshpur Hotels single comparison
 on:
   workflow_dispatch:
-permissions: {}
+permissions:
+  actions: read
 concurrency:
   group: hotels-20270115
   cancel-in-progress: false
 jobs:
   measure:
-    if: github.ref == 'refs/heads/main' && github.run_number == 1 && github.run_attempt == 1
+    if: github.ref == 'refs/heads/research/hotels-recovery' && github.run_number == 2 && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
+      - name: Require prior run cancellation with no jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          old="repos/$GITHUB_REPOSITORY/actions/runs/52445404151"
+          test "$(gh api "$old" --jq .conclusion)" = cancelled || { echo "Original run unresolved. No searches."; exit 1; }
+          test "$(gh api "$old/jobs?filter=all" --jq .total_count)" = 0
+          test "$(gh api "$old/artifacts" --jq .total_count)" = 0
       - name: Check balance and collect once
         env:
           LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
@@ -58,10 +68,44 @@ jobs:
               (out/"ledger.json").write_text(json.dumps(ledger))
           try: collect()
           except Exception: raise SystemExit("Stopped safely. Check billing before any further action.") from None
+      - name: Encrypt results for the private workspace
+        if: always()
+        run: |
+          set -eu
+          test -f results/ledger.json || exit 0
+          cat > recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEFzCCAn+gAwIBAgIUH13yrlgSscw0DVBKuZszVB9NUZswDQYJKoZIhvcNAQEL
+          BQAwGzEZMBcGA1UEAwwQSG90ZWxzQ29tcGFyaXNvbjAeFw0yNjEyMjkwNDI4NDBa
+          Fw0yNzAxMjgwNDI4NDBaMBsxGTAXBgNVBAMMEEhvdGVsc0NvbXBhcmlzb24wggGi
+          MA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQCTM6MXvJGRitRrUpJFiE1FnB1V
+          GDowFGdUCoUDManlJahi2dcDbqguj3nmMIhxCLnxWyCQQnK6hUEkjjNh63glJMCs
+          EiCUB5yi2E0uedLSG7ixHAzerGd9fn8HzRcPYkEKIrIuDywhRI55R4U6uJM+b3Z5
+          5oMk+NQzKS+dYvF6NL69amX9MG0yM/dAH1G/0jolPm0s9Ux8BAz8D7OqNXrs6BNU
+          nklNTrxWBDmEPJlQUkusi54/IZVJ8abpZKV5U59MyC/FaUsSmwqnEHT5N4Yzrj4j
+          /HpmFyYbSHDPJzsBAjoccMP/8J2/gbCgrIGKxwjM2HpB0AyO2BDruRN1D+JbhnLO
+          K2v78nkHIP8PNPXTEbZgDAzotS3Bu9ko6h365I6mc2kAJ2/FGAv9B5rGGX5LLUmE
+          SMANC++k/mKtBMOiJKmWkNOFIQQXgCUwhnBcIm37JjyZW9Rcu77QUXv1TfP+AEuo
+          WprcciDgsOTCPDahbjbodBybue7yUyx8G8yErW0CAwEAAaNTMFEwHQYDVR0OBBYE
+          FPnOuDAqpFqI95OCJ6a3Y89B43FlMB8GA1UdIwQYMBaAFPnOuDAqpFqI95OCJ6a3
+          Y89B43FlMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGBAGuE8Rij
+          EOi8I67dZU0x+BmytyGeaXxve9ldqJnDrtN8gGnHTKA1fDxLm7QvRVW2lZzg6ekR
+          RlohyC22Z6qyuTscBgojVzeK6ZGN7eNLl6dnHTgk00y1cNnXnOUO+U6oieaEPRNh
+          puhUQati2dNriD5+I7KQqkNQoOv6iSq8zrDy6nSeIUc4IArOFjUirBaDYyEiamHU
+          biKE2Ck756J4bCdfB1vTJzI/BFkkRkkCWeR73X9l/zxVbKqb5gL6fXh+u2bURtH2
+          EKWFGU2AiW57mCZsh/hma4jjJo5iX5W2ycEfa2shsx6o5yrrlTcOfd1yHx3u6N30
+          2i1v9neD0Mu4wHV1k3VzLitTXX+6weHpTMLg5ZT2+aUadjugDxmnHk1+h+K1/NZF
+          ipJDJP26sZpItKVwqYIaSUe9zmGGKy8As827TxMQJyJfuwgd2pyzEenh/Vu5qeeJ
+          8SFHXOwFJhDmnyi9GWOLXC8LUgTj0QyetqIc+w8D9fWug6fqXV1YN3OdXA==
+          -----END CERTIFICATE-----
+          PEM
+          tar czf data.tgz results
+          openssl cms -encrypt -binary -aes-256-cbc -outform DER -in data.tgz -out temp.cms recipient.pem
+          mv temp.cms hotels.cms
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: hotels-20270115
-          path: results/*.json
+          path: hotels.cms
           retention-days: 14
           if-no-files-found: warn
