@@ -7,8 +7,7 @@ export const business = {
   alternatePhone: "+91 97316 51888",
   alternateHref: "tel:+919731651888",
   email: "manager@farmerssonresort.com",
-  address:
-    "Heddurga Road, near Gundan Bellur, Palya Circle, off NH 75, Kittaganamane, Sakleshpur, Karnataka 573214",
+  address: "Kittaganamane, Sakleshpur, Karnataka 573134",
   maps: "https://www.google.com/maps/dir/?api=1&destination=Farmers+Son+Resort+and+Adventurous+Sports+Sakleshpur",
   stayCheckIn: "12 noon",
   stayCheckOut: "10 am",
