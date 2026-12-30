@@ -37,7 +37,7 @@
   "overrides": {
     "postcss": "^8.5.23",
     "@sentry/bundler-plugins": {
-      "glob": "15.0.15"
+      "glob": "15.0.20"
     }
   }
 }
